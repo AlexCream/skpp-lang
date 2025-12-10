@@ -25,3 +25,6 @@ flex -o src/lex.yy.cpp src/lexer./compilador.exe prueba.skpp
 
 - CREAR EL COMPILADOR.EXE
 g++ -std=c++17 main.cpp src/lex.yy.cpp -lfl -o compilador.exe
+
+- EJECUTAR EL EXE
+./compilador.exe prueba.skpp
