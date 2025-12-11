@@ -3,6 +3,7 @@
     #include <stdio.h>
     #include <iostream>
     #include <string>
+    #include "ast.h"
     #include "parser.tab.h"
 
     using namespace std;
@@ -28,6 +29,7 @@
 
 [A-Z_][A-Z0-9_]* {
     column_number += yyleng;
+    yylval.valor_cadena = strdup(yytext);
     return TOKEN_ID;
 }
 
@@ -44,6 +46,11 @@
 "," {
     column_number += yyleng;
     return TOKEN_COMMA;
+}
+
+"." {
+    column_number += yyleng;
+    return TOKEN_DOT;
 }
 
 "var" {
