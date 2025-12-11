@@ -1,286 +1,280 @@
 %{
-#include <iostream>
-#include <string>
-#include <tuple>
-#include <vector>
-#include <cstdio>
-// Si se usa Bison, puede añadirse "parser.tab.h" generado por bison.
+    #include <stdlib.h>
+    #include <stdio.h>
+    #include <iostream>
+    #include <string>
+    #include "parser.tab.h"
 
-// vector< tuple< CODIGO, TOKEN , lexema, linea, columna > >
-std::vector<std::tuple<int, std::string, std::string, int, int>> TOKENS;
-
-// Señalización de error léxico para que el driver pueda detectarlo
-bool lex_error = false;
-std::string lex_error_msg;
-
-int line_number = 1;
-int column_number = 1;
-
+    using namespace std;
+    int line_number = 1;
+    int column_number = 1;
 %}
-
 %option noyywrap
-
 %%
 "scan" {
-    TOKENS.emplace_back(0, "TOKEN_IO_IN", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_IO_IN;
 }
 
 "print" {
-    TOKENS.emplace_back(1, "TOKEN_IO_OUT", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_IO_OUT;
 }
 
 "break" {
-    TOKENS.emplace_back(2, "TOKEN_END_BREAK", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_BREAK;
 }
 
-"SKIBIDI" { TOKENS.emplace_back(10, "TOKEN_SKIBIDI", yytext, line_number, column_number); column_number += yyleng;}
-
 [A-Z_][A-Z0-9_]* {
-    TOKENS.emplace_back(20, "TOKEN_ID", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_ID;
 }
 
 ";" {
-    TOKENS.emplace_back(30, "TOKEN_END", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_END;
 }
 
 ":" {
-    TOKENS.emplace_back(31, "TOKEN_START", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_START;
 }
 
 "," {
-    TOKENS.emplace_back(32, "TOKEN_START", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_COMMA;
 }
 
 "var" {
-    TOKENS.emplace_back(40, "TOKEN_VAR", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_VAR;
 }
 
 "bool" {
-    TOKENS.emplace_back(41, "TOKEN_TYPE_BOOL", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_TYPE_BOOL;
 }
 
 "int" {
-    TOKENS.emplace_back(42, "TOKEN_TYPE_INT", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_TYPE_INT;
 }
 
 "real" {
-    TOKENS.emplace_back(43, "TOKEN_TYPE_REAL", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_TYPE_REAL;
 }
 
 "char" {
-    TOKENS.emplace_back(44, "TOKEN_TYPE_CHAR", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_TYPE_CHAR;
 }
 
 "string" {
-    TOKENS.emplace_back(45, "TOKEN_TYPE_STRING", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_TYPE_STRING;
 }
 
 "struct" {
-    TOKENS.emplace_back(50, "TOKEN_STRUCT", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_STRUCT;
 }
 
 "func" {
-    TOKENS.emplace_back(60, "TOKEN_FUNC", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_FUNC;
 }
 
 "void" {
-    TOKENS.emplace_back(61, "TOKEN_FUNC_VOID", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_FUNC_VOID;
 }
 
 "return" {
-    TOKENS.emplace_back(62, "TOKEN_FUNC_RETURN", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_FUNC_RETURN;
 }
 
 "if" {
-    TOKENS.emplace_back(70, "TOKEN_CMP_IF", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_CMP_IF;
 }
 
 "else" {
-    TOKENS.emplace_back(71, "TOKEN_CMP_ELSE", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_CMP_ELSE;
 }
 
 "switch" {
-    TOKENS.emplace_back(80, "TOKEN_CMP_SWITCH", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_CMP_SWITCH;
 }
 
 "case" {
-    TOKENS.emplace_back(81, "TOKEN_CMP_CASE", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_CMP_CASE;
 }
 
 "default" {
-    TOKENS.emplace_back(82, "TOKEN_CMP_DEFAULT", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_CMP_DEFAULT;
 }
 
 "while" {
-    TOKENS.emplace_back(90, "TOKEN_REC_WHILE", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_REC_WHILE;
 }
 
 "for" {
-    TOKENS.emplace_back(91, "TOKEN_REC_FOR", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_REC_FOR;
 }
 
 "do" {
-    TOKENS.emplace_back(92, "TOKEN_REC_DO", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_REC_DO;
 }
 
 "true" {
-    TOKENS.emplace_back(100, "TOKEN_TRUE", yytext, line_number, column_number);
     column_number += yyleng;
+    yylval.valor_booleano = true;
+    return TOKEN_TRUE;
 }
 
 "false" {
-    TOKENS.emplace_back(101, "TOKEN_FALSE", yytext, line_number, column_number);
     column_number += yyleng;
+    yylval.valor_booleano = false;
+    return TOKEN_FALSE;
 }
 
 [0-9]+\.[0-9]+ {
-    TOKENS.emplace_back(103, "TOKEN_REAL", yytext, line_number, column_number);
     column_number += yyleng;
+    yylval.valor_real = atof(yytext);
+    return TOKEN_REAL;
 }
 
 [0-9]+ {
-    TOKENS.emplace_back(102, "TOKEN_INT", yytext, line_number, column_number);
     column_number += yyleng;
+    yylval.valor_entero = atoi(yytext);
+    return TOKEN_INT;
 }
 
 \'([^\\\n]|\\.)\' {
-    TOKENS.emplace_back(104, "TOKEN_CHAR", yytext, line_number, column_number);
     column_number += yyleng;
+    yylval.valor_caracter = yytext[1];
+    return TOKEN_CHAR;
 }
 
 \"([^\\\n\"]|\\.)*\" {
-    TOKENS.emplace_back(105, "TOKEN_STRING", yytext, line_number, column_number);
     column_number += yyleng;
+    yylval.valor_cadena = strdup(yytext);
+    return TOKEN_STRING;
 }
 
 "==" {
-    TOKENS.emplace_back(120, "TOKEN_OP_EQUALS", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_EQUALS;
 }
 
 "!=" {
-    TOKENS.emplace_back(121, "TOKEN_OP_NOT_EQUALS", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_NOT_EQUALS;
 }
 
 "<=" {
-    TOKENS.emplace_back(122, "TOKEN_OP_LESS_EQUALS", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_LESS_EQUALS;
 }
 
 ">=" {
-    TOKENS.emplace_back(123, "TOKEN_OP_GREATER_EQUALS", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_GREATER_EQUALS;
 }
 
 "&&" {
-    TOKENS.emplace_back(131, "TOKEN_OP_AND", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_AND;
 }
 
 "||" {
-    TOKENS.emplace_back(132, "TOKEN_OP_OR", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_OR;
 }
 
 "=" {
-    TOKENS.emplace_back(110, "TOKEN_OP_ASIGN", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_ASIGN;
 }
 
 "+" {
-    TOKENS.emplace_back(111, "TOKEN_OP_PLUS", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_PLUS;
 }
 
 "-" {
-    TOKENS.emplace_back(112, "TOKEN_OP_MINUS", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_MINUS;
 }
 
 "*" {
-    TOKENS.emplace_back(113, "TOKEN_OP_TIMES", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_TIMES;
 }
 
 "/" {
-    TOKENS.emplace_back(114, "TOKEN_OP_DIVIDE", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_DIVIDE;
 }
 
 "%" {
-    TOKENS.emplace_back(115, "TOKEN_OP_RESIDUO", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_RESIDUO;
 }
 
 "<" {
-    TOKENS.emplace_back(124, "TOKEN_OP_LESS", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_LESS;
 }
 
 ">" {
-    TOKENS.emplace_back(125, "TOKEN_OP_GREATER", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_GREATER;
 }
 
 "!" {
-    TOKENS.emplace_back(130, "TOKEN_OP_NOT", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_OP_NOT;
 }
 
 "(" {
-    TOKENS.emplace_back(140, "TOKEN_PAREN_OPEN", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_PAREN_OPEN;
 }
 
 ")" {
-    TOKENS.emplace_back(141, "TOKEN_PAREN_CLOSE", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_PAREN_CLOSE;
 }
 
 "[" {
-    TOKENS.emplace_back(142, "TOKEN_CORCH_OPEN", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_CORCH_OPEN;
 }
 
 "]" {
-    TOKENS.emplace_back(143, "TOKEN_CORCH_CLOSE", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_CORCH_CLOSE;
 }
 
 "{" {
-    TOKENS.emplace_back(144, "TOKEN_LLAVE_OPEN", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_LLAVE_OPEN;
 }
 
 "}" {
-    TOKENS.emplace_back(145, "TOKEN_LLAVE_CLOSE", yytext, line_number, column_number);
     column_number += yyleng;
+    return TOKEN_LLAVE_CLOSE;
 }
 
 "//".* {
@@ -304,18 +298,16 @@ int column_number = 1;
 \n { line_number++; column_number = 1; }
 
 [A-Za-z_][A-Za-z0-9_]* {
-    lex_error = true;
-    lex_error_msg = std::string("Error: Identifier '") + yytext
-                    + "' contains lowercase letters. Variables must be in UPPERCASE at line "
-                    + std::to_string(line_number) + ", column " + std::to_string(column_number);
-    column_number += yyleng;
+    cerr << "Error: Identificador '" << yytext
+                    << "' contiene caracteres en minuscula. Las variables se deben declarar en MAYUSCULA en linea "
+                    << line_number << ", columna " << column_number << endl;
+    exit(1);
 }
 
 . {
-    lex_error = true;
-    lex_error_msg = std::string("Error: Invalid character '") + std::string(1, yytext[0])
-                    + "' at line " + std::to_string(line_number) + ", column " + std::to_string(column_number);
-    column_number++;
+    cerr << "Error: caracter invalido '" << yytext << "' en la linea "
+        << line_number << ", columna " << column_number << endl;
+    exit(1);
 }
 
 %%
