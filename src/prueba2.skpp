@@ -1,0 +1,3 @@
+struct HOLA {
+    var int X = 10;
+};
