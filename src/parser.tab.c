@@ -75,11 +75,12 @@
 #include <string>
 #include "ast.h"
 
-
 using namespace std;
 
 int yylex();
 void yyerror(const char *s);
+
+ASTNode* rootNode = NULL;
 
 int identacion = 0;
 extern int line_number;
@@ -108,7 +109,7 @@ extern ASTNode* createFuncCallNode(char* name, ASTNode* args);
 extern ASTNode* createStructNode(char* name, ASTNode* fields);
 extern void addSibling(ASTNode* node, ASTNode* sibling);
 
-#line 112 "parser.tab.c"
+#line 113 "parser.tab.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -205,8 +206,9 @@ enum yysymbol_kind_t
   YYSYMBOL_lista_instrucciones = 66,       /* lista_instrucciones  */
   YYSYMBOL_instruccion = 67,               /* instruccion  */
   YYSYMBOL_sentencia_control = 68,         /* sentencia_control  */
-  YYSYMBOL_expresion = 69,                 /* expresion  */
-  YYSYMBOL_lista_argumentos = 70           /* lista_argumentos  */
+  YYSYMBOL_cases = 69,                     /* cases  */
+  YYSYMBOL_expresion = 70,                 /* expresion  */
+  YYSYMBOL_lista_argumentos = 71           /* lista_argumentos  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -532,18 +534,18 @@ union yyalloc
 #endif /* !YYCOPY_NEEDED */
 
 /* YYFINAL -- State number of the termination state.  */
-#define YYFINAL  22
+#define YYFINAL  19
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   354
+#define YYLAST   426
 
 /* YYNTOKENS -- Number of terminals.  */
 #define YYNTOKENS  57
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  14
+#define YYNNTS  15
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  64
+#define YYNRULES  66
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  146
+#define YYNSTATES  161
 
 /* YYMAXUTOK -- Last valid token kind.  */
 #define YYMAXUTOK   311
@@ -598,13 +600,13 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,   104,   104,   108,   114,   118,   124,   127,   130,   136,
-     139,   145,   146,   147,   148,   149,   150,   154,   159,   162,
-     166,   169,   175,   181,   185,   189,   193,   197,   201,   206,
-     211,   215,   222,   225,   230,   234,   238,   244,   247,   250,
-     253,   256,   259,   262,   265,   268,   271,   274,   277,   280,
-     283,   286,   289,   292,   295,   298,   301,   305,   308,   311,
-     315,   319,   325,   326,   327
+       0,   105,   105,   111,   115,   121,   125,   129,   137,   141,
+     148,   149,   150,   151,   152,   153,   157,   163,   167,   171,
+     175,   182,   188,   192,   196,   200,   204,   208,   213,   218,
+     222,   230,   234,   240,   246,   252,   258,   264,   265,   268,
+     272,   276,   280,   284,   288,   292,   296,   300,   304,   308,
+     312,   316,   320,   324,   328,   332,   336,   340,   344,   348,
+     352,   356,   360,   364,   371,   372,   373
 };
 #endif
 
@@ -637,8 +639,8 @@ static const char *const yytname[] =
   "TOKEN_OP_DIVIDE", "TOKEN_OP_RESIDUO", "TOKEN_OP_NOT", "UMINUS",
   "$accept", "programa", "lista_declaraciones", "declaracion",
   "funcion_decl", "tipo", "lista_params", "var_decl", "bloque",
-  "lista_instrucciones", "instruccion", "sentencia_control", "expresion",
-  "lista_argumentos", YY_NULLPTR
+  "lista_instrucciones", "instruccion", "sentencia_control", "cases",
+  "expresion", "lista_argumentos", YY_NULLPTR
 };
 
 static const char *
@@ -648,12 +650,12 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-69)
+#define YYPACT_NINF (-141)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
 
-#define YYTABLE_NINF (-1)
+#define YYTABLE_NINF (-39)
 
 #define yytable_value_is_error(Yyn) \
   ((Yyn) == YYTABLE_NINF)
@@ -662,21 +664,23 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int16 yypact[] =
 {
-     218,   113,    42,   -36,    42,   -21,     6,   113,   -69,   -69,
-      14,   113,   -69,   -69,   -69,   -69,   -69,   -69,    -3,   -19,
-      22,    37,   -69,   -69,   -69,    26,   113,    39,    42,   275,
-      77,    42,    31,     8,   275,   -69,   -69,   -69,   -69,   -69,
-     -69,   -26,   275,   275,   289,    67,    44,   -69,    42,    41,
-     156,   275,   275,   -69,   -69,   275,   275,   275,   275,   275,
-     275,   275,   275,   275,   275,   275,   275,   275,   -69,    41,
-      38,   -69,   -69,   -69,   289,    55,   289,   142,   221,   300,
-     300,   270,   270,   270,   270,   -41,   -41,   -69,   -69,   -69,
-     -69,   -69,    81,   275,   -69,    48,    60,    84,   275,    63,
-      69,    70,    41,   -69,    97,   -69,   -69,    -4,   289,   275,
-      64,   -69,    96,   275,   275,   275,    86,   -69,   -69,   169,
-      98,   -69,   196,   209,   116,    83,   108,   118,    41,    41,
-     275,   275,   -69,   -69,   104,   -69,   129,   236,    41,   275,
-     121,   -69,   249,   -69,    41,   -69
+      46,    63,   -37,   195,    18,    46,  -141,  -141,    19,  -141,
+    -141,  -141,  -141,  -141,  -141,   -20,     9,    28,    25,  -141,
+    -141,  -141,    31,    46,    63,    30,   358,    50,    39,    -7,
+      63,   358,  -141,  -141,  -141,  -141,  -141,  -141,   -25,   358,
+     358,   372,    77,  -141,    63,    51,    11,   239,   358,   358,
+    -141,  -141,   358,   358,   358,   358,   358,   358,   358,   358,
+     358,   358,   358,   358,   358,  -141,    49,  -141,  -141,    51,
+    -141,   372,    33,   372,   225,   264,   304,   304,   353,   353,
+     353,   353,    43,    43,  -141,  -141,  -141,  -141,    88,  -141,
+     358,  -141,    57,    61,    93,   358,    71,    72,    73,    75,
+      51,  -141,   103,  -141,  -141,     1,   372,   358,    76,  -141,
+     179,   358,    79,   358,   358,    86,  -141,  -141,   252,    84,
+    -141,   279,   104,   292,   199,    92,   127,   128,    51,   102,
+      51,   358,   358,  -141,  -141,   116,   -13,  -141,   212,   319,
+      51,    98,   133,   109,   358,   136,  -141,   137,  -141,  -141,
+     332,  -141,  -141,   126,    51,   164,   141,  -141,   143,   118,
+     122
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -684,35 +688,37 @@ static const yytype_int16 yypact[] =
    means the default is an error.  */
 static const yytype_int8 yydefact[] =
 {
-       0,     0,     0,     0,     0,     0,     0,     3,     5,     6,
-       0,     2,    13,    11,    12,    14,    15,    16,     0,     0,
-       0,     0,     1,     4,     7,    21,     0,     0,    19,     0,
-       0,    19,     0,     0,     0,    37,    38,    40,    39,    41,
-      42,    43,     0,     0,    20,     0,     0,    18,     0,     0,
-       0,    64,     0,    59,    58,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     8,     0,
-       0,    24,    10,    60,    63,     0,    57,    56,    55,    49,
-      50,    51,    52,    53,    54,    44,    45,    46,    47,    48,
-       9,    17,     0,     0,    61,     0,     0,     0,     0,     0,
-       0,     0,     0,    22,     0,    23,    27,     0,    62,     0,
-       0,    31,     0,     0,     0,     0,     0,    26,    25,     0,
-       0,    30,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,    28,    29,    32,    34,     0,     0,     0,     0,
-       0,    33,     0,    35,     0,    36
+       0,     0,     0,     0,     0,     2,     4,     5,     0,    12,
+      10,    11,    13,    14,    15,     0,     0,    15,     0,     1,
+       3,     6,    20,     0,    18,     0,     0,     0,     0,     0,
+      18,     0,    39,    40,    42,    41,    43,    44,    45,     0,
+       0,    19,     0,    17,     0,     0,     0,     0,    66,     0,
+      61,    60,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     7,     0,    23,     9,     0,
+      62,    65,     0,    59,    58,    57,    51,    52,    53,    54,
+      55,    56,    46,    47,    48,    49,    50,    16,     0,     8,
+       0,    63,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,    21,     0,    22,    26,     0,    64,     0,     0,    30,
+       0,     0,     0,     0,     0,     0,    25,    24,     0,     0,
+      29,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,    27,    28,    31,     0,    33,     0,     0,
+       0,     0,     0,     0,     0,     0,    32,     0,    23,    36,
+       0,    34,    23,     0,     0,     0,     0,    35,     0,    30,
+      30
 };
 
 /* YYPGOTO[NTERM-NUM].  */
-static const yytype_int8 yypgoto[] =
+static const yytype_int16 yypgoto[] =
 {
-     -69,   -69,     9,    58,   -69,     3,   102,    36,   -68,   -69,
-     -69,   -69,   -34,   -69
+    -141,  -141,   134,    -3,  -141,    14,   129,   -82,   -60,  -140,
+    -141,  -141,  -141,   -26,  -141
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
-static const yytype_int8 yydefgoto[] =
+static const yytype_uint8 yydefgoto[] =
 {
-       0,     6,     7,     8,     9,    32,    33,    10,    72,    92,
-     105,   106,    44,    75
+       0,     4,     5,     6,     7,    28,    29,     8,    68,    88,
+     103,   104,   143,   105,    72
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -720,127 +726,143 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int16 yytable[] =
 {
-      50,    90,   118,    51,    19,    18,    22,    20,    53,    54,
-      11,    65,    66,    67,    26,    52,    48,    74,    76,    21,
-      24,    77,    78,    79,    80,    81,    82,    83,    84,    85,
-      86,    87,    88,    89,   116,    30,    49,    25,    55,    56,
-      57,    58,    59,    60,    61,    62,    63,    64,    65,    66,
-      67,    70,    48,    12,    13,    14,    15,    16,   107,   108,
-     134,   135,    27,    93,   112,    23,    28,    29,    31,    23,
-     141,    47,    69,    68,    71,   119,   145,   109,    91,   122,
-     123,   124,    17,    94,    95,    96,    97,     2,    23,   110,
-     111,     2,   113,     3,     4,     5,   136,   137,   114,   115,
-      98,    99,   121,   117,   120,   142,   100,   101,   102,    45,
-      34,   125,   131,   103,   132,    35,    36,    37,    38,    39,
-      40,    41,   130,     2,   133,   138,   127,   143,   104,     3,
-       4,     5,    42,    46,     0,   139,    43,     0,    55,    56,
-      57,    58,    59,    60,    61,    62,    63,    64,    65,    66,
-      67,     0,     0,     0,     0,     0,     0,     0,    55,    56,
-      57,    58,    59,    60,    61,    62,    63,    64,    65,    66,
-      67,    55,    56,    57,    58,    59,    60,    61,    62,    63,
-      64,    65,    66,    67,    73,    56,    57,    58,    59,    60,
-      61,    62,    63,    64,    65,    66,    67,   126,    55,    56,
-      57,    58,    59,    60,    61,    62,    63,    64,    65,    66,
-      67,    55,    56,    57,    58,    59,    60,    61,    62,    63,
-      64,    65,    66,    67,   128,     1,     0,     0,     2,     0,
-       0,     0,     0,     0,     3,     4,     5,   129,    55,    56,
-      57,    58,    59,    60,    61,    62,    63,    64,    65,    66,
-      67,    55,    56,    57,    58,    59,    60,    61,    62,    63,
-      64,    65,    66,    67,   140,    57,    58,    59,    60,    61,
-      62,    63,    64,    65,    66,    67,     0,   144,    55,    56,
-      57,    58,    59,    60,    61,    62,    63,    64,    65,    66,
-      67,    55,    56,    57,    58,    59,    60,    61,    62,    63,
-      64,    65,    66,    67,    34,     0,     0,     0,     0,    35,
-      36,    37,    38,    39,    40,    41,    -1,    -1,    -1,    -1,
-      63,    64,    65,    66,    67,     0,    42,     0,     0,     0,
-      43,    55,    56,    57,    58,    59,    60,    61,    62,    63,
-      64,    65,    66,    67,    -1,    -1,    59,    60,    61,    62,
-      63,    64,    65,    66,    67
+      41,    44,    20,    16,    48,    47,   102,   117,   153,    89,
+     141,   142,   155,    50,    51,    15,    49,    18,    19,    44,
+      22,    45,    71,    73,    20,    21,    74,    75,    76,    77,
+      78,    79,    80,    81,    82,    83,    84,    85,    86,    69,
+     115,    90,    23,    52,    53,    54,    55,    56,    57,    58,
+      59,    60,    61,    62,    63,    64,     1,    24,    66,    30,
+       1,    91,     2,     3,   106,    25,     2,     3,   135,   110,
+     137,   102,    26,   102,     9,    10,    11,    12,    13,    43,
+     146,   118,    42,    65,    67,   121,   107,   123,   124,    87,
+     108,    92,    93,    94,   157,    62,    63,    64,     1,   109,
+     111,   112,   113,    14,   114,   138,   139,    95,    96,   116,
+      97,   125,   127,    98,    99,   100,   119,    31,   150,   122,
+     101,   132,    32,    33,    34,    35,    36,    37,    38,    92,
+      93,   156,   129,   133,   134,   136,     1,   140,   147,    39,
+     148,   149,   151,    40,   152,    95,    96,   159,    97,   160,
+     -38,    98,    99,   100,   -37,    31,     0,    27,     0,    46,
+      32,    33,    34,    35,    36,    37,    38,    92,    93,   158,
+       0,     0,     0,     0,     1,     0,     0,    39,     0,     0,
+       0,    40,     0,    95,    96,   120,    97,     0,     0,    98,
+      99,   100,     0,    31,     0,     0,     0,     0,    32,    33,
+      34,    35,    36,    37,    38,   131,     9,    10,    11,    12,
+      13,     0,     0,     0,     0,    39,     0,     0,   144,    40,
+       0,    52,    53,    54,    55,    56,    57,    58,    59,    60,
+      61,    62,    63,    64,     0,    17,     0,     0,     0,     0,
+       0,    52,    53,    54,    55,    56,    57,    58,    59,    60,
+      61,    62,    63,    64,    52,    53,    54,    55,    56,    57,
+      58,    59,    60,    61,    62,    63,    64,    70,    53,    54,
+      55,    56,    57,    58,    59,    60,    61,    62,    63,    64,
+     126,    52,    53,    54,    55,    56,    57,    58,    59,    60,
+      61,    62,    63,    64,    52,    53,    54,    55,    56,    57,
+      58,    59,    60,    61,    62,    63,    64,   128,    54,    55,
+      56,    57,    58,    59,    60,    61,    62,    63,    64,     0,
+     130,    52,    53,    54,    55,    56,    57,    58,    59,    60,
+      61,    62,    63,    64,    52,    53,    54,    55,    56,    57,
+      58,    59,    60,    61,    62,    63,    64,   145,   -39,   -39,
+      56,    57,    58,    59,    60,    61,    62,    63,    64,     0,
+     154,    52,    53,    54,    55,    56,    57,    58,    59,    60,
+      61,    62,    63,    64,    52,    53,    54,    55,    56,    57,
+      58,    59,    60,    61,    62,    63,    64,    31,     0,     0,
+       0,     0,    32,    33,    34,    35,    36,    37,    38,   -39,
+     -39,   -39,   -39,    60,    61,    62,    63,    64,     0,    39,
+       0,     0,     0,    40,    52,    53,    54,    55,    56,    57,
+      58,    59,    60,    61,    62,    63,    64
 };
 
 static const yytype_int16 yycheck[] =
 {
-      34,    69,     6,    29,    40,     2,     0,     4,    42,    43,
-       1,    52,    53,    54,    33,    41,     8,    51,    52,    40,
-       6,    55,    56,    57,    58,    59,    60,    61,    62,    63,
-      64,    65,    66,    67,   102,    26,    28,    40,    42,    43,
-      44,    45,    46,    47,    48,    49,    50,    51,    52,    53,
-      54,    48,     8,    11,    12,    13,    14,    15,    92,    93,
-     128,   129,    40,     8,    98,     7,    29,    41,    29,    11,
-     138,    40,    28,     6,    33,   109,   144,    29,    40,   113,
-     114,   115,    40,    28,     3,     4,     5,    10,    30,    29,
-       6,    10,    29,    16,    17,    18,   130,   131,    29,    29,
-      19,    20,     6,     6,    40,   139,    25,    26,    27,    32,
-      29,    25,    29,    32,     6,    34,    35,    36,    37,    38,
-      39,    40,     6,    10,     6,    21,    28,     6,    92,    16,
-      17,    18,    51,    31,    -1,     6,    55,    -1,    42,    43,
-      44,    45,    46,    47,    48,    49,    50,    51,    52,    53,
-      54,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    42,    43,
-      44,    45,    46,    47,    48,    49,    50,    51,    52,    53,
-      54,    42,    43,    44,    45,    46,    47,    48,    49,    50,
-      51,    52,    53,    54,    28,    43,    44,    45,    46,    47,
-      48,    49,    50,    51,    52,    53,    54,    28,    42,    43,
-      44,    45,    46,    47,    48,    49,    50,    51,    52,    53,
-      54,    42,    43,    44,    45,    46,    47,    48,    49,    50,
-      51,    52,    53,    54,    28,     7,    -1,    -1,    10,    -1,
-      -1,    -1,    -1,    -1,    16,    17,    18,    28,    42,    43,
-      44,    45,    46,    47,    48,    49,    50,    51,    52,    53,
-      54,    42,    43,    44,    45,    46,    47,    48,    49,    50,
-      51,    52,    53,    54,    28,    44,    45,    46,    47,    48,
-      49,    50,    51,    52,    53,    54,    -1,    28,    42,    43,
-      44,    45,    46,    47,    48,    49,    50,    51,    52,    53,
-      54,    42,    43,    44,    45,    46,    47,    48,    49,    50,
-      51,    52,    53,    54,    29,    -1,    -1,    -1,    -1,    34,
-      35,    36,    37,    38,    39,    40,    46,    47,    48,    49,
-      50,    51,    52,    53,    54,    -1,    51,    -1,    -1,    -1,
-      55,    42,    43,    44,    45,    46,    47,    48,    49,    50,
-      51,    52,    53,    54,    44,    45,    46,    47,    48,    49,
-      50,    51,    52,    53,    54
+      26,     8,     5,    40,    29,    31,    88,     6,   148,    69,
+      23,    24,   152,    39,    40,     1,    41,     3,     0,     8,
+      40,    28,    48,    49,    27,     6,    52,    53,    54,    55,
+      56,    57,    58,    59,    60,    61,    62,    63,    64,    28,
+     100,     8,    33,    42,    43,    44,    45,    46,    47,    48,
+      49,    50,    51,    52,    53,    54,    10,    29,    44,    29,
+      10,    28,    16,    17,    90,    40,    16,    17,   128,    95,
+     130,   153,    41,   155,    11,    12,    13,    14,    15,    40,
+     140,   107,    32,     6,    33,   111,    29,   113,   114,    40,
+      29,     3,     4,     5,   154,    52,    53,    54,    10,     6,
+      29,    29,    29,    40,    29,   131,   132,    19,    20,     6,
+      22,    25,    28,    25,    26,    27,    40,    29,   144,    40,
+      32,    29,    34,    35,    36,    37,    38,    39,    40,     3,
+       4,     5,    28,     6,     6,    33,    10,    21,    40,    51,
+       7,    32,     6,    55,     7,    19,    20,     6,    22,     6,
+      32,    25,    26,    27,    32,    29,    -1,    23,    -1,    30,
+      34,    35,    36,    37,    38,    39,    40,     3,     4,     5,
+      -1,    -1,    -1,    -1,    10,    -1,    -1,    51,    -1,    -1,
+      -1,    55,    -1,    19,    20,     6,    22,    -1,    -1,    25,
+      26,    27,    -1,    29,    -1,    -1,    -1,    -1,    34,    35,
+      36,    37,    38,    39,    40,     6,    11,    12,    13,    14,
+      15,    -1,    -1,    -1,    -1,    51,    -1,    -1,     6,    55,
+      -1,    42,    43,    44,    45,    46,    47,    48,    49,    50,
+      51,    52,    53,    54,    -1,    40,    -1,    -1,    -1,    -1,
+      -1,    42,    43,    44,    45,    46,    47,    48,    49,    50,
+      51,    52,    53,    54,    42,    43,    44,    45,    46,    47,
+      48,    49,    50,    51,    52,    53,    54,    28,    43,    44,
+      45,    46,    47,    48,    49,    50,    51,    52,    53,    54,
+      28,    42,    43,    44,    45,    46,    47,    48,    49,    50,
+      51,    52,    53,    54,    42,    43,    44,    45,    46,    47,
+      48,    49,    50,    51,    52,    53,    54,    28,    44,    45,
+      46,    47,    48,    49,    50,    51,    52,    53,    54,    -1,
+      28,    42,    43,    44,    45,    46,    47,    48,    49,    50,
+      51,    52,    53,    54,    42,    43,    44,    45,    46,    47,
+      48,    49,    50,    51,    52,    53,    54,    28,    44,    45,
+      46,    47,    48,    49,    50,    51,    52,    53,    54,    -1,
+      28,    42,    43,    44,    45,    46,    47,    48,    49,    50,
+      51,    52,    53,    54,    42,    43,    44,    45,    46,    47,
+      48,    49,    50,    51,    52,    53,    54,    29,    -1,    -1,
+      -1,    -1,    34,    35,    36,    37,    38,    39,    40,    46,
+      47,    48,    49,    50,    51,    52,    53,    54,    -1,    51,
+      -1,    -1,    -1,    55,    42,    43,    44,    45,    46,    47,
+      48,    49,    50,    51,    52,    53,    54
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,     7,    10,    16,    17,    18,    58,    59,    60,    61,
-      64,    59,    11,    12,    13,    14,    15,    40,    62,    40,
-      62,    40,     0,    60,     6,    40,    33,    40,    29,    41,
-      59,    29,    62,    63,    29,    34,    35,    36,    37,    38,
-      39,    40,    51,    55,    69,    32,    63,    40,     8,    28,
-      69,    29,    41,    69,    69,    42,    43,    44,    45,    46,
-      47,    48,    49,    50,    51,    52,    53,    54,     6,    28,
-      62,    33,    65,    28,    69,    70,    69,    69,    69,    69,
-      69,    69,    69,    69,    69,    69,    69,    69,    69,    69,
-      65,    40,    66,     8,    28,     3,     4,     5,    19,    20,
-      25,    26,    27,    32,    64,    67,    68,    69,    69,    29,
-      29,     6,    69,    29,    29,    29,    65,     6,     6,    69,
-      40,     6,    69,    69,    69,    25,    28,    28,    28,    28,
-       6,    29,     6,     6,    65,    65,    69,    69,    21,     6,
-      28,    65,    69,     6,    28,    65
+       0,    10,    16,    17,    58,    59,    60,    61,    64,    11,
+      12,    13,    14,    15,    40,    62,    40,    40,    62,     0,
+      60,     6,    40,    33,    29,    40,    41,    59,    62,    63,
+      29,    29,    34,    35,    36,    37,    38,    39,    40,    51,
+      55,    70,    32,    40,     8,    28,    63,    70,    29,    41,
+      70,    70,    42,    43,    44,    45,    46,    47,    48,    49,
+      50,    51,    52,    53,    54,     6,    62,    33,    65,    28,
+      28,    70,    71,    70,    70,    70,    70,    70,    70,    70,
+      70,    70,    70,    70,    70,    70,    70,    40,    66,    65,
+       8,    28,     3,     4,     5,    19,    20,    22,    25,    26,
+      27,    32,    64,    67,    68,    70,    70,    29,    29,     6,
+      70,    29,    29,    29,    29,    65,     6,     6,    70,    40,
+       6,    70,    40,    70,    70,    25,    28,    28,    28,    28,
+      28,     6,    29,     6,     6,    65,    33,    65,    70,    70,
+      21,    23,    24,    69,     6,    28,    65,    40,     7,    32,
+      70,     6,     7,    66,    28,    66,     5,    65,     5,     6,
+       6
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    57,    58,    58,    59,    59,    60,    60,    60,    61,
-      61,    62,    62,    62,    62,    62,    62,    63,    63,    63,
-      64,    64,    65,    66,    66,    67,    67,    67,    67,    67,
-      67,    67,    68,    68,    68,    68,    68,    69,    69,    69,
-      69,    69,    69,    69,    69,    69,    69,    69,    69,    69,
-      69,    69,    69,    69,    69,    69,    69,    69,    69,    69,
-      69,    69,    70,    70,    70
+       0,    57,    58,    59,    59,    60,    60,    60,    61,    61,
+      62,    62,    62,    62,    62,    62,    63,    63,    63,    64,
+      64,    65,    66,    66,    67,    67,    67,    67,    67,    67,
+      67,    68,    68,    68,    68,    68,    68,    69,    69,    70,
+      70,    70,    70,    70,    70,    70,    70,    70,    70,    70,
+      70,    70,    70,    70,    70,    70,    70,    70,    70,    70,
+      70,    70,    70,    70,    71,    71,    71
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
 {
-       0,     2,     2,     1,     2,     1,     1,     2,     6,     7,
-       6,     1,     1,     1,     1,     1,     1,     4,     2,     0,
-       5,     3,     3,     2,     0,     2,     2,     1,     5,     5,
-       3,     2,     5,     7,     5,     7,     9,     1,     1,     1,
-       1,     1,     1,     1,     3,     3,     3,     3,     3,     3,
-       3,     3,     3,     3,     3,     3,     3,     3,     2,     2,
-       3,     4,     3,     1,     0
+       0,     2,     1,     2,     1,     1,     2,     6,     7,     6,
+       1,     1,     1,     1,     1,     1,     4,     2,     0,     5,
+       3,     3,     2,     0,     2,     2,     1,     5,     5,     3,
+       2,     5,     7,     5,     7,     9,     7,     6,     5,     1,
+       1,     1,     1,     1,     1,     1,     3,     3,     3,     3,
+       3,     3,     3,     3,     3,     3,     3,     3,     3,     3,
+       2,     2,     3,     4,     3,     1,     0
 };
 
 
@@ -1303,492 +1325,542 @@ yyreduce:
   YY_REDUCE_PRINT (yyn);
   switch (yyn)
     {
-  case 2: /* programa: TOKEN_START lista_declaraciones  */
-#line 104 "parser.y"
-                                    { 
-        /* $$ = createNodeProgram($2); */ 
-        printf("Programa analizado correctamente.\n");
+  case 2: /* programa: lista_declaraciones  */
+#line 105 "parser.y"
+                        { 
+        std::cout << "Programa" << std::endl; 
     }
-#line 1313 "parser.tab.c"
+#line 1334 "parser.tab.c"
     break;
 
-  case 3: /* programa: lista_declaraciones  */
-#line 108 "parser.y"
-                          { 
-        /* Opción si no obligas a usar START */ 
-    }
-#line 1321 "parser.tab.c"
-    break;
-
-  case 4: /* lista_declaraciones: lista_declaraciones declaracion  */
-#line 114 "parser.y"
+  case 3: /* lista_declaraciones: lista_declaraciones declaracion  */
+#line 111 "parser.y"
                                     { 
         addSibling((yyvsp[-1].nodo), (yyvsp[0].nodo)); 
         (yyval.nodo) = (yyvsp[-1].nodo);
     }
-#line 1330 "parser.tab.c"
+#line 1343 "parser.tab.c"
     break;
 
-  case 5: /* lista_declaraciones: declaracion  */
-#line 118 "parser.y"
+  case 4: /* lista_declaraciones: declaracion  */
+#line 115 "parser.y"
                   { 
         (yyval.nodo) = (yyvsp[0].nodo); 
     }
-#line 1338 "parser.tab.c"
+#line 1351 "parser.tab.c"
     break;
 
-  case 6: /* declaracion: funcion_decl  */
-#line 124 "parser.y"
+  case 5: /* declaracion: funcion_decl  */
+#line 121 "parser.y"
                  {
         (yyval.nodo) = (yyvsp[0].nodo);
+        std::cout << "declaracion funcion"<< std::endl;
     }
-#line 1346 "parser.tab.c"
+#line 1360 "parser.tab.c"
     break;
 
-  case 7: /* declaracion: var_decl TOKEN_END  */
-#line 127 "parser.y"
+  case 6: /* declaracion: var_decl TOKEN_END  */
+#line 125 "parser.y"
                          {
         (yyval.nodo) = (yyvsp[-1].nodo); 
+        std::cout << "declaracion variable"<< std::endl;
     }
-#line 1354 "parser.tab.c"
+#line 1369 "parser.tab.c"
     break;
 
-  case 8: /* declaracion: TOKEN_STRUCT TOKEN_ID TOKEN_LLAVE_OPEN lista_declaraciones TOKEN_LLAVE_CLOSE TOKEN_END  */
-#line 130 "parser.y"
+  case 7: /* declaracion: TOKEN_STRUCT TOKEN_ID TOKEN_LLAVE_OPEN lista_declaraciones TOKEN_LLAVE_CLOSE TOKEN_END  */
+#line 129 "parser.y"
                                                                                              {
         (yyval.nodo) = createStructNode((yyvsp[-4].valor_cadena), (yyvsp[-2].nodo));
-    }
-#line 1362 "parser.tab.c"
-    break;
-
-  case 9: /* funcion_decl: TOKEN_FUNC tipo TOKEN_ID TOKEN_PAREN_OPEN lista_params TOKEN_PAREN_CLOSE bloque  */
-#line 136 "parser.y"
-                                                                                    {
-        (yyval.nodo) = createFuncDeclNode((yyvsp[-5].tipo_dato), (yyvsp[-4].valor_cadena), (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1370 "parser.tab.c"
-    break;
-
-  case 10: /* funcion_decl: TOKEN_FUNC_VOID TOKEN_ID TOKEN_PAREN_OPEN lista_params TOKEN_PAREN_CLOSE bloque  */
-#line 139 "parser.y"
-                                                                                     {
-        (yyval.nodo) = createFuncDeclNode(TYPE_VOID, (yyvsp[-4].valor_cadena), (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "declaracion struct"<< std::endl;
     }
 #line 1378 "parser.tab.c"
     break;
 
-  case 11: /* tipo: TOKEN_TYPE_INT  */
-#line 145 "parser.y"
-                      { (yyval.tipo_dato) = TYPE_INT; }
-#line 1384 "parser.tab.c"
+  case 8: /* funcion_decl: TOKEN_FUNC tipo TOKEN_ID TOKEN_PAREN_OPEN lista_params TOKEN_PAREN_CLOSE bloque  */
+#line 137 "parser.y"
+                                                                                    {
+        (yyval.nodo) = createFuncDeclNode((yyvsp[-5].tipo_dato), (yyvsp[-4].valor_cadena), (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "funcion " << (yyvsp[-4].valor_cadena) << " con retorno " << (yyvsp[-5].tipo_dato) << std::endl;
+    }
+#line 1387 "parser.tab.c"
     break;
 
-  case 12: /* tipo: TOKEN_TYPE_REAL  */
-#line 146 "parser.y"
-                        { (yyval.tipo_dato) = TYPE_REAL; }
-#line 1390 "parser.tab.c"
-    break;
-
-  case 13: /* tipo: TOKEN_TYPE_BOOL  */
-#line 147 "parser.y"
-                        { (yyval.tipo_dato) = TYPE_BOOL; }
+  case 9: /* funcion_decl: TOKEN_FUNC TOKEN_ID TOKEN_PAREN_OPEN lista_params TOKEN_PAREN_CLOSE bloque  */
+#line 141 "parser.y"
+                                                                                {
+        (yyval.nodo) = createFuncDeclNode(TYPE_VOID, (yyvsp[-4].valor_cadena), (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "funcion sin retorno " << (yyvsp[-4].valor_cadena) << std::endl;
+    }
 #line 1396 "parser.tab.c"
     break;
 
-  case 14: /* tipo: TOKEN_TYPE_CHAR  */
+  case 10: /* tipo: TOKEN_TYPE_INT  */
 #line 148 "parser.y"
-                        { (yyval.tipo_dato) = TYPE_CHAR; }
+                      { (yyval.tipo_dato) = TYPE_INT; std::cout << "tipo entero " << std::endl;}
 #line 1402 "parser.tab.c"
     break;
 
-  case 15: /* tipo: TOKEN_TYPE_STRING  */
+  case 11: /* tipo: TOKEN_TYPE_REAL  */
 #line 149 "parser.y"
-                        { (yyval.tipo_dato) = TYPE_STRING; }
+                        { (yyval.tipo_dato) = TYPE_REAL; std::cout << "tipo real " << std::endl;}
 #line 1408 "parser.tab.c"
     break;
 
-  case 16: /* tipo: TOKEN_ID  */
+  case 12: /* tipo: TOKEN_TYPE_BOOL  */
 #line 150 "parser.y"
-                        { (yyval.tipo_dato) = TYPE_CUSTOM; }
+                        { (yyval.tipo_dato) = TYPE_BOOL; std::cout << "tipo booleano " << std::endl;}
 #line 1414 "parser.tab.c"
     break;
 
-  case 17: /* lista_params: lista_params TOKEN_COMMA tipo TOKEN_ID  */
-#line 154 "parser.y"
+  case 13: /* tipo: TOKEN_TYPE_CHAR  */
+#line 151 "parser.y"
+                        { (yyval.tipo_dato) = TYPE_CHAR; std::cout << "tipo caracter " << std::endl;}
+#line 1420 "parser.tab.c"
+    break;
+
+  case 14: /* tipo: TOKEN_TYPE_STRING  */
+#line 152 "parser.y"
+                        { (yyval.tipo_dato) = TYPE_STRING; std::cout << "tipo string " << std::endl;}
+#line 1426 "parser.tab.c"
+    break;
+
+  case 15: /* tipo: TOKEN_ID  */
+#line 153 "parser.y"
+                        { (yyval.tipo_dato) = TYPE_CUSTOM; std::cout << "tipo custom " << (yyvsp[0].valor_cadena) << std::endl;}
+#line 1432 "parser.tab.c"
+    break;
+
+  case 16: /* lista_params: lista_params TOKEN_COMMA tipo TOKEN_ID  */
+#line 157 "parser.y"
                                            {
         ASTNode* nuevoParam = createVarDeclNode((yyvsp[-1].tipo_dato), (yyvsp[0].valor_cadena), NULL);
         addSibling((yyvsp[-3].nodo), nuevoParam);
         (yyval.nodo) = (yyvsp[-3].nodo);
+        std::cout << ",parametro " << (yyvsp[0].valor_cadena);
     }
-#line 1424 "parser.tab.c"
+#line 1443 "parser.tab.c"
     break;
 
-  case 18: /* lista_params: tipo TOKEN_ID  */
-#line 159 "parser.y"
+  case 17: /* lista_params: tipo TOKEN_ID  */
+#line 163 "parser.y"
                     {
         (yyval.nodo) = createVarDeclNode((yyvsp[-1].tipo_dato), (yyvsp[0].valor_cadena), NULL);
+        std::cout << "parametro " << (yyvsp[0].valor_cadena);
     }
-#line 1432 "parser.tab.c"
+#line 1452 "parser.tab.c"
     break;
 
-  case 19: /* lista_params: %empty  */
-#line 162 "parser.y"
+  case 18: /* lista_params: %empty  */
+#line 167 "parser.y"
                   { (yyval.nodo) = NULL; }
-#line 1438 "parser.tab.c"
+#line 1458 "parser.tab.c"
     break;
 
-  case 20: /* var_decl: TOKEN_VAR tipo TOKEN_ID TOKEN_OP_ASIGN expresion  */
-#line 166 "parser.y"
+  case 19: /* var_decl: TOKEN_VAR tipo TOKEN_ID TOKEN_OP_ASIGN expresion  */
+#line 171 "parser.y"
                                                      {
         (yyval.nodo) = createVarDeclNode((yyvsp[-3].tipo_dato), (yyvsp[-2].valor_cadena), (yyvsp[0].nodo));
+        std::cout << "variable " << (yyvsp[-2].valor_cadena) << " inicializada con valor ";
     }
-#line 1446 "parser.tab.c"
+#line 1467 "parser.tab.c"
     break;
 
-  case 21: /* var_decl: TOKEN_VAR tipo TOKEN_ID  */
-#line 169 "parser.y"
+  case 20: /* var_decl: TOKEN_VAR tipo TOKEN_ID  */
+#line 175 "parser.y"
                               {
         (yyval.nodo) = createVarDeclNode((yyvsp[-1].tipo_dato), (yyvsp[0].valor_cadena), NULL);
+        std::cout << "variable " << (yyvsp[0].valor_cadena) << " sin inicializar " << std::endl;
     }
-#line 1454 "parser.tab.c"
+#line 1476 "parser.tab.c"
     break;
 
-  case 22: /* bloque: TOKEN_LLAVE_OPEN lista_instrucciones TOKEN_LLAVE_CLOSE  */
-#line 175 "parser.y"
+  case 21: /* bloque: TOKEN_LLAVE_OPEN lista_instrucciones TOKEN_LLAVE_CLOSE  */
+#line 182 "parser.y"
                                                            {
         (yyval.nodo) = (yyvsp[-1].nodo);
     }
-#line 1462 "parser.tab.c"
+#line 1484 "parser.tab.c"
     break;
 
-  case 23: /* lista_instrucciones: lista_instrucciones instruccion  */
-#line 181 "parser.y"
+  case 22: /* lista_instrucciones: lista_instrucciones instruccion  */
+#line 188 "parser.y"
                                     {
         addSibling((yyvsp[-1].nodo), (yyvsp[0].nodo));
         (yyval.nodo) = (yyvsp[-1].nodo);
     }
-#line 1471 "parser.tab.c"
+#line 1493 "parser.tab.c"
     break;
 
-  case 24: /* lista_instrucciones: %empty  */
-#line 185 "parser.y"
+  case 23: /* lista_instrucciones: %empty  */
+#line 192 "parser.y"
                   { (yyval.nodo) = NULL; }
-#line 1477 "parser.tab.c"
+#line 1499 "parser.tab.c"
     break;
 
-  case 25: /* instruccion: expresion TOKEN_END  */
-#line 189 "parser.y"
+  case 24: /* instruccion: expresion TOKEN_END  */
+#line 196 "parser.y"
                         { 
         /* Asignación o llamada a función: x = 5; */
         (yyval.nodo) = (yyvsp[-1].nodo); 
     }
-#line 1486 "parser.tab.c"
+#line 1508 "parser.tab.c"
     break;
 
-  case 26: /* instruccion: var_decl TOKEN_END  */
-#line 193 "parser.y"
+  case 25: /* instruccion: var_decl TOKEN_END  */
+#line 200 "parser.y"
                          { 
         /* Declaración local: var int x; */
         (yyval.nodo) = (yyvsp[-1].nodo); 
     }
-#line 1495 "parser.tab.c"
+#line 1517 "parser.tab.c"
     break;
 
-  case 27: /* instruccion: sentencia_control  */
-#line 197 "parser.y"
+  case 26: /* instruccion: sentencia_control  */
+#line 204 "parser.y"
                         { 
         /* If, While, For: ya vienen creados como nodo */
         (yyval.nodo) = (yyvsp[0].nodo); 
     }
-#line 1504 "parser.tab.c"
+#line 1526 "parser.tab.c"
     break;
 
-  case 28: /* instruccion: TOKEN_IO_OUT TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE TOKEN_END  */
-#line 201 "parser.y"
+  case 27: /* instruccion: TOKEN_IO_OUT TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE TOKEN_END  */
+#line 208 "parser.y"
                                                                           {
         /* Salida: print(expresion); */
         /* Usamos un nodo unario porque tiene 1 hijo (la expresión) */
         (yyval.nodo) = createUnaryNode(NODE_IO_OUT, (yyvsp[-2].nodo)); 
     }
-#line 1514 "parser.tab.c"
+#line 1536 "parser.tab.c"
     break;
 
-  case 29: /* instruccion: TOKEN_IO_IN TOKEN_PAREN_OPEN TOKEN_ID TOKEN_PAREN_CLOSE TOKEN_END  */
-#line 206 "parser.y"
+  case 28: /* instruccion: TOKEN_IO_IN TOKEN_PAREN_OPEN TOKEN_ID TOKEN_PAREN_CLOSE TOKEN_END  */
+#line 213 "parser.y"
                                                                         {
         /* Entrada: read(variable); */
         /* Usamos una función específica para guardar el nombre de la variable */
         (yyval.nodo) = createReadNode((yyvsp[-2].valor_cadena)); 
     }
-#line 1524 "parser.tab.c"
+#line 1546 "parser.tab.c"
     break;
 
-  case 30: /* instruccion: TOKEN_FUNC_RETURN expresion TOKEN_END  */
-#line 211 "parser.y"
+  case 29: /* instruccion: TOKEN_FUNC_RETURN expresion TOKEN_END  */
+#line 218 "parser.y"
                                             {
         /* Retorno con valor: return x + 1; */
         (yyval.nodo) = createReturnNode((yyvsp[-1].nodo)); 
     }
-#line 1533 "parser.tab.c"
+#line 1555 "parser.tab.c"
     break;
 
-  case 31: /* instruccion: TOKEN_BREAK TOKEN_END  */
-#line 215 "parser.y"
+  case 30: /* instruccion: TOKEN_BREAK TOKEN_END  */
+#line 222 "parser.y"
                             {
         /* Break; no tiene hijos */
         (yyval.nodo) = createNode(NODE_BREAK);
     }
-#line 1542 "parser.tab.c"
+#line 1564 "parser.tab.c"
     break;
 
-  case 32: /* sentencia_control: TOKEN_CMP_IF TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE bloque  */
-#line 222 "parser.y"
+  case 31: /* sentencia_control: TOKEN_CMP_IF TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE bloque  */
+#line 230 "parser.y"
                                                                      {
         (yyval.nodo) = createIfNode((yyvsp[-2].nodo), (yyvsp[0].nodo), NULL);
+        std::cout << "if " <<  std::endl;
     }
-#line 1550 "parser.tab.c"
+#line 1573 "parser.tab.c"
     break;
 
-  case 33: /* sentencia_control: TOKEN_CMP_IF TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE bloque TOKEN_CMP_ELSE bloque  */
-#line 225 "parser.y"
+  case 32: /* sentencia_control: TOKEN_CMP_IF TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE bloque TOKEN_CMP_ELSE bloque  */
+#line 234 "parser.y"
                                                                                              {
         (yyval.nodo) = createIfNode((yyvsp[-4].nodo), (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1558 "parser.tab.c"
-    break;
-
-  case 34: /* sentencia_control: TOKEN_REC_WHILE TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE bloque  */
-#line 230 "parser.y"
-                                                                          {
-        (yyval.nodo) = createWhileNode((yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1566 "parser.tab.c"
-    break;
-
-  case 35: /* sentencia_control: TOKEN_REC_DO bloque TOKEN_REC_WHILE TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE TOKEN_END  */
-#line 234 "parser.y"
-                                                                                                {
-        (yyval.nodo) = createDoWhileNode((yyvsp[-2].nodo), (yyvsp[-5].nodo)); 
-    }
-#line 1574 "parser.tab.c"
-    break;
-
-  case 36: /* sentencia_control: TOKEN_REC_FOR TOKEN_PAREN_OPEN expresion TOKEN_END expresion TOKEN_END expresion TOKEN_PAREN_CLOSE bloque  */
-#line 238 "parser.y"
-                                                                                                                {
-        (yyval.nodo) = createForNode((yyvsp[-6].nodo), (yyvsp[-4].nodo), (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "if else " <<  std::endl;
     }
 #line 1582 "parser.tab.c"
     break;
 
-  case 37: /* expresion: TOKEN_TRUE  */
-#line 244 "parser.y"
+  case 33: /* sentencia_control: TOKEN_REC_WHILE TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE bloque  */
+#line 240 "parser.y"
+                                                                          {
+        (yyval.nodo) = createWhileNode((yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "while " <<  std::endl;
+    }
+#line 1591 "parser.tab.c"
+    break;
+
+  case 34: /* sentencia_control: TOKEN_REC_DO bloque TOKEN_REC_WHILE TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE TOKEN_END  */
+#line 246 "parser.y"
+                                                                                                {
+        (yyval.nodo) = createDoWhileNode((yyvsp[-2].nodo), (yyvsp[-5].nodo));
+        std::cout << "do while " <<  std::endl;
+    }
+#line 1600 "parser.tab.c"
+    break;
+
+  case 35: /* sentencia_control: TOKEN_REC_FOR TOKEN_PAREN_OPEN expresion TOKEN_END expresion TOKEN_END expresion TOKEN_PAREN_CLOSE bloque  */
+#line 252 "parser.y"
+                                                                                                                {
+        (yyval.nodo) = createForNode((yyvsp[-6].nodo), (yyvsp[-4].nodo), (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "for " <<  std::endl;
+    }
+#line 1609 "parser.tab.c"
+    break;
+
+  case 36: /* sentencia_control: TOKEN_CMP_SWITCH TOKEN_PAREN_OPEN TOKEN_ID TOKEN_PAREN_CLOSE TOKEN_LLAVE_OPEN cases TOKEN_LLAVE_CLOSE  */
+#line 258 "parser.y"
+                                                                                                            {
+        std::cout << "switch " <<  std::endl;
+    }
+#line 1617 "parser.tab.c"
+    break;
+
+  case 37: /* cases: TOKEN_CMP_CASE TOKEN_ID TOKEN_START lista_instrucciones TOKEN_BREAK TOKEN_END  */
+#line 264 "parser.y"
+                                                                                  {;}
+#line 1623 "parser.tab.c"
+    break;
+
+  case 38: /* cases: TOKEN_CMP_DEFAULT TOKEN_START lista_instrucciones TOKEN_BREAK TOKEN_END  */
+#line 265 "parser.y"
+                                                                              {;}
+#line 1629 "parser.tab.c"
+    break;
+
+  case 39: /* expresion: TOKEN_TRUE  */
+#line 268 "parser.y"
                { 
-        (yyval.nodo) = createBoolNode(true); 
-    }
-#line 1590 "parser.tab.c"
-    break;
-
-  case 38: /* expresion: TOKEN_FALSE  */
-#line 247 "parser.y"
-                  { 
-        (yyval.nodo) = createBoolNode(false); 
-    }
-#line 1598 "parser.tab.c"
-    break;
-
-  case 39: /* expresion: TOKEN_INT  */
-#line 250 "parser.y"
-                { 
-        (yyval.nodo) = createIntNode((yyvsp[0].valor_entero));
-    }
-#line 1606 "parser.tab.c"
-    break;
-
-  case 40: /* expresion: TOKEN_REAL  */
-#line 253 "parser.y"
-                 {
-        (yyval.nodo) = createRealNode((yyvsp[0].valor_real)); 
-    }
-#line 1614 "parser.tab.c"
-    break;
-
-  case 41: /* expresion: TOKEN_CHAR  */
-#line 256 "parser.y"
-                 { 
-        (yyval.nodo) = createCharNode((yyvsp[0].valor_caracter)); 
-    }
-#line 1622 "parser.tab.c"
-    break;
-
-  case 42: /* expresion: TOKEN_STRING  */
-#line 259 "parser.y"
-                   { 
-        (yyval.nodo) = createStringNode((yyvsp[0].valor_cadena)); 
-    }
-#line 1630 "parser.tab.c"
-    break;
-
-  case 43: /* expresion: TOKEN_ID  */
-#line 262 "parser.y"
-               { 
-        (yyval.nodo) = createIdNode((yyvsp[0].valor_cadena)); 
+        (yyval.nodo) = createBoolNode(true);
+        std::cout << "true ";
     }
 #line 1638 "parser.tab.c"
     break;
 
-  case 44: /* expresion: expresion TOKEN_OP_PLUS expresion  */
-#line 265 "parser.y"
+  case 40: /* expresion: TOKEN_FALSE  */
+#line 272 "parser.y"
+                  { 
+        (yyval.nodo) = createBoolNode(false); 
+        std::cout << "false ";
+    }
+#line 1647 "parser.tab.c"
+    break;
+
+  case 41: /* expresion: TOKEN_INT  */
+#line 276 "parser.y"
+                { 
+        (yyval.nodo) = createIntNode((yyvsp[0].valor_entero));
+        std::cout << (yyvsp[0].valor_entero) << " ";
+    }
+#line 1656 "parser.tab.c"
+    break;
+
+  case 42: /* expresion: TOKEN_REAL  */
+#line 280 "parser.y"
+                 {
+        (yyval.nodo) = createRealNode((yyvsp[0].valor_real));
+        std::cout << (yyvsp[0].valor_real) << " ";
+    }
+#line 1665 "parser.tab.c"
+    break;
+
+  case 43: /* expresion: TOKEN_CHAR  */
+#line 284 "parser.y"
+                 { 
+        (yyval.nodo) = createCharNode((yyvsp[0].valor_caracter)); 
+        std::cout << (yyvsp[0].valor_caracter) << " ";
+    }
+#line 1674 "parser.tab.c"
+    break;
+
+  case 44: /* expresion: TOKEN_STRING  */
+#line 288 "parser.y"
+                   { 
+        (yyval.nodo) = createStringNode((yyvsp[0].valor_cadena)); 
+        std::cout << (yyvsp[0].valor_cadena) << " ";
+    }
+#line 1683 "parser.tab.c"
+    break;
+
+  case 45: /* expresion: TOKEN_ID  */
+#line 292 "parser.y"
+               { 
+        (yyval.nodo) = createIdNode((yyvsp[0].valor_cadena)); 
+        std::cout << (yyvsp[0].valor_cadena) << " ";
+    }
+#line 1692 "parser.tab.c"
+    break;
+
+  case 46: /* expresion: expresion TOKEN_OP_PLUS expresion  */
+#line 296 "parser.y"
                                         {
         (yyval.nodo) = createBinaryNode(TOKEN_OP_PLUS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "suma ";
     }
-#line 1646 "parser.tab.c"
+#line 1701 "parser.tab.c"
     break;
 
-  case 45: /* expresion: expresion TOKEN_OP_MINUS expresion  */
-#line 268 "parser.y"
+  case 47: /* expresion: expresion TOKEN_OP_MINUS expresion  */
+#line 300 "parser.y"
                                          {
         (yyval.nodo) = createBinaryNode(TOKEN_OP_MINUS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1654 "parser.tab.c"
-    break;
-
-  case 46: /* expresion: expresion TOKEN_OP_TIMES expresion  */
-#line 271 "parser.y"
-                                         {
-        (yyval.nodo) = createBinaryNode(TOKEN_OP_TIMES, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1662 "parser.tab.c"
-    break;
-
-  case 47: /* expresion: expresion TOKEN_OP_DIVIDE expresion  */
-#line 274 "parser.y"
-                                          {
-        (yyval.nodo) = createBinaryNode(TOKEN_OP_DIVIDE, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1670 "parser.tab.c"
-    break;
-
-  case 48: /* expresion: expresion TOKEN_OP_RESIDUO expresion  */
-#line 277 "parser.y"
-                                           {
-        (yyval.nodo) = createBinaryNode(TOKEN_OP_RESIDUO, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1678 "parser.tab.c"
-    break;
-
-  case 49: /* expresion: expresion TOKEN_OP_EQUALS expresion  */
-#line 280 "parser.y"
-                                          {
-        (yyval.nodo) = createBinaryNode(TOKEN_OP_EQUALS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1686 "parser.tab.c"
-    break;
-
-  case 50: /* expresion: expresion TOKEN_OP_NOT_EQUALS expresion  */
-#line 283 "parser.y"
-                                              {
-        (yyval.nodo) = createBinaryNode(TOKEN_OP_NOT_EQUALS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1694 "parser.tab.c"
-    break;
-
-  case 51: /* expresion: expresion TOKEN_OP_LESS_EQUALS expresion  */
-#line 286 "parser.y"
-                                               {
-        (yyval.nodo) = createBinaryNode(TOKEN_OP_LESS_EQUALS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1702 "parser.tab.c"
-    break;
-
-  case 52: /* expresion: expresion TOKEN_OP_GREATER_EQUALS expresion  */
-#line 289 "parser.y"
-                                                  {
-        (yyval.nodo) = createBinaryNode(TOKEN_OP_GREATER_EQUALS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "resta ";
     }
 #line 1710 "parser.tab.c"
     break;
 
-  case 53: /* expresion: expresion TOKEN_OP_LESS expresion  */
-#line 292 "parser.y"
+  case 48: /* expresion: expresion TOKEN_OP_TIMES expresion  */
+#line 304 "parser.y"
+                                         {
+        (yyval.nodo) = createBinaryNode(TOKEN_OP_TIMES, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "multiplicacion ";
+    }
+#line 1719 "parser.tab.c"
+    break;
+
+  case 49: /* expresion: expresion TOKEN_OP_DIVIDE expresion  */
+#line 308 "parser.y"
+                                          {
+        (yyval.nodo) = createBinaryNode(TOKEN_OP_DIVIDE, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "division ";
+    }
+#line 1728 "parser.tab.c"
+    break;
+
+  case 50: /* expresion: expresion TOKEN_OP_RESIDUO expresion  */
+#line 312 "parser.y"
+                                           {
+        (yyval.nodo) = createBinaryNode(TOKEN_OP_RESIDUO, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "modulo ";
+    }
+#line 1737 "parser.tab.c"
+    break;
+
+  case 51: /* expresion: expresion TOKEN_OP_EQUALS expresion  */
+#line 316 "parser.y"
+                                          {
+        (yyval.nodo) = createBinaryNode(TOKEN_OP_EQUALS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "igual a ";
+    }
+#line 1746 "parser.tab.c"
+    break;
+
+  case 52: /* expresion: expresion TOKEN_OP_NOT_EQUALS expresion  */
+#line 320 "parser.y"
+                                              {
+        (yyval.nodo) = createBinaryNode(TOKEN_OP_NOT_EQUALS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "diferente de ";
+    }
+#line 1755 "parser.tab.c"
+    break;
+
+  case 53: /* expresion: expresion TOKEN_OP_LESS_EQUALS expresion  */
+#line 324 "parser.y"
+                                               {
+        (yyval.nodo) = createBinaryNode(TOKEN_OP_LESS_EQUALS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "menor o igual a ";
+    }
+#line 1764 "parser.tab.c"
+    break;
+
+  case 54: /* expresion: expresion TOKEN_OP_GREATER_EQUALS expresion  */
+#line 328 "parser.y"
+                                                  {
+        (yyval.nodo) = createBinaryNode(TOKEN_OP_GREATER_EQUALS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "mayor o igual a ";
+    }
+#line 1773 "parser.tab.c"
+    break;
+
+  case 55: /* expresion: expresion TOKEN_OP_LESS expresion  */
+#line 332 "parser.y"
                                         {
         (yyval.nodo) = createBinaryNode(TOKEN_OP_LESS, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1718 "parser.tab.c"
-    break;
-
-  case 54: /* expresion: expresion TOKEN_OP_GREATER expresion  */
-#line 295 "parser.y"
-                                           {
-        (yyval.nodo) = createBinaryNode(TOKEN_OP_GREATER, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1726 "parser.tab.c"
-    break;
-
-  case 55: /* expresion: expresion TOKEN_OP_AND expresion  */
-#line 298 "parser.y"
-                                       {
-        (yyval.nodo) = createBinaryNode(TOKEN_OP_AND, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1734 "parser.tab.c"
-    break;
-
-  case 56: /* expresion: expresion TOKEN_OP_OR expresion  */
-#line 301 "parser.y"
-                                      {
-        (yyval.nodo) = createBinaryNode(TOKEN_OP_OR, (yyvsp[-2].nodo), (yyvsp[0].nodo));
-    }
-#line 1742 "parser.tab.c"
-    break;
-
-  case 57: /* expresion: TOKEN_ID TOKEN_OP_ASIGN expresion  */
-#line 305 "parser.y"
-                                        {
-        (yyval.nodo) = createAssignNode((yyvsp[-2].valor_cadena), (yyvsp[0].nodo));
-    }
-#line 1750 "parser.tab.c"
-    break;
-
-  case 58: /* expresion: TOKEN_OP_NOT expresion  */
-#line 308 "parser.y"
-                             {
-        (yyval.nodo) = createUnaryNode(TOKEN_OP_NOT, (yyvsp[0].nodo));
-    }
-#line 1758 "parser.tab.c"
-    break;
-
-  case 59: /* expresion: TOKEN_OP_MINUS expresion  */
-#line 311 "parser.y"
-                                            {
-        (yyval.nodo) = createUnaryNode(TOKEN_OP_MINUS, (yyvsp[0].nodo));
-    }
-#line 1766 "parser.tab.c"
-    break;
-
-  case 60: /* expresion: TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE  */
-#line 315 "parser.y"
-                                                   {
-        (yyval.nodo) = (yyvsp[-1].nodo); /* Aquí sí vale $$ = $2 porque ambos son nodos */
-    }
-#line 1774 "parser.tab.c"
-    break;
-
-  case 61: /* expresion: TOKEN_ID TOKEN_PAREN_OPEN lista_argumentos TOKEN_PAREN_CLOSE  */
-#line 319 "parser.y"
-                                                                   {
-        (yyval.nodo) = createFuncCallNode((yyvsp[-3].valor_cadena), (yyvsp[-1].nodo)); 
+        std::cout << "menor que ";
     }
 #line 1782 "parser.tab.c"
     break;
 
-  case 64: /* lista_argumentos: %empty  */
-#line 327 "parser.y"
+  case 56: /* expresion: expresion TOKEN_OP_GREATER expresion  */
+#line 336 "parser.y"
+                                           {
+        (yyval.nodo) = createBinaryNode(TOKEN_OP_GREATER, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "mayor que ";
+    }
+#line 1791 "parser.tab.c"
+    break;
+
+  case 57: /* expresion: expresion TOKEN_OP_AND expresion  */
+#line 340 "parser.y"
+                                       {
+        (yyval.nodo) = createBinaryNode(TOKEN_OP_AND, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "y ";
+    }
+#line 1800 "parser.tab.c"
+    break;
+
+  case 58: /* expresion: expresion TOKEN_OP_OR expresion  */
+#line 344 "parser.y"
+                                      {
+        (yyval.nodo) = createBinaryNode(TOKEN_OP_OR, (yyvsp[-2].nodo), (yyvsp[0].nodo));
+        std::cout << "o ";
+    }
+#line 1809 "parser.tab.c"
+    break;
+
+  case 59: /* expresion: TOKEN_ID TOKEN_OP_ASIGN expresion  */
+#line 348 "parser.y"
+                                        {
+        (yyval.nodo) = createAssignNode((yyvsp[-2].valor_cadena), (yyvsp[0].nodo));
+        std::cout << (yyvsp[-2].valor_cadena) << " asignacion ";
+    }
+#line 1818 "parser.tab.c"
+    break;
+
+  case 60: /* expresion: TOKEN_OP_NOT expresion  */
+#line 352 "parser.y"
+                             {
+        (yyval.nodo) = createUnaryNode(TOKEN_OP_NOT, (yyvsp[0].nodo));
+        std::cout << "negacion ";
+    }
+#line 1827 "parser.tab.c"
+    break;
+
+  case 61: /* expresion: TOKEN_OP_MINUS expresion  */
+#line 356 "parser.y"
+                                            {
+        (yyval.nodo) = createUnaryNode(TOKEN_OP_MINUS, (yyvsp[0].nodo));
+        std::cout << "negativo ";
+    }
+#line 1836 "parser.tab.c"
+    break;
+
+  case 62: /* expresion: TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE  */
+#line 360 "parser.y"
+                                                   {
+        (yyval.nodo) = (yyvsp[-1].nodo);
+        std::cout << "parentesis ";
+    }
+#line 1845 "parser.tab.c"
+    break;
+
+  case 63: /* expresion: TOKEN_ID TOKEN_PAREN_OPEN lista_argumentos TOKEN_PAREN_CLOSE  */
+#line 364 "parser.y"
+                                                                   {
+        (yyval.nodo) = createFuncCallNode((yyvsp[-3].valor_cadena), (yyvsp[-1].nodo)); 
+        std::cout << "llamada a funcion " << (yyvsp[-3].valor_cadena);
+    }
+#line 1854 "parser.tab.c"
+    break;
+
+  case 66: /* lista_argumentos: %empty  */
+#line 373 "parser.y"
                   { (yyval.nodo) = NULL; }
-#line 1788 "parser.tab.c"
+#line 1860 "parser.tab.c"
     break;
 
 
-#line 1792 "parser.tab.c"
+#line 1864 "parser.tab.c"
 
       default: break;
     }
@@ -1981,7 +2053,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 330 "parser.y"
+#line 376 "parser.y"
 
 
 void yyerror(const char *s){

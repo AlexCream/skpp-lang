@@ -1,0 +1,19 @@
+func int HOLA(){
+    var char OPTION = 'A';
+    for(X=0;X<10;A){
+        if(X <=10){
+            print("Hola Mundo");
+            if(Z < 10){
+                scan(B);
+                A = B + Z;
+                print(A);
+            }
+        }else{
+            print("Adios Mundo");
+        }
+    }
+    switch(A){
+        case C:
+        break;
+    }
+}
