@@ -30,4 +30,4 @@ bison -d src/parser.y
 g++ -std=c++17 main.cpp src/lex.yy.cpp src/parser.tab.c -lfl -o compilador.exe
 
 - EJECUTAR EL EXE
-./compilador.exe prueba.skpp
+./mi_compilador.exe prueba.skpp
