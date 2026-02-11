@@ -21,13 +21,13 @@ docker rmi cpp-compilador
 docker rmi -f cpp-compilador
 
 - CREAR EL FLEXLEXER (NO LO NECESITAS)
-flex -o src/lex.yy.cpp src/lexer.l  
+flex -o lex.yy.cpp lexer.l  
 
 - CREAR EL BISON 
-bison -d src/parser.y 
+bison -d parser.y 
 
 - CREAR EL COMPILADOR.EXE
-g++ -std=c++17 main.cpp src/lex.yy.cpp src/parser.tab.c -lfl -o compilador.exe
+g++ -std=c++17 main.cpp lex.yy.cpp parser.tab.c -lfl -o compilador
 
 - EJECUTAR EL EXE
 ./compilador.exe prueba.skpp
