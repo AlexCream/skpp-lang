@@ -1,1 +1,4 @@
-compilador.exe
+lex.yy.cpp
+parser.tab.c
+
+/build/

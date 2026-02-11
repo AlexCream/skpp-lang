@@ -20,14 +20,17 @@ docker rmi cpp-compilador
 - FORZAR ELIMINACION DE LA IMAGEN DEL CONTENEDOR
 docker rmi -f cpp-compilador
 
+
+## PARA EL PROGRAMA
+
 - CREAR EL FLEXLEXER (NO LO NECESITAS)
-flex -o src/lex.yy.cpp src/lexer.l  
+flex -o src/lex.yy.cpp originFiles/lexer.l  
 
 - CREAR EL BISON 
-bison -d src/parser.y 
+bison -d originFiles/parser.y -o src/parser.tab.c
 
 - CREAR EL COMPILADOR.EXE
-g++ -std=c++17 main.cpp src/lex.yy.cpp src/parser.tab.c -lfl -o compilador.exe
+g++ -std=c++17 src/main.cpp src/lex.yy.cpp src/parser.tab.c -lfl -o build/compilador-0-0-2
 
 - EJECUTAR EL EXE
-./compilador.exe prueba.skpp
+./build/mi_compilador tryCode/prueba.skpp

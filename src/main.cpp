@@ -27,7 +27,6 @@ int main(int argc, char* argv[]) {
 
     if (resultado == 0) {
         cout << ">> Análisis Exitoso. Mostrando AST:" << endl;
-        // Imprimimos el árbol iniciando con indentación 0
         printAST(rootNode, 0); 
     } else {
         cerr << ">> Errores encontrados." << endl;
