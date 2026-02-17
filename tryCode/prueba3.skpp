@@ -1,3 +1,0 @@
-func HOLA (int A, int B, string C) {
-    (A + B) * C;
-}

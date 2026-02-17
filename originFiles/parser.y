@@ -88,23 +88,20 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 %token TOKEN_PAREN_OPEN TOKEN_PAREN_CLOSE
 %token TOKEN_LLAVE_OPEN TOKEN_LLAVE_CLOSE
 
-/* ═══════════════════════════════════════════════════════
-   PRECEDENCIA DE OPERADORES
-   ═══════════════════════════════════════════════════════ */
+/*PRECEDENCIA DE OPERADORES*/
 %left TOKEN_OP_PLUS TOKEN_OP_MINUS
 %left TOKEN_OP_TIMES TOKEN_OP_DIVIDE TOKEN_OP_RESIDUO
 %right UMINUS  /* Para negación unaria */
 
-/* ═══════════════════════════════════════════════════════
-   DECLARACIÓN DE TIPOS
-   ═══════════════════════════════════════════════════════ */
+/*DECLARACIÓN DE TIPOS*/
 %type <nodo> programa lista_estructuras estructura
 %type <nodo> declaration_function
 %type <nodo> lista_instrucciones instruccion semiInstruction
 %type <nodo> complex_var_group complex_var_list variable_simple
 %type <nodo> bloque simple_key parentesis_simple
 %type <nodo> expresion number integer real
-%type <nodo> booleano relacional
+%type <nodo> booleano relacional logico comparacion
+%type <nodo> caracteres character string concatenacion
 %type <nodo> idCallVarFun func_call
 %type <nodo> parentesis_group parentesis_list parSimple
 %type <tipo_dato> tipo
@@ -270,6 +267,10 @@ expresion:
         $$ = $1;
         cout << "expresion booleana" << endl;
     }
+    | caracteres {
+        $$ = $1;
+        cout << "expresion de caracteres" << endl;
+    }
     | idCallVarFun {
         $$ = $1;
         cout << "expresion identificador" << endl;
@@ -285,10 +286,6 @@ booleano:
         $$ = createBoolNode(true);
         cout << "booleano: " << $1 << endl; 
     }
-    | TOKEN_OP_NOT booleano {
-        $$ = createUnaryNode(TOKEN_OP_NOT, $2);
-        cout << "negacion logica" << endl;
-    }
     | TOKEN_PAREN_OPEN booleano TOKEN_PAREN_CLOSE {
         $$ = $2;
         cout << "booleano entre parentesis" << endl;  
@@ -297,6 +294,117 @@ booleano:
         $$ = $1;
         cout << "expresion relacional" << endl;
     }
+    | comparacion {
+        $$ = $1;
+        cout << "expresion de comparacion" << endl;
+    }
+    | logico {
+        $$ = $1;
+        cout << "expresion logica" << endl;
+    }
+;
+
+logico:
+    TOKEN_OP_NOT booleano {
+        $$ = createUnaryNode(TOKEN_OP_NOT, $2);
+        cout << "negacion logica (!booleano)" << endl;
+    }
+    | TOKEN_OP_NOT idCallVarFun {
+        $$ = createUnaryNode(TOKEN_OP_NOT, $2);
+        cout << "negacion logica (!id)" << endl;
+    }
+    | booleano TOKEN_OP_OR booleano {
+        $$ = createBinaryNode(TOKEN_OP_OR, $1, $3);
+        cout << "OR logico (bool || bool)" << endl;
+    }
+    | booleano TOKEN_OP_AND booleano {
+        $$ = createBinaryNode(TOKEN_OP_AND, $1, $3);
+        cout << "AND logico (bool && bool)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_OR booleano {
+        $$ = createBinaryNode(TOKEN_OP_OR, $1, $3);
+        cout << "OR logico (id || bool)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_AND booleano {
+        $$ = createBinaryNode(TOKEN_OP_AND, $1, $3);
+        cout << "AND logico (id && bool)" << endl;
+    }
+    | booleano TOKEN_OP_OR idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_OR, $1, $3);
+        cout << "OR logico (bool || id)" << endl;
+    }
+    | booleano TOKEN_OP_AND idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_AND, $1, $3);
+        cout << "AND logico (bool && id)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_OR idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_OR, $1, $3);
+        cout << "OR logico (id || id)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_AND idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_AND, $1, $3);
+        cout << "AND logico (id && id)" << endl;
+    }
+;
+
+comparacion:
+    caracteres TOKEN_OP_EQUALS caracteres {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "comparacion: char == char" << endl;
+    }
+    | caracteres TOKEN_OP_NOT_EQUALS caracteres {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "comparacion: char != char" << endl;
+    }
+    | caracteres TOKEN_OP_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "comparacion: char == id" << endl;
+    }
+    | caracteres TOKEN_OP_NOT_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "comparacion: char != id" << endl;
+    }
+    | idCallVarFun TOKEN_OP_EQUALS caracteres {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "comparacion: id == char" << endl;
+    }
+    | idCallVarFun TOKEN_OP_NOT_EQUALS caracteres {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "comparacion: id != char" << endl;
+    }
+    | number TOKEN_OP_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "comparacion: num == num" << endl;
+    }
+    | number TOKEN_OP_NOT_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "comparacion: num != num" << endl;
+    }
+    | idCallVarFun TOKEN_OP_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "comparacion: id == num" << endl;
+    }
+    | idCallVarFun TOKEN_OP_NOT_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "comparacion: id != num" << endl;
+    }
+    | number TOKEN_OP_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "comparacion: num == id" << endl;
+    }
+    | number TOKEN_OP_NOT_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "comparacion: num != id" << endl;
+    }
+    | idCallVarFun TOKEN_OP_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "comparacion: id == id" << endl;
+    }
+    | idCallVarFun TOKEN_OP_NOT_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "comparacion: id != id" << endl;
+    }
+;
 
 relacional:
     number TOKEN_OP_GREATER number {
@@ -315,14 +423,6 @@ relacional:
         $$ = createBinaryNode(TOKEN_OP_GREATER_EQUALS, $1, $3);
         cout << "mayor o igual" << endl;
     }
-    | number TOKEN_OP_EQUALS number {
-        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
-        cout << "igual a" << endl;
-    }
-    | number TOKEN_OP_NOT_EQUALS number {
-        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
-        cout << "diferente de" << endl;
-    }
     | number TOKEN_OP_GREATER idCallVarFun {
         $$ = createBinaryNode(TOKEN_OP_GREATER, $1, $3);
         cout << "mayor que (num > id)" << endl;
@@ -338,14 +438,6 @@ relacional:
     | number TOKEN_OP_GREATER_EQUALS idCallVarFun {
         $$ = createBinaryNode(TOKEN_OP_GREATER_EQUALS, $1, $3);
         cout << "mayor o igual (num >= id)" << endl;
-    }
-    | number TOKEN_OP_EQUALS idCallVarFun {
-        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
-        cout << "igual a (num == id)" << endl;
-    }
-    | number TOKEN_OP_NOT_EQUALS idCallVarFun {
-        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
-        cout << "diferente de (num != id)" << endl;
     }
     | idCallVarFun TOKEN_OP_GREATER number {
         $$ = createBinaryNode(TOKEN_OP_GREATER, $1, $3);
@@ -363,14 +455,6 @@ relacional:
         $$ = createBinaryNode(TOKEN_OP_GREATER_EQUALS, $1, $3);
         cout << "mayor o igual (id >= num)" << endl;
     }
-    | idCallVarFun TOKEN_OP_EQUALS number {
-        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
-        cout << "igual a (id == num)" << endl;
-    }
-    | idCallVarFun TOKEN_OP_NOT_EQUALS number {
-        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
-        cout << "diferente de (id != num)" << endl;
-    }
     | idCallVarFun TOKEN_OP_GREATER idCallVarFun {
         $$ = createBinaryNode(TOKEN_OP_GREATER, $1, $3);
         cout << "mayor que (id > id)" << endl;
@@ -387,13 +471,45 @@ relacional:
         $$ = createBinaryNode(TOKEN_OP_GREATER_EQUALS, $1, $3);
         cout << "mayor o igual (id >= id)" << endl;
     }
-    | idCallVarFun TOKEN_OP_EQUALS idCallVarFun {
-        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
-        cout << "igual a (id == id)" << endl;
+;
+
+caracteres:
+    string {
+        $$ = $1;
+        cout << "constante string" << endl;
     }
-    | idCallVarFun TOKEN_OP_NOT_EQUALS idCallVarFun {
-        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
-        cout << "diferente de (id != id)" << endl;
+    | character {
+        $$ = $1;
+        cout << "constante caracter" << endl;
+    }
+    | concatenacion {
+        $$ = $1;
+        cout << "concatenacion" << endl;
+    }
+;
+
+concatenacion:
+    concatenacion TOKEN_OP_PLUS expresion {
+        $$ = createBinaryNode(TOKEN_OP_PLUS, $1, $3);
+        cout << "concatenacion: concat + expr" << endl;
+    }
+    | caracteres TOKEN_OP_PLUS expresion {
+        $$ = createBinaryNode(TOKEN_OP_PLUS, $1, $3);
+        cout << "concatenacion: char + expr" << endl;
+    }
+;
+
+character:
+    TOKEN_CHAR {
+        $$ = createCharNode($1);
+        cout << "caracter: " << $1 << endl;
+    }
+;
+
+string:
+    TOKEN_STRING {
+        $$ = createStringNode($1);
+        cout << "string: " << $1 << endl; 
     }
 ;
 
@@ -505,14 +621,14 @@ integer:
         $$ = createIntNode($1);
         cout << "entero: " << $1 << endl;         
     }
-;  // ← AGREGADO punto y coma
+;
 
 real:
     TOKEN_REAL {
         $$ = createRealNode($1);
         cout << "real: " << $1 << endl;         
     }
-;  // ← AGREGADO punto y coma
+;
 
 idCallVarFun:
     TOKEN_ID {
