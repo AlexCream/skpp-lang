@@ -24,13 +24,13 @@ docker rmi -f cpp-compilador
 ## PARA EL PROGRAMA
 
 - CREAR EL FLEXLEXER (NO LO NECESITAS)
-flex -o src/lex.yy.cpp originFiles/lexer.l  
+flex -o src/lex.yy.cpp originFiles/lexer.l
 
 - CREAR EL BISON 
 bison -d originFiles/parser.y -o src/parser.tab.c
 
 - CREAR EL COMPILADOR.EXE
-g++ -std=c++17 src/main.cpp src/lex.yy.cpp src/parser.tab.c -lfl -o build/compilador-0-0-2
+g++ -std=c++17 src/main.cpp src/ast.cpp  src/lex.yy.cpp src/parser.tab.c -lfl -o build/compilador-0-0-3
 
 - EJECUTAR EL EXE
 ./build/mi_compilador tryCode/prueba.skpp

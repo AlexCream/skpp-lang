@@ -1,0 +1,1 @@
+func int HOLA (int A, int B, string C) {}

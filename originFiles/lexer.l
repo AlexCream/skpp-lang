@@ -83,19 +83,9 @@
     return TOKEN_TYPE_STRING;
 }
 
-"struct" {
-    column_number += yyleng;
-    return TOKEN_STRUCT;
-}
-
 "func" {
     column_number += yyleng;
     return TOKEN_FUNC;
-}
-
-"void" {
-    column_number += yyleng;
-    return TOKEN_FUNC_VOID;
 }
 
 "return" {
