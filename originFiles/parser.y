@@ -104,6 +104,7 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 %type <nodo> complex_var_group complex_var_list variable_simple
 %type <nodo> bloque simple_key parentesis_simple
 %type <nodo> expresion number integer real
+%type <nodo> booleano relacional
 %type <nodo> idCallVarFun func_call
 %type <nodo> parentesis_group parentesis_list parSimple
 %type <tipo_dato> tipo
@@ -265,9 +266,134 @@ expresion:
         $$ = $1;
         cout << "expresion numerica" << endl;
     }
+    | booleano {
+        $$ = $1;
+        cout << "expresion booleana" << endl;
+    }
     | idCallVarFun {
         $$ = $1;
         cout << "expresion identificador" << endl;
+    }
+;
+
+booleano: 
+    TOKEN_FALSE {
+        $$ = createBoolNode(false);
+        cout << "booleano: " << $1 << endl; 
+    }
+    | TOKEN_TRUE {
+        $$ = createBoolNode(true);
+        cout << "booleano: " << $1 << endl; 
+    }
+    | TOKEN_OP_NOT booleano {
+        $$ = createUnaryNode(TOKEN_OP_NOT, $2);
+        cout << "negacion logica" << endl;
+    }
+    | TOKEN_PAREN_OPEN booleano TOKEN_PAREN_CLOSE {
+        $$ = $2;
+        cout << "booleano entre parentesis" << endl;  
+    }
+    | relacional {
+        $$ = $1;
+        cout << "expresion relacional" << endl;
+    }
+
+relacional:
+    number TOKEN_OP_GREATER number {
+        $$ = createBinaryNode(TOKEN_OP_GREATER, $1, $3);
+        cout << "mayor que" << endl;
+    }
+    | number TOKEN_OP_LESS number {
+        $$ = createBinaryNode(TOKEN_OP_LESS, $1, $3);
+        cout << "menor que" << endl;
+    }
+    | number TOKEN_OP_LESS_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_LESS_EQUALS, $1, $3);
+        cout << "menor o igual" << endl;
+    }
+    | number TOKEN_OP_GREATER_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_GREATER_EQUALS, $1, $3);
+        cout << "mayor o igual" << endl;
+    }
+    | number TOKEN_OP_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "igual a" << endl;
+    }
+    | number TOKEN_OP_NOT_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "diferente de" << endl;
+    }
+    | number TOKEN_OP_GREATER idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_GREATER, $1, $3);
+        cout << "mayor que (num > id)" << endl;
+    }
+    | number TOKEN_OP_LESS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_LESS, $1, $3);
+        cout << "menor que (num < id)" << endl;
+    }
+    | number TOKEN_OP_LESS_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_LESS_EQUALS, $1, $3);
+        cout << "menor o igual (num <= id)" << endl;
+    }
+    | number TOKEN_OP_GREATER_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_GREATER_EQUALS, $1, $3);
+        cout << "mayor o igual (num >= id)" << endl;
+    }
+    | number TOKEN_OP_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "igual a (num == id)" << endl;
+    }
+    | number TOKEN_OP_NOT_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "diferente de (num != id)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_GREATER number {
+        $$ = createBinaryNode(TOKEN_OP_GREATER, $1, $3);
+        cout << "mayor que (id > num)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_LESS number {
+        $$ = createBinaryNode(TOKEN_OP_LESS, $1, $3);
+        cout << "menor que (id < num)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_LESS_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_LESS_EQUALS, $1, $3);
+        cout << "menor o igual (id <= num)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_GREATER_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_GREATER_EQUALS, $1, $3);
+        cout << "mayor o igual (id >= num)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "igual a (id == num)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_NOT_EQUALS number {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "diferente de (id != num)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_GREATER idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_GREATER, $1, $3);
+        cout << "mayor que (id > id)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_LESS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_LESS, $1, $3);
+        cout << "menor que (id < id)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_LESS_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_LESS_EQUALS, $1, $3);
+        cout << "menor o igual (id <= id)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_GREATER_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_GREATER_EQUALS, $1, $3);
+        cout << "mayor o igual (id >= id)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_EQUALS, $1, $3);
+        cout << "igual a (id == id)" << endl;
+    }
+    | idCallVarFun TOKEN_OP_NOT_EQUALS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_NOT_EQUALS, $1, $3);
+        cout << "diferente de (id != id)" << endl;
     }
 ;
 
@@ -396,6 +522,14 @@ idCallVarFun:
     | func_call {
         $$ = $1;
         cout << "llamada a funcion" << endl; 
+    }
+    | TOKEN_FUNC {
+        char error_msg[200];
+        sprintf(error_msg, 
+            "Error: 'func' es una palabra reservada y no puede usarse como identificador en una expresión.\n"
+            "       Las palabras reservadas solo pueden usarse en su contexto específico.");
+        yyerror(error_msg);
+        YYABORT;  // Termina el parsing
     }
 ;
 

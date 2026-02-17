@@ -1,5 +1,3 @@
 func HOLA (int A, int B, string C) {
-    4 + 5 * A;
+    (A + B) * C;
 }
-
-HOLA();
