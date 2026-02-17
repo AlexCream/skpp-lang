@@ -1,1 +1,1 @@
-func int HOLA (int A, int B, string C) {}
+func HOLA (int A, int B, string C) {HOLA}

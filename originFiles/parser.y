@@ -113,6 +113,15 @@ estructura:
     }
 ;
 
+lista_instrucciones:
+    lista_instrucciones instruccion {
+        cout << "Nueva instruccion añadida" << endl;
+    }
+    | instruccion {
+        cout << "Instruccion" << endl;
+    }
+;
+
 declaration_function:
     TOKEN_FUNC TOKEN_ID complex_var_group simple_key {
         cout << "Proto metodo" << endl;
@@ -125,6 +134,21 @@ declaration_function:
     }
     | TOKEN_FUNC tipo TOKEN_ID complex_var_group bloque {
         cout << "Funcion" << endl;
+    }
+;
+
+instruccion:
+    semiInstruction {
+        cout << "Semiinstruccion" << endl;
+    }
+;
+
+semiInstruction:
+    expresion TOKEN_END {
+        cout << "expresion" << endl;
+    }
+    func_call TOKEN_END {
+        cout << "llamada a funcion" << endl;
     }
 ;
 
@@ -187,11 +211,85 @@ simple_key:
     }
 ;
 
-lista_instrucciones:
-    TOKEN_ID {
-        cout << "FIN" << endl;
+expresion:
+    number {
+        cout << "numeria" << endl;
+    }
+    booleano{
+        cout << "booleana" << endl;
+    }
+    caracteres{
+        cout << "caracteres" << endl;
     }
 ;
+
+number:
+    real {
+        cout << "constante real" << endl;
+    }
+    | integer {
+        cout << "constante entera" << endl;
+    }
+    | TOKEN_OP_MINUS number {
+        cout << "cambio de signo a un numero" << endl;
+    }
+    | TOKEN_OP_MINUS idCallVarFun {
+        cout << "cambio de signo a un identificador" << endl;  
+    }
+    | TOKEN_PAREN_OPEN number TOKEN_PAREN_CLOSE {
+        cout << "entre parentesis" << endl;  
+    }
+    | number opAritmeticos number {
+        cout << "entre numeros" << endl;  
+    }
+    | number opAritmeticos idCallVarFun {
+        cout << "entre numero y funcion" << endl;  
+    }
+    | idCallVarFun opAritmeticos number {
+        cout << "entre funcion y numero" << endl;  
+    }
+    | idCallVarFun opAritmeticos idCallVarFun {
+        cout << "entre funciones" << endl;  
+    }
+;
+
+opAritmeticos:
+    TOKEN_OP_RESIDUO {
+        cout << "residuo de division" << endl;  
+    }
+    | TOKEN_OP_DIVIDE {
+        cout << "division" << endl;  
+    }
+    | TOKEN_OP_TIMES {
+        cout << "multiplicacion" << endl;  
+    }
+    |  TOKEN_OP_PLUS {
+        cout << "suma" << endl;  
+    }
+    | TOKEN_OP_MINUS {
+        cout << "resta" << endl;  
+    }
+;
+
+idCallVarFun:
+    TOKEN_ID {
+        cout << "identificador" << endl; 
+    }
+    | func_call {
+        cout << "llamada a funcion" << endl; 
+    }
+;
+
+func_call:
+    TOKEN_ID parentesis_simple {
+        cout << "funcion simple" << endl; 
+    }
+    | TOKEN_ID parentesis_simple {
+        cout << "funcion con parametros" << endl; 
+    }
+;
+
+
 %%
 
 void yyerror(const char *s){
