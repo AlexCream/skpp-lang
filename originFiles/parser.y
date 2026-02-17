@@ -284,7 +284,7 @@ func_call:
     TOKEN_ID parentesis_simple {
         cout << "funcion simple" << endl; 
     }
-    | TOKEN_ID parentesis_simple {
+    | TOKEN_ID parentesis_group {
         cout << "funcion con parametros" << endl; 
     }
 ;
