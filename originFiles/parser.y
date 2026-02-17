@@ -46,6 +46,8 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
     double valor_real;
     char valor_caracter;
     char *valor_cadena;
+    struct ASTNode *nodo;        // ← AGREGADO
+    DataType tipo_dato;          // ← AGREGADO
 }
 
 /* TOKENS SIN VALOR */
@@ -60,9 +62,7 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 %token TOKEN_CMP_SWITCH TOKEN_CMP_CASE TOKEN_CMP_DEFAULT
 %token TOKEN_REC_WHILE TOKEN_REC_FOR TOKEN_REC_DO
 
-/*OPERADORES*/
-
-/*ARITMETICOS*/
+/*OPERADORES ARITMETICOS*/
 %token TOKEN_OP_TIMES TOKEN_OP_DIVIDE TOKEN_OP_RESIDUO
 %token TOKEN_OP_PLUS TOKEN_OP_MINUS
 
@@ -87,212 +87,363 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 %token TOKEN_CORCH_OPEN TOKEN_CORCH_CLOSE
 %token TOKEN_PAREN_OPEN TOKEN_PAREN_CLOSE
 %token TOKEN_LLAVE_OPEN TOKEN_LLAVE_CLOSE
+
+/* ═══════════════════════════════════════════════════════
+   PRECEDENCIA DE OPERADORES
+   ═══════════════════════════════════════════════════════ */
+%left TOKEN_OP_PLUS TOKEN_OP_MINUS
+%left TOKEN_OP_TIMES TOKEN_OP_DIVIDE TOKEN_OP_RESIDUO
+%right UMINUS  /* Para negación unaria */
+
+/* ═══════════════════════════════════════════════════════
+   DECLARACIÓN DE TIPOS
+   ═══════════════════════════════════════════════════════ */
+%type <nodo> programa lista_estructuras estructura
+%type <nodo> declaration_function
+%type <nodo> lista_instrucciones instruccion semiInstruction
+%type <nodo> complex_var_group complex_var_list variable_simple
+%type <nodo> bloque simple_key parentesis_simple
+%type <nodo> expresion number integer real
+%type <nodo> idCallVarFun func_call
+%type <nodo> parentesis_group parentesis_list parSimple
+%type <tipo_dato> tipo
+
 %%
 
 programa: 
     lista_estructuras {
+        rootNode = $1;
+        $$ = $1;
         cout << "programa" << endl;
     }
 ;
 
 lista_estructuras:
     lista_estructuras estructura {
+        addSibling($1, $2);
+        $$ = $1;
         cout << "Estructura nueva añadida a la inicial" << endl;
     }
     | estructura {
+        $$ = $1;
         cout << "Estructura inicial" << endl;
     }
 ;
 
 estructura:
     declaration_function {
+        $$ = $1;
         cout << "Declaracion de funcion" << endl;
     }
     | lista_instrucciones {
+        $$ = $1;
         cout << "Lista de instrucciones" << endl;
     }
 ;
 
 lista_instrucciones:
     lista_instrucciones instruccion {
+        addSibling($1, $2);
+        $$ = $1;
         cout << "Nueva instruccion añadida" << endl;
     }
     | instruccion {
+        $$ = $1;
         cout << "Instruccion" << endl;
     }
 ;
 
 declaration_function:
     TOKEN_FUNC TOKEN_ID complex_var_group simple_key {
-        cout << "Proto metodo" << endl;
+        $$ = createFuncDeclNode(TYPE_VOID, $2, $3, $4);
+        cout << "Proto metodo: " << $2 << endl;
     }
     | TOKEN_FUNC TOKEN_ID complex_var_group bloque {
-        cout << "Metodo" << endl;
+        $$ = createFuncDeclNode(TYPE_VOID, $2, $3, $4);
+        cout << "Metodo: " << $2 << endl;
     }
     | TOKEN_FUNC tipo TOKEN_ID complex_var_group simple_key {
-        cout << "Proto funcion" << endl;
+        $$ = createFuncDeclNode($2, $3, $4, $5);
+        cout << "Proto funcion: " << $3 << endl;
     }
     | TOKEN_FUNC tipo TOKEN_ID complex_var_group bloque {
-        cout << "Funcion" << endl;
+        $$ = createFuncDeclNode($2, $3, $4, $5);
+        cout << "Funcion: " << $3 << endl;
     }
 ;
 
 instruccion:
     semiInstruction {
+        $$ = $1;
         cout << "Semiinstruccion" << endl;
     }
 ;
 
 semiInstruction:
     expresion TOKEN_END {
+        $$ = $1;
         cout << "expresion" << endl;
-    }
-    func_call TOKEN_END {
-        cout << "llamada a funcion" << endl;
     }
 ;
 
 complex_var_group:
-    TOKEN_PAREN_OPEN complex_var_list TOKEN_PAREN_CLOSE{
+    TOKEN_PAREN_OPEN complex_var_list TOKEN_PAREN_CLOSE {
+        $$ = $2;
         cout << "Grupo de variables" << endl;
     }
     | parentesis_simple {
+        $$ = NULL;
         cout << "Parentesis vacio" << endl;
     }
+;
 
 complex_var_list:
     complex_var_list TOKEN_COMMA variable_simple {
+        addSibling($1, $3);
+        $$ = $1;
         cout << "Nueva variable añadida" << endl;     
     }
     | variable_simple {
+        $$ = $1;
         cout << "Nueva variable simple" << endl;     
     }
 ;
 
 variable_simple:
     tipo TOKEN_ID {
-        cout << $2 << endl;        
+        $$ = createVarDeclNode($1, $2, NULL);
+        cout << "Parametro: " << $2 << endl;        
     }
 ;
 
 tipo:
     TOKEN_TYPE_INT {
+        $$ = TYPE_INT;
         cout << "Tipo entero" << endl;
     }
     | TOKEN_TYPE_REAL {
+        $$ = TYPE_REAL;
         cout << "Tipo real" << endl;
     }
     | TOKEN_TYPE_BOOL {
+        $$ = TYPE_BOOL;
         cout << "Tipo booleano" << endl;
     }
     | TOKEN_TYPE_STRING {
+        $$ = TYPE_STRING;
         cout << "Tipo string" << endl;
     }
     | TOKEN_TYPE_CHAR {
+        $$ = TYPE_CHAR;
         cout << "Tipo caracter" << endl;
     }
 ;
 
 parentesis_simple:
     TOKEN_PAREN_OPEN TOKEN_PAREN_CLOSE {
+        $$ = NULL;
         cout << "parentesis_simple" << endl;
     }
 ;
 
 bloque:
     TOKEN_LLAVE_OPEN lista_instrucciones TOKEN_LLAVE_CLOSE {
+        $$ = $2;
         cout << "bloque" << endl;
     }
 ;
 
 simple_key:
     TOKEN_LLAVE_OPEN TOKEN_LLAVE_CLOSE {
+        $$ = NULL;
         cout << "bloque vacio" << endl;
     }
 ;
 
 expresion:
     number {
-        cout << "numeria" << endl;
+        $$ = $1;
+        cout << "expresion numerica" << endl;
     }
-    booleano{
-        cout << "booleana" << endl;
-    }
-    caracteres{
-        cout << "caracteres" << endl;
+    | idCallVarFun {
+        $$ = $1;
+        cout << "expresion identificador" << endl;
     }
 ;
 
 number:
     real {
+        $$ = $1;
         cout << "constante real" << endl;
     }
     | integer {
+        $$ = $1;
         cout << "constante entera" << endl;
     }
-    | TOKEN_OP_MINUS number {
+    | TOKEN_OP_MINUS number %prec UMINUS {
+        $$ = createUnaryNode(TOKEN_OP_MINUS, $2);
         cout << "cambio de signo a un numero" << endl;
     }
-    | TOKEN_OP_MINUS idCallVarFun {
+    | TOKEN_OP_MINUS idCallVarFun %prec UMINUS {
+        $$ = createUnaryNode(TOKEN_OP_MINUS, $2);
         cout << "cambio de signo a un identificador" << endl;  
     }
     | TOKEN_PAREN_OPEN number TOKEN_PAREN_CLOSE {
-        cout << "entre parentesis" << endl;  
+        $$ = $2;
+        cout << "numero entre parentesis" << endl;  
     }
-    | number opAritmeticos number {
-        cout << "entre numeros" << endl;  
+    | number TOKEN_OP_PLUS number {
+        $$ = createBinaryNode(TOKEN_OP_PLUS, $1, $3);
+        cout << "suma entre numeros" << endl;  
     }
-    | number opAritmeticos idCallVarFun {
-        cout << "entre numero y funcion" << endl;  
+    | number TOKEN_OP_MINUS number {
+        $$ = createBinaryNode(TOKEN_OP_MINUS, $1, $3);
+        cout << "resta entre numeros" << endl;  
     }
-    | idCallVarFun opAritmeticos number {
-        cout << "entre funcion y numero" << endl;  
+    | number TOKEN_OP_TIMES number {
+        $$ = createBinaryNode(TOKEN_OP_TIMES, $1, $3);
+        cout << "multiplicacion entre numeros" << endl;  
     }
-    | idCallVarFun opAritmeticos idCallVarFun {
-        cout << "entre funciones" << endl;  
+    | number TOKEN_OP_DIVIDE number {
+        $$ = createBinaryNode(TOKEN_OP_DIVIDE, $1, $3);
+        cout << "division entre numeros" << endl;  
+    }
+    | number TOKEN_OP_RESIDUO number {
+        $$ = createBinaryNode(TOKEN_OP_RESIDUO, $1, $3);
+        cout << "modulo entre numeros" << endl;  
+    }
+    | number TOKEN_OP_PLUS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_PLUS, $1, $3);
+        cout << "suma numero + identificador" << endl;  
+    }
+    | number TOKEN_OP_MINUS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_MINUS, $1, $3);
+        cout << "resta numero - identificador" << endl;  
+    }
+    | number TOKEN_OP_TIMES idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_TIMES, $1, $3);
+        cout << "multiplicacion numero * identificador" << endl;  
+    }
+    | number TOKEN_OP_DIVIDE idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_DIVIDE, $1, $3);
+        cout << "division numero / identificador" << endl;  
+    }
+    | number TOKEN_OP_RESIDUO idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_RESIDUO, $1, $3);
+        cout << "modulo numero % identificador" << endl;  
+    }
+    | idCallVarFun TOKEN_OP_PLUS number {
+        $$ = createBinaryNode(TOKEN_OP_PLUS, $1, $3);
+        cout << "suma identificador + numero" << endl;  
+    }
+    | idCallVarFun TOKEN_OP_MINUS number {
+        $$ = createBinaryNode(TOKEN_OP_MINUS, $1, $3);
+        cout << "resta identificador - numero" << endl;  
+    }
+    | idCallVarFun TOKEN_OP_TIMES number {
+        $$ = createBinaryNode(TOKEN_OP_TIMES, $1, $3);
+        cout << "multiplicacion identificador * numero" << endl;  
+    }
+    | idCallVarFun TOKEN_OP_DIVIDE number {
+        $$ = createBinaryNode(TOKEN_OP_DIVIDE, $1, $3);
+        cout << "division identificador / numero" << endl;  
+    }
+    | idCallVarFun TOKEN_OP_RESIDUO number {
+        $$ = createBinaryNode(TOKEN_OP_RESIDUO, $1, $3);
+        cout << "modulo identificador % numero" << endl;  
+    }
+    | idCallVarFun TOKEN_OP_PLUS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_PLUS, $1, $3);
+        cout << "suma entre identificadores" << endl;  
+    }
+    | idCallVarFun TOKEN_OP_MINUS idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_MINUS, $1, $3);
+        cout << "resta entre identificadores" << endl;  
+    }
+    | idCallVarFun TOKEN_OP_TIMES idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_TIMES, $1, $3);
+        cout << "multiplicacion entre identificadores" << endl;  
+    }
+    | idCallVarFun TOKEN_OP_DIVIDE idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_DIVIDE, $1, $3);
+        cout << "division entre identificadores" << endl;  
+    }
+    | idCallVarFun TOKEN_OP_RESIDUO idCallVarFun {
+        $$ = createBinaryNode(TOKEN_OP_RESIDUO, $1, $3);
+        cout << "modulo entre identificadores" << endl;  
     }
 ;
 
-opAritmeticos:
-    TOKEN_OP_RESIDUO {
-        cout << "residuo de division" << endl;  
+integer:
+    TOKEN_INT {
+        $$ = createIntNode($1);
+        cout << "entero: " << $1 << endl;         
     }
-    | TOKEN_OP_DIVIDE {
-        cout << "division" << endl;  
+;  // ← AGREGADO punto y coma
+
+real:
+    TOKEN_REAL {
+        $$ = createRealNode($1);
+        cout << "real: " << $1 << endl;         
     }
-    | TOKEN_OP_TIMES {
-        cout << "multiplicacion" << endl;  
-    }
-    |  TOKEN_OP_PLUS {
-        cout << "suma" << endl;  
-    }
-    | TOKEN_OP_MINUS {
-        cout << "resta" << endl;  
-    }
-;
+;  // ← AGREGADO punto y coma
 
 idCallVarFun:
     TOKEN_ID {
-        cout << "identificador" << endl; 
+        $$ = createIdNode($1);
+        cout << "identificador: " << $1 << endl; 
     }
     | func_call {
+        $$ = $1;
         cout << "llamada a funcion" << endl; 
     }
 ;
 
 func_call:
     TOKEN_ID parentesis_simple {
-        cout << "funcion simple" << endl; 
+        $$ = createFuncCallNode($1, NULL);
+        cout << "funcion sin parametros: " << $1 << endl; 
     }
     | TOKEN_ID parentesis_group {
-        cout << "funcion con parametros" << endl; 
+        $$ = createFuncCallNode($1, $2);
+        cout << "funcion con parametros: " << $1 << endl; 
     }
 ;
 
+parentesis_group:
+    TOKEN_PAREN_OPEN parentesis_list TOKEN_PAREN_CLOSE {
+        $$ = $2;
+        cout << "grupo de parametros" << endl; 
+    }
+;
+
+parentesis_list:
+    parentesis_list TOKEN_COMMA parSimple {
+        addSibling($1, $3);
+        $$ = $1;
+        cout << "nuevo parametro añadido" << endl; 
+    }
+    | parSimple {
+        $$ = $1;
+        cout << "primer parametro" << endl; 
+    }
+;
+
+parSimple:
+    idCallVarFun {
+        $$ = $1;
+        cout << "parametro: identificador" << endl; 
+    }
+    | number {
+        $$ = $1;
+        cout << "parametro: numero" << endl;         
+    }
+;
 
 %%
 
 void yyerror(const char *s){
-    cerr << "Error de sintaxis en linea " << line_number << ", columna " << column_number << ": " << s << endl;
+    cerr << "Error de sintaxis en linea " << line_number 
+         << ", columna " << column_number << ": " << s << endl;
     exit(1);
 }

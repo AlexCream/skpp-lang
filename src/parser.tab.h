@@ -105,7 +105,8 @@ extern int yydebug;
     TOKEN_PAREN_OPEN = 306,        /* TOKEN_PAREN_OPEN  */
     TOKEN_PAREN_CLOSE = 307,       /* TOKEN_PAREN_CLOSE  */
     TOKEN_LLAVE_OPEN = 308,        /* TOKEN_LLAVE_OPEN  */
-    TOKEN_LLAVE_CLOSE = 309        /* TOKEN_LLAVE_CLOSE  */
+    TOKEN_LLAVE_CLOSE = 309,       /* TOKEN_LLAVE_CLOSE  */
+    UMINUS = 310                   /* UMINUS  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -121,8 +122,10 @@ union YYSTYPE
     double valor_real;
     char valor_caracter;
     char *valor_cadena;
+    struct ASTNode *nodo;        // ← AGREGADO
+    DataType tipo_dato;          // ← AGREGADO
 
-#line 126 "src/parser.tab.h"
+#line 129 "src/parser.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
