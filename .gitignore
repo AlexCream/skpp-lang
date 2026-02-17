@@ -1,4 +1,6 @@
-lex.yy.cpp
-parser.tab.c
-
-/build/
+compilador.exe
+/.venv/
+/ui/
+/venv/
+server.py
+README.md

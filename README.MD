@@ -33,4 +33,4 @@ bison -d originFiles/parser.y -o src/parser.tab.c
 g++ -std=c++17 src/main.cpp src/lex.yy.cpp src/parser.tab.c -lfl -o build/compilador-0-0-2
 
 - EJECUTAR EL EXE
-./build/mi_compilador tryCode/prueba.skpp
+./mi_compilador.exe prueba.skpp
