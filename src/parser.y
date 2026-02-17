@@ -379,3 +379,4 @@ void yyerror(const char *s){
     cerr << "Error de sintaxis en linea " << line_number << ", columna " << column_number << ": " << s << endl;
     exit(1);
 }
+
