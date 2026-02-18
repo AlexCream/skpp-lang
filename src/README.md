@@ -28,11 +28,14 @@ Descarga desde https://python.org/downloads
 **Importante:** marca "Add Python to PATH" al instalar.
 
 ### 3. Arranca
-Doble clic en `iniciar.bat`  
-O desde terminal:
-```
-pip install flask
-python server.py
+1.-Crear entorno
+  python -m venv venv
+2.-inicializar
+  source venv/bin/activate.fish
+3.-Dirigirse la ruta de server.py
+ cd "ruta de server.py"
+4.-ejecutar
+  python server.py
 ```
 
 ### 4. Abre el navegador
