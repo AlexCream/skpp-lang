@@ -209,7 +209,37 @@ instruccion:
         $$ = $1;
         cout << "Retorno" << endl;
     }
+    estructurasControl {
+        $$ = $1;
+        cout << "Estructura de control" << endl;
+    }
 ;
+
+estructurasControl:
+    compareStruct {
+        $$ = $1;
+        cout << "Estructura de comparacion" << endl;
+    }
+;
+
+compareStruct:
+    conditionalStruct {
+        $$ = $1;
+        cout << "Estructura condicional" << endl;
+    }
+;
+
+conditionalStruct:
+    ifStruct {}
+    | ifStruct elseIFstruct {}
+    | ifStruct elseStruct {}
+    | ifStruct elseIFstruct elseStruct {}
+;
+
+ifStruct: {
+
+}
+
 
 retorno:
     TOKEN_FUNC_RETURN expresion {

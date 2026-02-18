@@ -34,3 +34,10 @@ g++ -std=c++17 src/main.cpp src/ast.cpp  src/lex.yy.cpp src/parser.tab.c -lfl -o
 
 - EJECUTAR EL EXE
 ./build/mi_compilador tryCode/prueba.skpp
+
+- COMPILACION PARA WINDOWS
+apt-get update
+
+apt-get install -y g++-mingw-w64-x86-64
+
+x86_64-w64-mingw32-g++ -std=c++17 src/main.cpp src/ast.cpp src/lex.yy.cpp src/parser.tab.c -o build/windows_compilador-0-1-4.exe -static
