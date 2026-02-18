@@ -1,0 +1,61 @@
+//SkibidiCalculadora de solo 2 valores :c 
+func MENU(){
+    var int SELECT;
+    print("Seleccionar alguna de las opciones");
+    print("1.-Suma");
+    print("2.-Resta");
+    print("3.-Multiplicacion");
+    print("4.-Division");
+    print("5.-Muerte termica del universo");
+    scan(SELECT);
+ 
+    var int TIME = 5;
+    
+    if(SELECT == 5){
+        print("El mundo morira en 5 segundos");
+        print(TIME);
+        TIME--;
+        print(TIME);
+        TIME--;
+        print(TIME);
+        TIME--;
+        print(TIME);
+        TIME--;
+        print(TIME);
+        TIME--;
+        print(TIME);
+        print("Adios mundo cruel");
+    }else{
+        var real X;
+        print("valor 1:");
+        scan(X);
+        var real Y;
+        print("valor 2:");
+        scan(Y);
+
+        var real Z;
+        
+        if(SELECT == 1) {
+            Z = X + Y;
+            print("La suma de "+X+" y "+Y+" es "+Z);
+        } else if (SELECT == 2) {
+            Z = X - Y;
+            print("La resta de "+X+" y "+Y+" es "+Z);
+        } else if (SELECT == 3){
+            Z = X * Y;
+            print("La multiplicacion de "+X+" y "+Y+" es "+Z);
+        }if(SELECT == 4){
+            Z = X / Y;
+            print("La division de "+X+" y "+Y+" es "+Z);
+        }
+        MENU();
+    }
+}
+
+if(A<B){
+    if(A>B){
+        print("Si hi");
+    }
+}else{
+    print("Na ha");
+}

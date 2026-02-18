@@ -5,6 +5,7 @@
     #include <string>
     #include "ast.h"
     #include "parser.tab.h"
+    extern int error_count;
 
     using namespace std;
     int line_number = 1;
@@ -305,16 +306,18 @@
 \n { line_number++; column_number = 1; }
 
 [A-Za-z_][A-Za-z0-9_]* {
-    cerr << "Error: Identificador '" << yytext
-                    << "' contiene caracteres en minuscula. Los identificadores se deben declarar en MAYUSCULA en linea "
-                    << line_number << ", columna " << column_number << endl;
-    exit(1);
+    cerr << "Error linea " << line_number 
+        << ", columna " << column_number 
+        << ": lexyc error, identificador '" << yytext
+        << "' contiene caracteres en minuscula. Los identificadores se deben declarar en MAYUSCULA" << endl;
+    error_count++;
 }
 
 . {
-    cerr << "Error: caracter invalido '" << yytext << "' en la linea "
-        << line_number << ", columna " << column_number << endl;
-    exit(1);
+    cerr << "Error lexico en linea" << line_number 
+        << ", columna " << column_number 
+        << ":  lexyc error, caracter invalido '" << yytext << endl;
+    error_count++;
 }
 
 %%

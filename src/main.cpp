@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cstdio>
 #include "ast.h" // Necesario para ver ASTNode y printAST
+extern int error_count;  // definida en parser.y
 
 using namespace std;
 
@@ -22,14 +23,14 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    cout << "Iniciando análisis..." << endl;
+    //cout << "Iniciando análisis..." << endl;
     int resultado = yyparse();
 
-    if (resultado == 0) {
+    if (error_count == 0) {       // si NO hay errores → muestra AST
         cout << ">> Análisis Exitoso. Mostrando AST:" << endl;
         printAST(rootNode, 0); 
     } else {
-        cerr << ">> Errores encontrados." << endl;
+        cerr << ">> Análisis completado con " << error_count << " error(es)." << endl;
     }
 
     fclose(yyin);

@@ -1,5 +1,67 @@
-func int Y(int X)
-{
-    print("Hola mundo");
-    return 4*X;
+//SkibidiCalculadora de solo 2 valores :c 
+func MENU(){
+    var int SELECT;
+    print("Seleccionar alguna de las opciones");
+    print("1.-Suma");
+    print("2.-Resta");
+    print("3.-Multiplicacion");
+    print("4.-Division");
+    print("5.-Muerte termica del universo");
+    scan SELECT;
+ 
+        if(SELECT = 1){
+            var int X;
+            print("valor 1:");
+            scan X;
+            var int Y;    
+            print("valor 2:");
+            scan Y;
+            var int Z = X + Y;
+            print(Z);
+
+        }if(SELECT = 2){
+            var int X;
+            print("valor 1:");
+            scan X;
+            var int Y;    
+            print("valor 2:");
+            scan Y;
+            var int Z = X - Y;
+            print(Z);
+
+        }if(SELECT = 3){
+            var int X;
+            print("valor 1:");
+            scan X;
+            var int Y;    
+            print("valor 2:");
+            scan Y;
+            var int Z = X * Y;
+            print(Z);
+        }if(SELECT = 4){
+            var int X;
+            print("valor 1:");
+            scan X;
+            var int Y;    
+            print("valor 2:");
+            scan Y;
+            var int Z = X / Y;
+            print(Z);
+        }if(SELECT = 5){
+            var int X=5;
+            print("El mundo morira en 5 segundos");
+            print(X);
+            X--;
+            print(X);
+            X--;
+            print(X);
+            X--;
+            print(X);
+            X--;
+            print(X);
+            X--;
+            print(X);
+            print("Adios mundo cruel");
+        }
+    
 }
