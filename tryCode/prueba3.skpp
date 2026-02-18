@@ -1,0 +1,5 @@
+func int Y(int X)
+{
+    print("Hola mundo");
+    return 4*X;
+}

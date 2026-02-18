@@ -204,6 +204,16 @@
     return TOKEN_OP_ASIGN;
 }
 
+"++" {
+    column_number += yyleng;
+    return TOKEN_OP_INCREMENT;
+}
+
+"--" {
+    column_number += yyleng;
+    return TOKEN_OP_DECREMENT;
+}
+
 "+" {
     column_number += yyleng;
     return TOKEN_OP_PLUS;
@@ -296,7 +306,7 @@
 
 [A-Za-z_][A-Za-z0-9_]* {
     cerr << "Error: Identificador '" << yytext
-                    << "' contiene caracteres en minuscula. Las variables se deben declarar en MAYUSCULA en linea "
+                    << "' contiene caracteres en minuscula. Los identificadores se deben declarar en MAYUSCULA en linea "
                     << line_number << ", columna " << column_number << endl;
     exit(1);
 }

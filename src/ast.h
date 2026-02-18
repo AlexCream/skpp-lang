@@ -129,7 +129,8 @@ ASTNode* createAssignNode(char* name, ASTNode* expr);
 ASTNode* createVarDeclNode(DataType type, char* name, ASTNode* init);
 ASTNode* createReturnNode(ASTNode* expr);
 ASTNode* createReadNode(char* varName);
-ASTNode* createNode(NodeType type); // Genérico (para break, etc)
+ASTNode* createWriteNode(ASTNode* expr);
+ASTNode* createNode(NodeType type);
 
 // Control de Flujo
 ASTNode* createIfNode(ASTNode* cond, ASTNode* thenB, ASTNode* elseB);

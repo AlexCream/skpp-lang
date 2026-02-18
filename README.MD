@@ -30,7 +30,7 @@ flex -o src/lex.yy.cpp originFiles/lexer.l
 bison -d originFiles/parser.y -o src/parser.tab.c
 
 - CREAR EL COMPILADOR.EXE
-g++ -std=c++17 src/main.cpp src/ast.cpp  src/lex.yy.cpp src/parser.tab.c -lfl -o build/compilador-0-0-3
+g++ -std=c++17 src/main.cpp src/ast.cpp  src/lex.yy.cpp src/parser.tab.c -lfl -o build/compilador-0-1-4
 
 - EJECUTAR EL EXE
 ./build/mi_compilador tryCode/prueba.skpp

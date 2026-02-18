@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "ast.h"
+#include "parser.tab.h"
 
 // Función auxiliar para reservar memoria
 ASTNode* createNode(NodeType type) {
@@ -96,6 +97,13 @@ ASTNode* createReadNode(char* varName) {
     return node;
 }
 
+ASTNode* createWriteNode(ASTNode* expr) {
+    ASTNode* node = createNode(NODE_IO_OUT);
+    node->data.unaryOp.operand = expr;
+    return node;
+}
+
+
 // --- CONTROL DE FLUJO ---
 
 ASTNode* createIfNode(ASTNode* cond, ASTNode* thenB, ASTNode* elseB) {
@@ -171,42 +179,206 @@ void printIndent(int level) {
     for (int i = 0; i < level; i++) printf("  ");
 }
 
+const char* getOperatorName(int op) {
+    // Estos valores dependen de cómo Bison asignó los números
+    // Puedes verificarlos en parser.tab.h
+    switch(op) {
+        // Aritméticos
+        case TOKEN_OP_PLUS: return "+";      // TOKEN_OP_PLUS
+        case TOKEN_OP_MINUS: return "-";      // TOKEN_OP_MINUS
+        case TOKEN_OP_TIMES: return "*";      // TOKEN_OP_TIMES
+        case TOKEN_OP_DIVIDE: return "/";      // TOKEN_OP_DIVIDE
+        case TOKEN_OP_RESIDUO: return "%";      // TOKEN_OP_RESIDUO
+        
+        // Incremento/Decremento (ajusta estos números según tu parser.tab.h)
+        case TOKEN_OP_INCREMENT: return "++";     // TOKEN_OP_INCREMENT
+        case TOKEN_OP_DECREMENT: return "--";     // TOKEN_OP_DECREMENT
+        
+        // Lógicos
+        case TOKEN_OP_AND: return "&&";     // TOKEN_OP_AND
+        case TOKEN_OP_OR: return "||";     // TOKEN_OP_OR
+        case TOKEN_OP_NOT: return "!";      // TOKEN_OP_NOT
+        
+        // Relacionales
+        case TOKEN_OP_EQUALS: return "==";     // TOKEN_OP_EQUALS
+        case TOKEN_OP_NOT_EQUALS: return "!=";     // TOKEN_OP_NOT_EQUALS
+        case TOKEN_OP_LESS: return "<";      // TOKEN_OP_LESS
+        case TOKEN_OP_GREATER: return ">";      // TOKEN_OP_GREATER
+        case TOKEN_OP_LESS_EQUALS: return "<=";     // TOKEN_OP_LESS_EQUALS
+        case TOKEN_OP_GREATER_EQUALS: return ">=";     // TOKEN_OP_GREATER_EQUALS
+        
+        default: 
+            return "UNKNOWN_OP";
+    }
+}
+
 void printAST(ASTNode* node, int level) {
     if (node == NULL) return;
 
     ASTNode* current = node;
     while (current != NULL) {
         printIndent(level);
-        printf("- Node Type: %d ", current->type);
         
         switch(current->type) {
-            case NODE_INT: printf("(INT: %d)\n", current->data.intValue); break;
-            case NODE_REAL: printf("(REAL: %f)\n", current->data.realValue); break;
-            case NODE_ID: printf("(ID: %s)\n", current->data.stringValue); break;
+            case NODE_INT: 
+                printf("- INT: %d\n", current->data.intValue); 
+                break;
+                
+            case NODE_REAL: 
+                printf("- REAL: %f\n", current->data.realValue); 
+                break;
+                
+            case NODE_BOOL:
+                printf("- BOOL: %s\n", current->data.boolValue ? "true" : "false");
+                break;
+                
+            case NODE_CHAR:
+                printf("- CHAR: '%c'\n", current->data.charValue);
+                break;
+                
+            case NODE_STRING:
+                printf("- STRING: \"%s\"\n", current->data.stringValue);
+                break;
+                
+            case NODE_ID: 
+                printf("- ID: %s\n", current->data.stringValue); 
+                break;
+                
             case NODE_BINARY_OP: 
-                printf("(OP: %d)\n", current->data.binOp.op);
-                printAST(current->data.binOp.left, level + 1);
-                printAST(current->data.binOp.right, level + 1);
+                printf("- BINARY_OP: %s (op=%d)\n", 
+                       getOperatorName(current->data.binOp.op),
+                       current->data.binOp.op);
+                printIndent(level); printf("  Left:\n");
+                printAST(current->data.binOp.left, level + 2);
+                printIndent(level); printf("  Right:\n");
+                printAST(current->data.binOp.right, level + 2);
                 break;
-            case NODE_FUNC_DECL:
-                printf("(FUNC: %s)\n", current->data.funcDecl.name);
-                printIndent(level+1); printf("Params:\n");
-                printAST(current->data.funcDecl.params, level+2);
-                printIndent(level+1); printf("Body:\n");
-                printAST(current->data.funcDecl.body, level+2);
+                
+            case NODE_UNARY_OP: 
+                printf("- UNARY_OP: %s (op=%d)\n", 
+                       getOperatorName(current->data.unaryOp.op),
+                       current->data.unaryOp.op);
+                printIndent(level); printf("  Operand:\n");
+                printAST(current->data.unaryOp.operand, level + 2);
                 break;
+                
+            case NODE_ASSIGN:
+                printf("- ASSIGN: %s\n", current->data.assign.name);
+                printIndent(level); printf("  Expression:\n");
+                printAST(current->data.assign.expression, level + 2);
+                break;
+                
             case NODE_VAR_DECL:
-                printf("(VAR: %s)\n", current->data.varDecl.name);
-                if(current->data.varDecl.assignment) 
-                    printAST(current->data.varDecl.assignment, level+1);
+                printf("- VAR_DECL: %s (type=%d)\n", 
+                       current->data.varDecl.name,
+                       current->data.varDecl.type);
+                if(current->data.varDecl.assignment) {
+                    printIndent(level); printf("  Initial value:\n");
+                    printAST(current->data.varDecl.assignment, level + 2);
+                }
                 break;
-            // ... Puedes agregar más casos para depurar ...
-            default: printf("\n");
+                
+            case NODE_FUNC_DECL:
+                printf("- FUNC_DECL: %s (return type=%d)\n", 
+                       current->data.funcDecl.name,
+                       current->data.funcDecl.returnType);
+                printIndent(level); printf("  Params:\n");
+                if (current->data.funcDecl.params) {
+                    printAST(current->data.funcDecl.params, level + 2);
+                } else {
+                    printIndent(level + 2); printf("(none)\n");
+                }
+                printIndent(level); printf("  Body:\n");
+                if (current->data.funcDecl.body) {
+                    printAST(current->data.funcDecl.body, level + 2);
+                } else {
+                    printIndent(level + 2); printf("(empty)\n");
+                }
+                break;
+                
+            case NODE_FUNC_CALL:
+                printf("- FUNC_CALL: %s\n", current->data.funcCall.name);
+                printIndent(level); printf("  Arguments:\n");
+                if (current->data.funcCall.args) {
+                    printAST(current->data.funcCall.args, level + 2);
+                } else {
+                    printIndent(level + 2); printf("(none)\n");
+                }
+                break;
+                
+            case NODE_IF:
+                printf("- IF\n");
+                printIndent(level); printf("  Condition:\n");
+                printAST(current->data.ifStmt.condition, level + 2);
+                printIndent(level); printf("  Then:\n");
+                printAST(current->data.ifStmt.thenBranch, level + 2);
+                if (current->data.ifStmt.elseBranch) {
+                    printIndent(level); printf("  Else:\n");
+                    printAST(current->data.ifStmt.elseBranch, level + 2);
+                }
+                break;
+                
+            case NODE_WHILE:
+                printf("- WHILE\n");
+                printIndent(level); printf("  Condition:\n");
+                printAST(current->data.whileStmt.condition, level + 2);
+                printIndent(level); printf("  Body:\n");
+                printAST(current->data.whileStmt.body, level + 2);
+                break;
+                
+            case NODE_DO_WHILE:
+                printf("- DO_WHILE\n");
+                printIndent(level); printf("  Body:\n");
+                printAST(current->data.whileStmt.body, level + 2);
+                printIndent(level); printf("  Condition:\n");
+                printAST(current->data.whileStmt.condition, level + 2);
+                break;
+                
+            case NODE_FOR:
+                printf("- FOR\n");
+                printIndent(level); printf("  Init:\n");
+                printAST(current->data.forStmt.init, level + 2);
+                printIndent(level); printf("  Condition:\n");
+                printAST(current->data.forStmt.condition, level + 2);
+                printIndent(level); printf("  Step:\n");
+                printAST(current->data.forStmt.step, level + 2);
+                printIndent(level); printf("  Body:\n");
+                printAST(current->data.forStmt.body, level + 2);
+                break;
+                
+            case NODE_RETURN:
+                printf("- RETURN\n");
+                if (current->data.unaryOp.operand) {
+                    printIndent(level); printf("  Value:\n");
+                    printAST(current->data.unaryOp.operand, level + 2);
+                }
+                break;
+                
+            case NODE_BREAK:
+                printf("- BREAK\n");
+                break;
+                
+            case NODE_IO_OUT:
+                printf("- PRINT\n");
+                printIndent(level); printf("  Expression:\n");
+                printAST(current->data.unaryOp.operand, level + 2);
+                break;
+                
+            case NODE_IO_IN:
+                printf("- READ: %s\n", current->data.stringValue);
+                break;
+                
+            case NODE_STRUCT_DECL:
+                printf("- STRUCT: %s\n", current->data.funcDecl.name);
+                printIndent(level); printf("  Fields:\n");
+                printAST(current->data.funcDecl.body, level + 2);
+                break;
+                
+            default: 
+                printf("- UNKNOWN NODE TYPE: %d\n", current->type);
         }
         
-        // Si tiene hijos específicos de control de flujo, imprímelos aquí
-        // (ej: ifStmt.thenBranch)
-        
+        // Procesar el siguiente hermano
         current = current->next;
     }
 }

@@ -83,30 +83,32 @@ extern int yydebug;
     TOKEN_OP_RESIDUO = 284,        /* TOKEN_OP_RESIDUO  */
     TOKEN_OP_PLUS = 285,           /* TOKEN_OP_PLUS  */
     TOKEN_OP_MINUS = 286,          /* TOKEN_OP_MINUS  */
-    TOKEN_OP_AND = 287,            /* TOKEN_OP_AND  */
-    TOKEN_OP_OR = 288,             /* TOKEN_OP_OR  */
-    TOKEN_OP_NOT = 289,            /* TOKEN_OP_NOT  */
-    TOKEN_OP_NOT_EQUALS = 290,     /* TOKEN_OP_NOT_EQUALS  */
-    TOKEN_OP_EQUALS = 291,         /* TOKEN_OP_EQUALS  */
-    TOKEN_OP_GREATER_EQUALS = 292, /* TOKEN_OP_GREATER_EQUALS  */
-    TOKEN_OP_LESS_EQUALS = 293,    /* TOKEN_OP_LESS_EQUALS  */
-    TOKEN_OP_LESS = 294,           /* TOKEN_OP_LESS  */
-    TOKEN_OP_GREATER = 295,        /* TOKEN_OP_GREATER  */
-    TOKEN_ID = 296,                /* TOKEN_ID  */
-    TOKEN_OP_ASIGN = 297,          /* TOKEN_OP_ASIGN  */
-    TOKEN_TRUE = 298,              /* TOKEN_TRUE  */
-    TOKEN_FALSE = 299,             /* TOKEN_FALSE  */
-    TOKEN_REAL = 300,              /* TOKEN_REAL  */
-    TOKEN_INT = 301,               /* TOKEN_INT  */
-    TOKEN_STRING = 302,            /* TOKEN_STRING  */
-    TOKEN_CHAR = 303,              /* TOKEN_CHAR  */
-    TOKEN_CORCH_OPEN = 304,        /* TOKEN_CORCH_OPEN  */
-    TOKEN_CORCH_CLOSE = 305,       /* TOKEN_CORCH_CLOSE  */
-    TOKEN_PAREN_OPEN = 306,        /* TOKEN_PAREN_OPEN  */
-    TOKEN_PAREN_CLOSE = 307,       /* TOKEN_PAREN_CLOSE  */
-    TOKEN_LLAVE_OPEN = 308,        /* TOKEN_LLAVE_OPEN  */
-    TOKEN_LLAVE_CLOSE = 309,       /* TOKEN_LLAVE_CLOSE  */
-    UMINUS = 310                   /* UMINUS  */
+    TOKEN_OP_INCREMENT = 287,      /* TOKEN_OP_INCREMENT  */
+    TOKEN_OP_DECREMENT = 288,      /* TOKEN_OP_DECREMENT  */
+    TOKEN_OP_AND = 289,            /* TOKEN_OP_AND  */
+    TOKEN_OP_OR = 290,             /* TOKEN_OP_OR  */
+    TOKEN_OP_NOT = 291,            /* TOKEN_OP_NOT  */
+    TOKEN_OP_NOT_EQUALS = 292,     /* TOKEN_OP_NOT_EQUALS  */
+    TOKEN_OP_EQUALS = 293,         /* TOKEN_OP_EQUALS  */
+    TOKEN_OP_GREATER_EQUALS = 294, /* TOKEN_OP_GREATER_EQUALS  */
+    TOKEN_OP_LESS_EQUALS = 295,    /* TOKEN_OP_LESS_EQUALS  */
+    TOKEN_OP_LESS = 296,           /* TOKEN_OP_LESS  */
+    TOKEN_OP_GREATER = 297,        /* TOKEN_OP_GREATER  */
+    TOKEN_ID = 298,                /* TOKEN_ID  */
+    TOKEN_OP_ASIGN = 299,          /* TOKEN_OP_ASIGN  */
+    TOKEN_TRUE = 300,              /* TOKEN_TRUE  */
+    TOKEN_FALSE = 301,             /* TOKEN_FALSE  */
+    TOKEN_REAL = 302,              /* TOKEN_REAL  */
+    TOKEN_INT = 303,               /* TOKEN_INT  */
+    TOKEN_STRING = 304,            /* TOKEN_STRING  */
+    TOKEN_CHAR = 305,              /* TOKEN_CHAR  */
+    TOKEN_CORCH_OPEN = 306,        /* TOKEN_CORCH_OPEN  */
+    TOKEN_CORCH_CLOSE = 307,       /* TOKEN_CORCH_CLOSE  */
+    TOKEN_PAREN_OPEN = 308,        /* TOKEN_PAREN_OPEN  */
+    TOKEN_PAREN_CLOSE = 309,       /* TOKEN_PAREN_CLOSE  */
+    TOKEN_LLAVE_OPEN = 310,        /* TOKEN_LLAVE_OPEN  */
+    TOKEN_LLAVE_CLOSE = 311,       /* TOKEN_LLAVE_CLOSE  */
+    UMINUS = 312                   /* UMINUS  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -115,7 +117,7 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 43 "originFiles/parser.y"
+#line 44 "originFiles/parser.y"
 
     int valor_entero;
     bool valor_booleano;
@@ -125,7 +127,7 @@ union YYSTYPE
     struct ASTNode *nodo;        // ← AGREGADO
     DataType tipo_dato;          // ← AGREGADO
 
-#line 129 "src/parser.tab.h"
+#line 131 "src/parser.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

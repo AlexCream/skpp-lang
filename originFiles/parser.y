@@ -30,6 +30,7 @@ extern ASTNode* createAssignNode(char* name, ASTNode* expr);
 extern ASTNode* createVarDeclNode(DataType type, char* name, ASTNode* init);
 extern ASTNode* createReturnNode(ASTNode* expr);
 extern ASTNode* createReadNode(char* varName);
+extern ASTNode* createWriteNode(ASTNode* expr);
 extern ASTNode* createIfNode(ASTNode* cond, ASTNode* thenB, ASTNode* elseB);
 extern ASTNode* createWhileNode(ASTNode* cond, ASTNode* body);
 extern ASTNode* createDoWhileNode(ASTNode* cond, ASTNode* body);
@@ -65,6 +66,7 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 /*OPERADORES ARITMETICOS*/
 %token TOKEN_OP_TIMES TOKEN_OP_DIVIDE TOKEN_OP_RESIDUO
 %token TOKEN_OP_PLUS TOKEN_OP_MINUS
+%token TOKEN_OP_INCREMENT TOKEN_OP_DECREMENT
 
 /*LOGICOS*/
 %token TOKEN_OP_AND TOKEN_OP_OR TOKEN_OP_NOT
@@ -91,11 +93,13 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 /*PRECEDENCIA DE OPERADORES*/
 %left TOKEN_OP_PLUS TOKEN_OP_MINUS
 %left TOKEN_OP_TIMES TOKEN_OP_DIVIDE TOKEN_OP_RESIDUO
-%right UMINUS  /* Para negación unaria */
+%right UMINUS
 
 /*DECLARACIÓN DE TIPOS*/
 %type <nodo> programa lista_estructuras estructura
 %type <nodo> declaration_function
+%type <nodo> metodo funcion
+%type <nodo> declaration_variable
 %type <nodo> lista_instrucciones instruccion semiInstruction
 %type <nodo> complex_var_group complex_var_list variable_simple
 %type <nodo> bloque simple_key parentesis_simple
@@ -105,6 +109,10 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 %type <nodo> idCallVarFun func_call
 %type <nodo> parentesis_group parentesis_list parSimple
 %type <tipo_dato> tipo
+%type <nodo> incremento
+%type <nodo> systemInOut
+%type <nodo> systemIn systemOut
+%type <nodo> retorno
 
 %%
 
@@ -152,21 +160,35 @@ lista_instrucciones:
 ;
 
 declaration_function:
+    metodo {
+        $$ = $1;
+        cout << "Metodo declaracion: " << endl;
+    }
+    | funcion {
+        $$ = $1;
+        cout << "Funcion declaracion: " << endl;
+    }
+;
+
+metodo:
     TOKEN_FUNC TOKEN_ID complex_var_group simple_key {
         $$ = createFuncDeclNode(TYPE_VOID, $2, $3, $4);
         cout << "Proto metodo: " << $2 << endl;
     }
     | TOKEN_FUNC TOKEN_ID complex_var_group bloque {
         $$ = createFuncDeclNode(TYPE_VOID, $2, $3, $4);
-        cout << "Metodo: " << $2 << endl;
+        cout << "Metodo completo: " << $2 << endl;
     }
-    | TOKEN_FUNC tipo TOKEN_ID complex_var_group simple_key {
+;
+
+funcion:
+    TOKEN_FUNC tipo TOKEN_ID complex_var_group simple_key {
         $$ = createFuncDeclNode($2, $3, $4, $5);
         cout << "Proto funcion: " << $3 << endl;
     }
     | TOKEN_FUNC tipo TOKEN_ID complex_var_group bloque {
         $$ = createFuncDeclNode($2, $3, $4, $5);
-        cout << "Funcion: " << $3 << endl;
+        cout << "Funcion completa: " << $3 << endl;
     }
 ;
 
@@ -174,6 +196,63 @@ instruccion:
     semiInstruction {
         $$ = $1;
         cout << "Semiinstruccion" << endl;
+    }
+    | declaration_variable TOKEN_END {
+        $$ = $1;
+        cout << "no inicializada" << endl;
+    }
+    | systemInOut TOKEN_END {
+        $$ = $1;
+        cout << "Acceso a consola" << endl;
+    }
+    | retorno TOKEN_END {
+        $$ = $1;
+        cout << "Retorno" << endl;
+    }
+;
+
+retorno:
+    TOKEN_FUNC_RETURN expresion {
+        $$ = createReturnNode($2);
+        cout << "Retorno de una expresion" << endl;
+    }
+    | TOKEN_FUNC_RETURN {
+        $$ = createReturnNode(nullptr);
+        cout << "Retorno vacio" << endl;
+    }
+;
+
+systemInOut:
+    systemIn {
+        $$ = $1;
+        cout << "Entrada desde consola" << endl;
+    }
+    | systemOut {
+        $$ = $1;
+        cout << "Salida a consola" << endl;
+    }
+;
+
+systemIn:
+    TOKEN_IO_IN TOKEN_PAREN_OPEN TOKEN_ID TOKEN_PAREN_CLOSE {
+        $$ = createReadNode($3);
+    }
+;
+
+systemOut:
+    TOKEN_IO_OUT TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE {
+        $$ = createWriteNode($3);
+    }
+;
+
+declaration_variable:
+    TOKEN_VAR tipo TOKEN_ID TOKEN_OP_ASIGN expresion {
+        $$ = createVarDeclNode($2, $3, $5);
+        cout << "inicializada" << endl;
+    }
+    | TOKEN_VAR tipo TOKEN_ID {
+        $$ = createVarDeclNode($2, $3, nullptr);
+        cout << "no inicializada" << endl;
     }
 ;
 
@@ -263,6 +342,10 @@ expresion:
         $$ = $1;
         cout << "expresion numerica" << endl;
     }
+    | incremento {
+        $$ = $1;
+        cout << "expresion incremento" << endl;
+    }
     | booleano {
         $$ = $1;
         cout << "expresion booleana" << endl;
@@ -274,6 +357,25 @@ expresion:
     | idCallVarFun {
         $$ = $1;
         cout << "expresion identificador" << endl;
+    }
+;
+
+incremento:
+    TOKEN_OP_INCREMENT TOKEN_ID {
+        $$ = createUnaryNode(TOKEN_OP_INCREMENT, createIdNode($2));
+        cout << "pre-incremento: ++" << $2 << endl;
+    }
+    | TOKEN_OP_DECREMENT TOKEN_ID {
+        $$ = createUnaryNode(TOKEN_OP_DECREMENT, createIdNode($2));
+        cout << "pre-decremento: --" << $2 << endl;
+    }
+    | TOKEN_ID TOKEN_OP_INCREMENT {
+        $$ = createUnaryNode(TOKEN_OP_INCREMENT, createIdNode($1));
+        cout << "post-incremento: " << $1 << "++" << endl;
+    }
+    | TOKEN_ID TOKEN_OP_DECREMENT {
+        $$ = createUnaryNode(TOKEN_OP_DECREMENT, createIdNode($1));
+        cout << "post-decremento: " << $1 << "--" << endl;
     }
 ;
 
@@ -639,14 +741,6 @@ idCallVarFun:
         $$ = $1;
         cout << "llamada a funcion" << endl; 
     }
-    | TOKEN_FUNC {
-        char error_msg[200];
-        sprintf(error_msg, 
-            "Error: 'func' es una palabra reservada y no puede usarse como identificador en una expresión.\n"
-            "       Las palabras reservadas solo pueden usarse en su contexto específico.");
-        yyerror(error_msg);
-        YYABORT;  // Termina el parsing
-    }
 ;
 
 func_call:
@@ -680,13 +774,9 @@ parentesis_list:
 ;
 
 parSimple:
-    idCallVarFun {
+    expresion {
         $$ = $1;
         cout << "parametro: identificador" << endl; 
-    }
-    | number {
-        $$ = $1;
-        cout << "parametro: numero" << endl;         
     }
 ;
 
