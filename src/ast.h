@@ -22,6 +22,9 @@ typedef enum {
     NODE_SWITCH, NODE_CASE,
     NODE_BLOCK, // Para { ... }
 
+    // Arrays
+    NODE_ARRAY_DECL, NODE_ARRAY_ACCESS, NODE_ARRAY_ASSIGN,
+
     // Estructuras Globales
     NODE_FUNC_DECL, NODE_STRUCT_DECL, NODE_PROGRAM
 } NodeType;
@@ -75,7 +78,19 @@ typedef struct ASTNode {
             char* name;
             struct ASTNode* expression;
         } assign;
+        //cosa para los arrays
+        struct { 
+            DataType elemType;
+            char* name; 
+            ASTNode* size; 
+            ASTNode* init; 
+        } arrayDecl;
 
+        struct { 
+            char* name; 
+            ASTNode* index;
+        } arrayAccess;
+        
         // --- CONTROL DE FLUJO ---
         struct {
             struct ASTNode* condition;
@@ -152,6 +167,11 @@ ASTNode* createForNode(ASTNode* init, ASTNode* cond, ASTNode* step, ASTNode* bod
 //nodos de switch
 ASTNode* createSwitchNode(ASTNode* expr, ASTNode* cases);
 ASTNode* createCaseNode(ASTNode* value, ASTNode* body);
+
+// Arrays
+ASTNode* createArrayDeclNode(DataType elemType, char* name, ASTNode* size, ASTNode* init);
+ASTNode* createArrayAccessNode(char* name, ASTNode* index);
+ASTNode* createArrayAssignNode(char* name, ASTNode* index, ASTNode* expr);
 
 // Globales
 ASTNode* createFuncDeclNode(DataType returnType, char* name, ASTNode* params, ASTNode* body);

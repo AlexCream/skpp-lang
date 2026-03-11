@@ -37,6 +37,9 @@ extern ASTNode* createDoWhileNode(ASTNode* cond, ASTNode* body);
 extern ASTNode* createForNode(ASTNode* init, ASTNode* cond, ASTNode* step, ASTNode* body);
 extern ASTNode* createSwitchNode(ASTNode* expr, ASTNode* cases);
 extern ASTNode* createCaseNode(ASTNode* value, ASTNode* body);
+extern ASTNode* createArrayDeclNode(DataType elemType, char* name, ASTNode* size, ASTNode* init);
+extern ASTNode* createArrayAccessNode(char* name, ASTNode* index);
+extern ASTNode* createArrayAssignNode(char* name, ASTNode* index, ASTNode* expr);
 extern ASTNode* createFuncDeclNode(DataType returnType, char* name, ASTNode* params, ASTNode* body);
 extern ASTNode* createFuncCallNode(char* name, ASTNode* args);
 extern ASTNode* createStructNode(char* name, ASTNode* fields);
@@ -124,6 +127,7 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 %type <nodo> forStruct
 %type <nodo> whileStruct doWhileStruct
 %type <nodo> retorno
+%type <nodo> array_init array_init_list
 
 %define parse.error verbose
 %%
@@ -456,6 +460,28 @@ declaration_variable:
         $$ = createVarDeclNode($2, $3, nullptr);
         //cout << "no inicializada" << endl;
     }
+    | TOKEN_VAR tipo TOKEN_ID TOKEN_CORCH_OPEN expresion TOKEN_CORCH_CLOSE {
+        $$ = createArrayDeclNode($2, $3, $5, NULL);
+    }
+    | TOKEN_VAR tipo TOKEN_ID TOKEN_CORCH_OPEN expresion TOKEN_CORCH_CLOSE TOKEN_OP_ASIGN array_init {
+        $$ = createArrayDeclNode($2, $3, $5, $8);
+    }
+;
+
+array_init:
+    TOKEN_LLAVE_OPEN array_init_list TOKEN_LLAVE_CLOSE {
+        $$ = $2;
+    }
+;
+
+array_init_list:
+    array_init_list TOKEN_COMMA expresion {
+        addSibling($1, $3);
+        $$ = $1;
+    }
+    | expresion {
+        $$ = $1;
+    }
 ;
 
 semiInstruction:
@@ -547,6 +573,9 @@ asignacion:
     TOKEN_ID TOKEN_OP_ASIGN expresion {
         $$ = createAssignNode($1, $3);
         //cout << "Asignacion: " << $1 << " = expresion" << endl;
+    }
+    | TOKEN_ID TOKEN_CORCH_OPEN expresion TOKEN_CORCH_CLOSE TOKEN_OP_ASIGN expresion {
+        $$ = createArrayAssignNode($1, $3, $6);
     }
 ;
 
@@ -1000,11 +1029,14 @@ real:
 idCallVarFun:
     TOKEN_ID {
         $$ = createIdNode($1);
-        //cout << "identificador: " << $1 << endl; 
+        //cout << "identificador: " << $1 << endl;
     }
     | func_call {
         $$ = $1;
-        //cout << "llamada a funcion" << endl; 
+        //cout << "llamada a funcion" << endl;
+    }
+    | TOKEN_ID TOKEN_CORCH_OPEN expresion TOKEN_CORCH_CLOSE {
+        $$ = createArrayAccessNode($1, $3);
     }
 ;
 
