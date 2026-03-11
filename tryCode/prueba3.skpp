@@ -14,7 +14,7 @@ func MENU(){
     if(SELECT == 5){
         print("El mundo morira en 5 segundos");
         print(TIME);
-        TIME--;
+        TIME;
         print(TIME);
         TIME--;
         print(TIME);
