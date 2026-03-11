@@ -35,6 +35,11 @@ extern ASTNode* createIfNode(ASTNode* cond, ASTNode* thenB, ASTNode* elseB);
 extern ASTNode* createWhileNode(ASTNode* cond, ASTNode* body);
 extern ASTNode* createDoWhileNode(ASTNode* cond, ASTNode* body);
 extern ASTNode* createForNode(ASTNode* init, ASTNode* cond, ASTNode* step, ASTNode* body);
+extern ASTNode* createSwitchNode(ASTNode* expr, ASTNode* cases);
+extern ASTNode* createCaseNode(ASTNode* value, ASTNode* body);
+extern ASTNode* createArrayDeclNode(DataType elemType, char* name, ASTNode* size, ASTNode* init);
+extern ASTNode* createArrayAccessNode(char* name, ASTNode* index);
+extern ASTNode* createArrayAssignNode(char* name, ASTNode* index, ASTNode* expr);
 extern ASTNode* createFuncDeclNode(DataType returnType, char* name, ASTNode* params, ASTNode* body);
 extern ASTNode* createFuncCallNode(char* name, ASTNode* args);
 extern ASTNode* createStructNode(char* name, ASTNode* fields);
@@ -114,9 +119,15 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 %type <nodo> systemInOut
 %type <nodo> systemIn systemOut
 %type <nodo> estructurasControl
-%type <nodo> compareStruct
+%type <nodo> compareStruct repetitiveStruc
 %type <nodo> ifStruct elseStructs
+%type <nodo> switchStruct trueSwitch protoSwitch
+%type <nodo> cases switchCase switchCaseA switchCaseB
+%type <nodo> switchDefault protoDefault trueDefault
+%type <nodo> forStruct
+%type <nodo> whileStruct doWhileStruct
 %type <nodo> retorno
+%type <nodo> array_init array_init_list
 
 %define parse.error verbose
 %%
@@ -230,12 +241,145 @@ estructurasControl:
         $$ = $1;
         //cout << "Estructura de comparacion" << endl;
     }
+    | repetitiveStruc {
+        $$ = $1;
+        //cout << "Estructura de comparacion" << endl;
+    }
+;
+
+repetitiveStruc:
+    whileStruct{
+        $$ = $1;
+    }
+    | forStruct{
+        $$ = $1;
+    }
+    | doWhileStruct{
+        $$ = $1;
+    }
+;
+
+whileStruct:
+    TOKEN_REC_WHILE TOKEN_PAREN_OPEN booleano TOKEN_PAREN_CLOSE bloque{
+        $$ = createWhileNode($3, $5);
+    }
+    | TOKEN_REC_WHILE TOKEN_PAREN_OPEN idCallVarFun TOKEN_PAREN_CLOSE bloque{
+        $$ = createWhileNode($3, $5);
+    }
+;
+
+forStruct:
+   TOKEN_REC_FOR TOKEN_PAREN_OPEN declaration_variable TOKEN_COMMA booleano TOKEN_COMMA incremento TOKEN_PAREN_CLOSE bloque {
+        $$ = createForNode($3, $5, $7, $9);
+   }
+   | TOKEN_REC_FOR TOKEN_PAREN_OPEN declaration_variable TOKEN_COMMA booleano TOKEN_COMMA asignacion TOKEN_PAREN_CLOSE bloque {
+        $$ = createForNode($3, $5, $7, $7);
+   }
+   | TOKEN_REC_FOR TOKEN_PAREN_OPEN asignacion TOKEN_COMMA booleano TOKEN_COMMA incremento TOKEN_PAREN_CLOSE bloque {
+        $$ = createForNode($3, $5, $7, $9);
+   }
+   | TOKEN_REC_FOR TOKEN_PAREN_OPEN asignacion TOKEN_COMMA booleano TOKEN_COMMA asignacion TOKEN_PAREN_CLOSE bloque {
+        $$ = createForNode($3, $5, $7, $9);
+   }
+;
+
+doWhileStruct:
+    TOKEN_REC_DO bloque TOKEN_REC_WHILE TOKEN_PAREN_OPEN booleano TOKEN_PAREN_CLOSE TOKEN_END{
+        $$ = createDoWhileNode($5, $2);
+    }
+    | TOKEN_REC_DO bloque TOKEN_REC_WHILE TOKEN_PAREN_OPEN idCallVarFun TOKEN_PAREN_CLOSE TOKEN_END{
+        $$ = createDoWhileNode($5,$2);
+    }
 ;
 
 compareStruct:
     ifStruct {
         $$ = $1;
         //cout << "If" << endl;
+    }
+    | switchStruct{
+        $$ = $1;
+    }
+;
+
+switchStruct:
+    trueSwitch{
+        $$ = $1;
+    }
+    | protoSwitch{
+        $$ = $1;
+    }
+;
+
+trueSwitch:
+    TOKEN_CMP_SWITCH TOKEN_PAREN_OPEN TOKEN_ID TOKEN_PAREN_CLOSE TOKEN_LLAVE_OPEN cases TOKEN_LLAVE_CLOSE{
+        $$ = createSwitchNode(createIdNode($3),$6);        
+    }
+;
+
+protoSwitch:
+    TOKEN_CMP_SWITCH TOKEN_PAREN_OPEN TOKEN_ID TOKEN_PAREN_CLOSE TOKEN_LLAVE_OPEN TOKEN_LLAVE_CLOSE{
+        $$ = createSwitchNode(createIdNode($3),NULL);
+    }
+;
+
+cases:
+    switchCase switchDefault{
+        addSibling($1,$2); $$ = $1;
+    }
+    | switchCase{
+        $$ = $1;
+    }
+    | switchDefault{
+        $$ = $1;
+    }
+;
+
+switchCase:
+    switchCaseB{
+        $$ = $1;
+    }
+    | switchCase switchCaseB{
+        addSibling($1,$2); $$ = $1;
+    }
+    | switchCaseA{
+        $$ = $1;
+    }
+    | switchCase switchCaseA{
+        addSibling($1,$2); $$ = $1;
+    }
+;
+
+switchCaseB:
+    TOKEN_CMP_CASE expresion TOKEN_START lista_instrucciones{
+        $$ = createCaseNode($2, $4);
+    }
+;
+
+switchCaseA:
+    TOKEN_CMP_CASE expresion TOKEN_START lista_instrucciones TOKEN_BREAK{
+        $$ = createCaseNode($2, $4);
+    }
+;
+
+switchDefault:
+    protoDefault{
+        $$ = $1;
+    }
+    | trueDefault{
+        $$ = $1;
+    }
+;
+
+protoDefault:
+    TOKEN_CMP_DEFAULT TOKEN_START TOKEN_BREAK{
+        $$ = createCaseNode(NULL, NULL);
+    }
+;
+
+trueDefault:
+    TOKEN_CMP_DEFAULT TOKEN_START lista_instrucciones TOKEN_BREAK{
+        $$ = createCaseNode(NULL, $3);
     }
 ;
 
@@ -315,6 +459,28 @@ declaration_variable:
     | TOKEN_VAR tipo TOKEN_ID {
         $$ = createVarDeclNode($2, $3, nullptr);
         //cout << "no inicializada" << endl;
+    }
+    | TOKEN_VAR tipo TOKEN_ID TOKEN_CORCH_OPEN expresion TOKEN_CORCH_CLOSE {
+        $$ = createArrayDeclNode($2, $3, $5, NULL);
+    }
+    | TOKEN_VAR tipo TOKEN_ID TOKEN_CORCH_OPEN expresion TOKEN_CORCH_CLOSE TOKEN_OP_ASIGN array_init {
+        $$ = createArrayDeclNode($2, $3, $5, $8);
+    }
+;
+
+array_init:
+    TOKEN_LLAVE_OPEN array_init_list TOKEN_LLAVE_CLOSE {
+        $$ = $2;
+    }
+;
+
+array_init_list:
+    array_init_list TOKEN_COMMA expresion {
+        addSibling($1, $3);
+        $$ = $1;
+    }
+    | expresion {
+        $$ = $1;
     }
 ;
 
@@ -407,6 +573,9 @@ asignacion:
     TOKEN_ID TOKEN_OP_ASIGN expresion {
         $$ = createAssignNode($1, $3);
         //cout << "Asignacion: " << $1 << " = expresion" << endl;
+    }
+    | TOKEN_ID TOKEN_CORCH_OPEN expresion TOKEN_CORCH_CLOSE TOKEN_OP_ASIGN expresion {
+        $$ = createArrayAssignNode($1, $3, $6);
     }
 ;
 
@@ -860,11 +1029,14 @@ real:
 idCallVarFun:
     TOKEN_ID {
         $$ = createIdNode($1);
-        //cout << "identificador: " << $1 << endl; 
+        //cout << "identificador: " << $1 << endl;
     }
     | func_call {
         $$ = $1;
-        //cout << "llamada a funcion" << endl; 
+        //cout << "llamada a funcion" << endl;
+    }
+    | TOKEN_ID TOKEN_CORCH_OPEN expresion TOKEN_CORCH_CLOSE {
+        $$ = createArrayAccessNode($1, $3);
     }
 ;
 

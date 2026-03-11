@@ -50,6 +50,13 @@ func MENU(){
         }
         MENU();
     }
+    while(VAR(X<Y)){
+        print("holamundo!");
+    }
+}
+
+for(X=0,X<10,X++){
+    print("nomames");
 }
 
 if(A<B){
@@ -59,3 +66,27 @@ if(A<B){
 }else{
     print("Na ha");
 }
+
+do
+{
+    print("23");
+}
+while(X<10);
+
+switch(X){
+    case 1:
+        print("holamundo");
+        break
+    case 2:
+        print("adiosmundo");
+        break
+}
+
+var int X[5];
+
+var int X2[3] = {1,2,3};
+
+X[0] = 10;
+
+print(X[0]);
+

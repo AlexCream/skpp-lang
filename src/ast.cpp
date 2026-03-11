@@ -136,6 +136,49 @@ ASTNode* createForNode(ASTNode* init, ASTNode* cond, ASTNode* step, ASTNode* bod
     node->data.forStmt.body = body;
     return node;
 }
+//cosas de switch
+ASTNode* createSwitchNode(ASTNode* expr, ASTNode* cases) {
+    ASTNode* node = createNode(NODE_SWITCH);
+    node->data.switchStmt.expr = expr;
+    node->data.switchStmt.cases = cases;
+    return node;
+}
+
+
+ASTNode* createCaseNode(ASTNode* value, ASTNode* body) {
+    ASTNode* node = createNode(NODE_CASE);
+    node->data.caseStmt.value = value;  // NULL = default
+    node->data.caseStmt.body = body;
+    return node;
+}
+
+// --- ARRAYS ---
+
+ASTNode* createArrayDeclNode(DataType elemType, char* name, ASTNode* size, ASTNode* init) {
+    ASTNode* node = createNode(NODE_ARRAY_DECL);
+    node->data.arrayDecl.elemType = elemType;
+    node->data.arrayDecl.name = strdup(name);
+    node->data.arrayDecl.size = size;
+    node->data.arrayDecl.init = init;
+    return node;
+}
+
+ASTNode* createArrayAccessNode(char* name, ASTNode* index) {
+    ASTNode* node = createNode(NODE_ARRAY_ACCESS);
+    node->data.arrayAccess.name = strdup(name);
+    node->data.arrayAccess.index = index;
+    return node;
+}
+
+// Reutiliza arrayDecl: size=índice, init=valor asignado
+ASTNode* createArrayAssignNode(char* name, ASTNode* index, ASTNode* expr) {
+    ASTNode* node = createNode(NODE_ARRAY_ASSIGN);
+    node->data.arrayDecl.elemType = TYPE_VOID;
+    node->data.arrayDecl.name = strdup(name);
+    node->data.arrayDecl.size = index;
+    node->data.arrayDecl.init = expr;
+    return node;
+}
 
 // --- GLOBALES ---
 
@@ -345,7 +388,30 @@ void printAST(ASTNode* node, int level) {
                 printIndent(level); printf("  Body:\n");
                 printAST(current->data.forStmt.body, level + 2);
                 break;
-                
+
+            //switch
+            case NODE_SWITCH:
+                printf("- SWITCH\n");
+                printIndent(level); printf("  Expr:\n");
+                printAST(current->data.switchStmt.expr, level + 2);
+                printIndent(level); printf("  Cases:\n");
+                printAST(current->data.switchStmt.cases, level + 2);
+                break;
+            
+            case NODE_CASE:
+                if (current->data.caseStmt.value) {
+                    printf("- CASE\n");
+                    printIndent(level); printf("  Value:\n");
+                    printAST(current->data.caseStmt.value, level + 2);
+                } else {
+                    printf("- DEFAULT\n");
+                }
+                if (current->data.caseStmt.body) {
+                    printIndent(level); printf("  Body:\n");
+                    printAST(current->data.caseStmt.body, level + 2);
+                }
+                break;    
+            //finswitch
             case NODE_RETURN:
                 printf("- RETURN\n");
                 if (current->data.unaryOp.operand) {
@@ -368,6 +434,32 @@ void printAST(ASTNode* node, int level) {
                 printf("- READ: %s\n", current->data.stringValue);
                 break;
                 
+            case NODE_ARRAY_DECL:
+                printf("- ARRAY_DECL: %s (elemType=%d)\n",
+                       current->data.arrayDecl.name,
+                       current->data.arrayDecl.elemType);
+                printIndent(level); printf("  Size:\n");
+                printAST(current->data.arrayDecl.size, level + 2);
+                if (current->data.arrayDecl.init) {
+                    printIndent(level); printf("  Init:\n");
+                    printAST(current->data.arrayDecl.init, level + 2);
+                }
+                break;
+
+            case NODE_ARRAY_ACCESS:
+                printf("- ARRAY_ACCESS: %s\n", current->data.arrayAccess.name);
+                printIndent(level); printf("  Index:\n");
+                printAST(current->data.arrayAccess.index, level + 2);
+                break;
+
+            case NODE_ARRAY_ASSIGN:
+                printf("- ARRAY_ASSIGN: %s\n", current->data.arrayDecl.name);
+                printIndent(level); printf("  Index:\n");
+                printAST(current->data.arrayDecl.size, level + 2);
+                printIndent(level); printf("  Value:\n");
+                printAST(current->data.arrayDecl.init, level + 2);
+                break;
+
             case NODE_STRUCT_DECL:
                 printf("- STRUCT: %s\n", current->data.funcDecl.name);
                 printIndent(level); printf("  Fields:\n");
