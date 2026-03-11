@@ -18,7 +18,8 @@ typedef enum {
     NODE_IO_OUT, NODE_IO_IN,
 
     // Estructuras de Control
-    NODE_IF, NODE_WHILE, NODE_DO_WHILE, NODE_FOR, 
+    NODE_IF, NODE_WHILE, NODE_DO_WHILE, NODE_FOR,
+    NODE_SWITCH, NODE_CASE,
     NODE_BLOCK, // Para { ... }
 
     // Estructuras Globales
@@ -107,6 +108,17 @@ typedef struct ASTNode {
             struct ASTNode* args;
         } funcCall;
 
+        // --- SWITCHES ---
+        struct{
+            struct ASTNode* expr;   // La variable del switch (ID)
+            struct ASTNode* cases;  // Lista de caso
+        } switchStmt;
+
+        struct{
+            struct ASTNode* value;  // Expresión del case (NULL si es default)
+            struct ASTNode* body;   // Cuerpo de instrucciones 
+        }caseStmt;
+
     } data;
 } ASTNode;
 
@@ -137,6 +149,9 @@ ASTNode* createIfNode(ASTNode* cond, ASTNode* thenB, ASTNode* elseB);
 ASTNode* createWhileNode(ASTNode* cond, ASTNode* body);
 ASTNode* createDoWhileNode(ASTNode* cond, ASTNode* body);
 ASTNode* createForNode(ASTNode* init, ASTNode* cond, ASTNode* step, ASTNode* body);
+//nodos de switch
+ASTNode* createSwitchNode(ASTNode* expr, ASTNode* cases);
+ASTNode* createCaseNode(ASTNode* value, ASTNode* body);
 
 // Globales
 ASTNode* createFuncDeclNode(DataType returnType, char* name, ASTNode* params, ASTNode* body);

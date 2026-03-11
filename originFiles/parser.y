@@ -35,6 +35,8 @@ extern ASTNode* createIfNode(ASTNode* cond, ASTNode* thenB, ASTNode* elseB);
 extern ASTNode* createWhileNode(ASTNode* cond, ASTNode* body);
 extern ASTNode* createDoWhileNode(ASTNode* cond, ASTNode* body);
 extern ASTNode* createForNode(ASTNode* init, ASTNode* cond, ASTNode* step, ASTNode* body);
+extern ASTNode* createSwitchNode(ASTNode* expr, ASTNode* cases);
+extern ASTNode* createCaseNode(ASTNode* value, ASTNode* body);
 extern ASTNode* createFuncDeclNode(DataType returnType, char* name, ASTNode* params, ASTNode* body);
 extern ASTNode* createFuncCallNode(char* name, ASTNode* args);
 extern ASTNode* createStructNode(char* name, ASTNode* fields);
@@ -114,8 +116,13 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 %type <nodo> systemInOut
 %type <nodo> systemIn systemOut
 %type <nodo> estructurasControl
-%type <nodo> compareStruct
+%type <nodo> compareStruct repetitiveStruc
 %type <nodo> ifStruct elseStructs
+%type <nodo> switchStruct trueSwitch protoSwitch
+%type <nodo> cases switchCase switchCaseA switchCaseB
+%type <nodo> switchDefault protoDefault trueDefault
+%type <nodo> forStruct
+%type <nodo> whileStruct doWhileStruct
 %type <nodo> retorno
 
 %define parse.error verbose
@@ -230,12 +237,145 @@ estructurasControl:
         $$ = $1;
         //cout << "Estructura de comparacion" << endl;
     }
+    | repetitiveStruc {
+        $$ = $1;
+        //cout << "Estructura de comparacion" << endl;
+    }
+;
+
+repetitiveStruc:
+    whileStruct{
+        $$ = $1;
+    }
+    | forStruct{
+        $$ = $1;
+    }
+    | doWhileStruct{
+        $$ = $1;
+    }
+;
+
+whileStruct:
+    TOKEN_REC_WHILE TOKEN_PAREN_OPEN booleano TOKEN_PAREN_CLOSE bloque{
+        $$ = createWhileNode($3, $5);
+    }
+    | TOKEN_REC_WHILE TOKEN_PAREN_OPEN idCallVarFun TOKEN_PAREN_CLOSE bloque{
+        $$ = createWhileNode($3, $5);
+    }
+;
+
+forStruct:
+   TOKEN_REC_FOR TOKEN_PAREN_OPEN declaration_variable TOKEN_COMMA booleano TOKEN_COMMA incremento TOKEN_PAREN_CLOSE bloque {
+        $$ = createForNode($3, $5, $7, $9);
+   }
+   | TOKEN_REC_FOR TOKEN_PAREN_OPEN declaration_variable TOKEN_COMMA booleano TOKEN_COMMA asignacion TOKEN_PAREN_CLOSE bloque {
+        $$ = createForNode($3, $5, $7, $7);
+   }
+   | TOKEN_REC_FOR TOKEN_PAREN_OPEN asignacion TOKEN_COMMA booleano TOKEN_COMMA incremento TOKEN_PAREN_CLOSE bloque {
+        $$ = createForNode($3, $5, $7, $9);
+   }
+   | TOKEN_REC_FOR TOKEN_PAREN_OPEN asignacion TOKEN_COMMA booleano TOKEN_COMMA asignacion TOKEN_PAREN_CLOSE bloque {
+        $$ = createForNode($3, $5, $7, $9);
+   }
+;
+
+doWhileStruct:
+    TOKEN_REC_DO bloque TOKEN_REC_WHILE TOKEN_PAREN_OPEN booleano TOKEN_PAREN_CLOSE TOKEN_END{
+        $$ = createDoWhileNode($5, $2);
+    }
+    | TOKEN_REC_DO bloque TOKEN_REC_WHILE TOKEN_PAREN_OPEN idCallVarFun TOKEN_PAREN_CLOSE TOKEN_END{
+        $$ = createDoWhileNode($5,$2);
+    }
 ;
 
 compareStruct:
     ifStruct {
         $$ = $1;
         //cout << "If" << endl;
+    }
+    | switchStruct{
+        $$ = $1;
+    }
+;
+
+switchStruct:
+    trueSwitch{
+        $$ = $1;
+    }
+    | protoSwitch{
+        $$ = $1;
+    }
+;
+
+trueSwitch:
+    TOKEN_CMP_SWITCH TOKEN_PAREN_OPEN TOKEN_ID TOKEN_PAREN_CLOSE TOKEN_LLAVE_OPEN cases TOKEN_LLAVE_CLOSE{
+        $$ = createSwitchNode(createIdNode($3),$6);        
+    }
+;
+
+protoSwitch:
+    TOKEN_CMP_SWITCH TOKEN_PAREN_OPEN TOKEN_ID TOKEN_PAREN_CLOSE TOKEN_LLAVE_OPEN TOKEN_LLAVE_CLOSE{
+        $$ = createSwitchNode(createIdNode($3),NULL);
+    }
+;
+
+cases:
+    switchCase switchDefault{
+        addSibling($1,$2); $$ = $1;
+    }
+    | switchCase{
+        $$ = $1;
+    }
+    | switchDefault{
+        $$ = $1;
+    }
+;
+
+switchCase:
+    switchCaseB{
+        $$ = $1;
+    }
+    | switchCase switchCaseB{
+        addSibling($1,$2); $$ = $1;
+    }
+    | switchCaseA{
+        $$ = $1;
+    }
+    | switchCase switchCaseA{
+        addSibling($1,$2); $$ = $1;
+    }
+;
+
+switchCaseB:
+    TOKEN_CMP_CASE expresion TOKEN_START lista_instrucciones{
+        $$ = createCaseNode($2, $4);
+    }
+;
+
+switchCaseA:
+    TOKEN_CMP_CASE expresion TOKEN_START lista_instrucciones TOKEN_BREAK{
+        $$ = createCaseNode($2, $4);
+    }
+;
+
+switchDefault:
+    protoDefault{
+        $$ = $1;
+    }
+    | trueDefault{
+        $$ = $1;
+    }
+;
+
+protoDefault:
+    TOKEN_CMP_DEFAULT TOKEN_START TOKEN_BREAK{
+        $$ = createCaseNode(NULL, NULL);
+    }
+;
+
+trueDefault:
+    TOKEN_CMP_DEFAULT TOKEN_START lista_instrucciones TOKEN_BREAK{
+        $$ = createCaseNode(NULL, $3);
     }
 ;
 

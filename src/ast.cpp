@@ -136,6 +136,21 @@ ASTNode* createForNode(ASTNode* init, ASTNode* cond, ASTNode* step, ASTNode* bod
     node->data.forStmt.body = body;
     return node;
 }
+//cosas de switch
+ASTNode* createSwitchNode(ASTNode* expr, ASTNode* cases) {
+    ASTNode* node = createNode(NODE_SWITCH);
+    node->data.switchStmt.expr = expr;
+    node->data.switchStmt.cases = cases;
+    return node;
+}
+
+
+ASTNode* createCaseNode(ASTNode* value, ASTNode* body) {
+    ASTNode* node = createNode(NODE_CASE);
+    node->data.caseStmt.value = value;  // NULL = default
+    node->data.caseStmt.body = body;
+    return node;
+}
 
 // --- GLOBALES ---
 
@@ -345,7 +360,30 @@ void printAST(ASTNode* node, int level) {
                 printIndent(level); printf("  Body:\n");
                 printAST(current->data.forStmt.body, level + 2);
                 break;
-                
+
+            //switch
+            case NODE_SWITCH:
+                printf("- SWITCH\n");
+                printIndent(level); printf("  Expr:\n");
+                printAST(current->data.switchStmt.expr, level + 2);
+                printIndent(level); printf("  Cases:\n");
+                printAST(current->data.switchStmt.cases, level + 2);
+                break;
+            
+            case NODE_CASE:
+                if (current->data.caseStmt.value) {
+                    printf("- CASE\n");
+                    printIndent(level); printf("  Value:\n");
+                    printAST(current->data.caseStmt.value, level + 2);
+                } else {
+                    printf("- DEFAULT\n");
+                }
+                if (current->data.caseStmt.body) {
+                    printIndent(level); printf("  Body:\n");
+                    printAST(current->data.caseStmt.body, level + 2);
+                }
+                break;    
+            //finswitch
             case NODE_RETURN:
                 printf("- RETURN\n");
                 if (current->data.unaryOp.operand) {
