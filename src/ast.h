@@ -44,6 +44,7 @@ typedef enum {
 
 typedef struct ASTNode {
     NodeType type;          // Tipo de nodo
+    int line;
     struct ASTNode* next;   // Puntero al siguiente hermano (para listas)
 
     // Union anónima: Solo se usa un campo a la vez para ahorrar memoria

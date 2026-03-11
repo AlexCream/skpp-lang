@@ -29,11 +29,11 @@ flex -o src/lex.yy.cpp originFiles/lexer.l
 - CREAR EL BISON 
 bison -d originFiles/parser.y -o src/parser.tab.c
 
-- CREAR EL COMPILADOR.EXE
-g++ -std=c++17 src/main.cpp src/ast.cpp  src/lex.yy.cpp src/parser.tab.c -lfl -o build/compilador-0-1-4
+- CREAR EL COMPILADOR
+g++ -std=c++17 src/main.cpp src/ast.cpp  src/lex.yy.cpp src/parser.tab.c src/semantic.cpp -lfl -o build/compilador-0-3-0
 
 - EJECUTAR EL EXE
-./build/compilador-0-1-4 tryCode/prueba3.skpp
+./build/compilador-0-3-0 tryCode/prueba3.skpp
 
 - COMPILACION PARA WINDOWS
 apt-get update

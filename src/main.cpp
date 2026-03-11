@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cstdio>
 #include "ast.h" // Necesario para ver ASTNode y printAST
+#include "semantic.h"
 extern int error_count;  // definida en parser.y
 
 using namespace std;
@@ -26,9 +27,17 @@ int main(int argc, char* argv[]) {
     //cout << "Iniciando análisis..." << endl;
     int resultado = yyparse();
 
-    if (error_count == 0) {       // si NO hay errores → muestra AST
+    if (error_count == 0) {
+        SymbolTable table;
+        table.currentReturnType = TYPE_VOID;
+        pushScoope(&table, (char*)"global");
+        analyzeNode(rootNode, &table);
+        popScoope(&table);
+    }
+
+    if (error_count == 0) {   
         cout << ">> Análisis Exitoso. Mostrando AST:" << endl;
-        printAST(rootNode, 0); 
+        printAST(rootNode, 0);
     } else {
         cerr << ">> Análisis completado con " << error_count << " error(es)." << endl;
     }

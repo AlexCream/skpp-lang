@@ -4,6 +4,7 @@
 #include <string.h>
 #include "ast.h"
 #include "parser.tab.h"
+extern int line_number;
 
 // Función auxiliar para reservar memoria
 ASTNode* createNode(NodeType type) {
@@ -13,6 +14,7 @@ ASTNode* createNode(NodeType type) {
         exit(1);
     }
     newNode->type = type;
+    newNode->line = line_number;
     newNode->next = NULL;
     return newNode;
 }

@@ -1,4 +1,7 @@
 //SkibidiCalculadora de solo 2 valores :c 
+
+var int X[5];
+
 func MENU(){
     var int SELECT;
     print("Seleccionar alguna de las opciones");
@@ -50,16 +53,21 @@ func MENU(){
         }
         MENU();
     }
-    while(VAR(X<Y)){
+    while(true){
         print("holamundo!");
     }
 }
 
 for(X=0,X<10,X++){
     print("nomames");
+    var string B = "Wences";
 }
 
-if(A<B){
+var int B = 2;
+var int A = 1;
+
+
+if(!(A==B)){
     if(A>B){
         print("Si hi");
     }
@@ -81,8 +89,6 @@ switch(X){
         print("adiosmundo");
         break
 }
-
-var int X[5];
 
 var int X2[3] = {1,2,3};
 
