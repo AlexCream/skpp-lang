@@ -2,6 +2,7 @@
 #include "parser.tab.h"
 #include <iostream>
 #include <string>
+#include <cstdlib>
 using namespace std;
 
 extern int error_count;
@@ -22,6 +23,7 @@ static void semanticError(ASTNode* node, const string& msg) {
 static const char* typeName(DataType t) {
     switch (t) {
         case TYPE_VOID:   return "void";
+        case TYPE_ERROR: return "error";
         case TYPE_INT:    return "int";
         case TYPE_REAL:   return "real";
         case TYPE_BOOL:   return "bool";
@@ -37,7 +39,7 @@ static bool isNumeric(DataType t) { return t == TYPE_INT || t == TYPE_REAL; }
 // ¿Se puede asignar 'expr' a una variable de tipo 'declared'?
 // TYPE_VOID se usa como centinela de error → no cascadar.
 static bool assignCompatible(DataType declared, DataType expr) {
-    if (expr == TYPE_VOID || declared == TYPE_VOID) return true;
+    if (expr == TYPE_ERROR || declared == TYPE_VOID) return true;
     if (declared == expr) return true;
     if (declared == TYPE_REAL && expr == TYPE_INT) return true; // widening int→real
     return false;
@@ -46,7 +48,7 @@ static bool assignCompatible(DataType declared, DataType expr) {
 // Calcula el tipo resultado de un operador binario.
 // Retorna TYPE_VOID si los tipos son incompatibles con ese operador.
 static DataType binaryResultType(DataType left, DataType right, int op) {
-    if (left == TYPE_VOID || right == TYPE_VOID) return TYPE_VOID; // ya hubo error
+    if (left == TYPE_ERROR || right == TYPE_ERROR) return TYPE_ERROR;
 
     // Concatenación: + entre string/char y cualquier cosa → string
     if (op == TOKEN_OP_PLUS &&
@@ -59,14 +61,14 @@ static DataType binaryResultType(DataType left, DataType right, int op) {
     if (op == TOKEN_OP_PLUS || op == TOKEN_OP_MINUS ||
         op == TOKEN_OP_TIMES || op == TOKEN_OP_DIVIDE ||
         op == TOKEN_OP_RESIDUO) {
-        if (!isNumeric(left) || !isNumeric(right)) return TYPE_VOID;
+        if (!isNumeric(left) || !isNumeric(right)) return TYPE_ERROR;
         return (left == TYPE_REAL || right == TYPE_REAL) ? TYPE_REAL : TYPE_INT;
     }
 
     // Relacionales: <, >, <=, >= → requieren numérico, resultado bool
     if (op == TOKEN_OP_LESS || op == TOKEN_OP_GREATER ||
         op == TOKEN_OP_LESS_EQUALS || op == TOKEN_OP_GREATER_EQUALS) {
-        if (!isNumeric(left) || !isNumeric(right)) return TYPE_VOID;
+        if (!isNumeric(left) || !isNumeric(right)) return TYPE_ERROR;
         return TYPE_BOOL;
     }
 
@@ -74,16 +76,16 @@ static DataType binaryResultType(DataType left, DataType right, int op) {
     if (op == TOKEN_OP_EQUALS || op == TOKEN_OP_NOT_EQUALS) {
         if (left == right) return TYPE_BOOL;
         if (isNumeric(left) && isNumeric(right)) return TYPE_BOOL;
-        return TYPE_VOID;
+        return TYPE_ERROR;
     }
 
     // Lógicos: &&, || → ambos deben ser bool
     if (op == TOKEN_OP_AND || op == TOKEN_OP_OR) {
-        if (left != TYPE_BOOL || right != TYPE_BOOL) return TYPE_VOID;
+        if (left != TYPE_BOOL || right != TYPE_BOOL) return TYPE_ERROR;
         return TYPE_BOOL;
     }
 
-    return TYPE_VOID;
+    return TYPE_ERROR;
 }
 
 // ─────────────────────────────────────────────
@@ -120,6 +122,28 @@ Symbol* lookupSymbol(SymbolTable* tabla, char* name) {
 }
 
 // ─────────────────────────────────────────────
+//  Helpers adicionales
+// ─────────────────────────────────────────────
+
+// Verifica si un bloque contiene al menos un NODE_RETURN (búsqueda en superficie)
+static bool hasReturnStatement(ASTNode* node) {
+    while (node) {
+        if (node->type == NODE_RETURN) return true;
+        if (node->type == NODE_IF) {
+            if (hasReturnStatement(node->data.ifStmt.thenBranch)) return true;
+        }
+        if (node->type == NODE_WHILE || node->type == NODE_DO_WHILE) {
+            if (hasReturnStatement(node->data.whileStmt.body)) return true;
+        }
+        if (node->type == NODE_FOR) {
+            if (hasReturnStatement(node->data.forStmt.body)) return true;
+        }
+        node = node->next;
+    }
+    return false;
+}
+
+// ─────────────────────────────────────────────
 //  Análisis semántico principal
 // ─────────────────────────────────────────────
 
@@ -143,7 +167,7 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
             case NODE_ID: {
                 Symbol* s = lookupSymbol(table, current->data.stringValue);
                 if (!s) semanticError(current, string("'") + current->data.stringValue + "' no declarado");
-                result = s ? s->dataType : TYPE_VOID;
+                result = s ? s->dataType : TYPE_ERROR;
                 break;
             }    
 
@@ -170,15 +194,20 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
             
             // ── DECLARACIÓN DE ARRAY ──────────────────────
             case NODE_ARRAY_DECL: {
+                // Extraer el tamaño si es un literal entero (para validar límites)
+                int arrSize = (current->data.arrayDecl.size &&
+                               current->data.arrayDecl.size->type == NODE_INT)
+                              ? current->data.arrayDecl.size->data.intValue : 0;
+
                 if (lookupCurrentScope(table, current->data.arrayDecl.name)) {
                     semanticError(current, string("redeclaracion de '") + current->data.arrayDecl.name + "'");
                 } else {
-                    Symbol s = {current->data.arrayDecl.name, (char*)"", current->data.arrayDecl.elemType, ARRAY, 0, NULL, 0};
+                    Symbol s = {current->data.arrayDecl.name, (char*)"", current->data.arrayDecl.elemType, ARRAY, arrSize, NULL, 0};
                     insertSymbol(table, s);
                 }
                 // El tamaño debe ser entero
                 DataType sizeType = analyzeNode(current->data.arrayDecl.size, table);
-                if (sizeType != TYPE_VOID && sizeType != TYPE_INT) {
+                if (sizeType != TYPE_VOID && sizeType != TYPE_INT && sizeType != TYPE_ERROR) {
                     semanticError(current,
                         string("el tamaño del array '") + current->data.arrayDecl.name + "' debe ser de tipo 'int'");
                 }
@@ -211,11 +240,23 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
                 else if (s->symbolKind != ARRAY)
                     semanticError(current, string("'") + current->data.arrayAccess.name + "' no es un array");
                 DataType idxType = analyzeNode(current->data.arrayAccess.index, table);
-                if (idxType != TYPE_VOID && idxType != TYPE_INT) {
+                if (idxType != TYPE_VOID && idxType != TYPE_INT && idxType != TYPE_ERROR) {
                     semanticError(current,
                         string("el indice de '") + current->data.arrayAccess.name + "' debe ser de tipo 'int'");
                 }
-                result = s ? s->dataType : TYPE_VOID;
+                // Verificar acceso fuera de límites si el índice es un literal
+                if (s && s->arraySize > 0 &&
+                    current->data.arrayAccess.index &&
+                    current->data.arrayAccess.index->type == NODE_INT) {
+                    int idx = current->data.arrayAccess.index->data.intValue;
+                    if (idx < 0 || idx >= s->arraySize) {
+                        semanticError(current,
+                            string("indice ") + to_string(idx) +
+                            " fuera de los limites del array '" + current->data.arrayAccess.name +
+                            "' (tamaño: " + to_string(s->arraySize) + ")");
+                    }
+                }
+                result = s ? s->dataType : TYPE_ERROR;  // después
                 break;
             }
         
@@ -228,9 +269,21 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
                 else if (s->symbolKind != ARRAY)
                     semanticError(current, string("'") + current->data.arrayDecl.name + "' no es un array");
                 DataType idxType = analyzeNode(current->data.arrayDecl.size, table);
-                if (idxType != TYPE_VOID && idxType != TYPE_INT) {
+                if (idxType != TYPE_VOID && idxType != TYPE_INT && idxType != TYPE_ERROR) {
                     semanticError(current,
                         string("el indice de '") + current->data.arrayDecl.name + "' debe ser de tipo 'int'");
+                }
+                // Verificar acceso fuera de límites si el índice es un literal
+                if (s && s->arraySize > 0 &&
+                    current->data.arrayDecl.size &&
+                    current->data.arrayDecl.size->type == NODE_INT) {
+                    int idx = current->data.arrayDecl.size->data.intValue;
+                    if (idx < 0 || idx >= s->arraySize) {
+                        semanticError(current,
+                            string("indice ") + to_string(idx) +
+                            " fuera de los limites del array '" + current->data.arrayDecl.name +
+                            "' (tamaño: " + to_string(s->arraySize) + ")");
+                    }
                 }
                 DataType valType = analyzeNode(current->data.arrayDecl.init, table);
                 if (s && !assignCompatible(s->dataType, valType)) {
@@ -261,10 +314,10 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
                 DataType leftType  = analyzeNode(current->data.binOp.left,  table);
                 DataType rightType = analyzeNode(current->data.binOp.right, table);
                 DataType res = binaryResultType(leftType, rightType, current->data.binOp.op);
-                if (res == TYPE_VOID && leftType != TYPE_VOID && rightType != TYPE_VOID) {
+                if (res == TYPE_ERROR && leftType != TYPE_ERROR && rightType != TYPE_ERROR){
                     semanticError(current,
-                        string("operacion invalida entre tipos '") +
-                        typeName(leftType) + "' y '" + typeName(rightType) + "'");
+                    string("operacion invalida entre tipos '") +
+                    typeName(leftType) + "' y '" + typeName(rightType) + "'");
                 }
                 result = res;
                 break;
@@ -275,17 +328,17 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
                 DataType opType = analyzeNode(current->data.unaryOp.operand, table);
                 int op = current->data.unaryOp.op;
                 if (op == TOKEN_OP_NOT) {
-                    if (opType != TYPE_VOID && opType != TYPE_BOOL)
+                    if (opType != TYPE_VOID && opType != TYPE_BOOL && opType != TYPE_ERROR)
                         semanticError(current,
                             string("el operador '!' requiere tipo 'bool', se encontro '") + typeName(opType) + "'");
                     result = TYPE_BOOL;
                 } else if (op == TOKEN_OP_MINUS) {
-                    if (opType != TYPE_VOID && !isNumeric(opType))
+                    if (opType != TYPE_VOID && !isNumeric(opType) && opType != TYPE_ERROR)
                         semanticError(current,
                             string("el operador '-' (unario) requiere tipo numerico, se encontro '") + typeName(opType) + "'");
                     result = opType;
                 } else if (op == TOKEN_OP_INCREMENT || op == TOKEN_OP_DECREMENT) {
-                    if (opType != TYPE_VOID && !isNumeric(opType))
+                    if (opType != TYPE_VOID && !isNumeric(opType)  && opType != TYPE_ERROR)
                         semanticError(current,
                             string("los operadores '++/--' requieren tipo numerico, se encontro '") + typeName(opType) + "'");
                     result = opType;
@@ -331,10 +384,24 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
 
             // ── DECLARACIÓN DE FUNCIÓN ────────────────────
             case NODE_FUNC_DECL: {
+                // Extraer parámetros (count + types) para guardar en la tabla
+                int paramCount = 0;
+                ASTNode* p = current->data.funcDecl.params;
+                while (p) { paramCount++; p = p->next; }
+
+                DataType* paramTypes = NULL;
+                if (paramCount > 0) {
+                    paramTypes = (DataType*)malloc(paramCount * sizeof(DataType));
+                    p = current->data.funcDecl.params;
+                    for (int i = 0; i < paramCount; i++, p = p->next)
+                        paramTypes[i] = p->data.varDecl.type;
+                }
+
                 if (lookupCurrentScope(table, current->data.funcDecl.name)) {
                     semanticError(current, string("redeclaracion de funcion '") + current->data.funcDecl.name + "'");
+                    free(paramTypes);
                 } else {
-                    Symbol s = {current->data.funcDecl.name, (char*)"global", current->data.funcDecl.returnType, FUNCION, 0, NULL, 0};
+                    Symbol s = {current->data.funcDecl.name, (char*)"global", current->data.funcDecl.returnType, FUNCION, 0, paramTypes, paramCount};
                     insertSymbol(table, s);
                 }
                 pushScoope(table, current->data.funcDecl.name);
@@ -342,6 +409,14 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
                 table->currentReturnType = current->data.funcDecl.returnType;
                 analyzeNode(current->data.funcDecl.params, table);
                 analyzeNode(current->data.funcDecl.body, table);
+                // Verificar que funciones no-void contengan al menos un return
+                if (current->data.funcDecl.returnType != TYPE_VOID &&
+                    !hasReturnStatement(current->data.funcDecl.body)) {
+                    semanticError(current,
+                        string("funcion '") + current->data.funcDecl.name +
+                        "' debe tener al menos un 'return' de tipo '" +
+                        typeName(current->data.funcDecl.returnType) + "'");
+                }
                 table->currentReturnType = savedReturnType;
                 popScoope(table);
                 break;
@@ -350,16 +425,53 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
             // ── LLAMADA A FUNCIÓN ─────────────────────────
             case NODE_FUNC_CALL: {
                 Symbol* s = lookupSymbol(table, current->data.funcCall.name);
-                if (!s) semanticError(current, string("funcion '") + current->data.funcCall.name + "' no declarada");
-                analyzeNode(current->data.funcCall.args, table);
-                result = s ? s->dataType : TYPE_VOID;
+                if (!s) {
+                    semanticError(current, string("funcion '") + current->data.funcCall.name + "' no declarada");
+                    analyzeNode(current->data.funcCall.args, table);
+                    result = TYPE_ERROR;
+                    break;
+                }
+
+                // Contar argumentos recibidos
+                int argCount = 0;
+                ASTNode* arg = current->data.funcCall.args;
+                while (arg) { argCount++; arg = arg->next; }
+
+                // Verificar número de argumentos
+                if (argCount != s->paramCount) {
+                    semanticError(current,
+                        string("funcion '") + current->data.funcCall.name + "' espera " +
+                        to_string(s->paramCount) + " argumento(s), pero se recibieron " +
+                        to_string(argCount));
+                }
+
+                // Verificar tipo de cada argumento
+                arg = current->data.funcCall.args;
+                for (int i = 0; arg != NULL; i++) {
+                    ASTNode* savedNext = arg->next;
+                    arg->next = NULL;
+                    DataType argType = analyzeNode(arg, table);
+                    arg->next = savedNext;
+
+                    if (s->paramTypes != NULL && i < s->paramCount &&
+                        !assignCompatible(s->paramTypes[i], argType)) {
+                        semanticError(current,
+                            string("argumento ") + to_string(i + 1) +
+                            " de '" + current->data.funcCall.name +
+                            "': se esperaba '" + typeName(s->paramTypes[i]) +
+                            "' pero se recibio '" + typeName(argType) + "'");
+                    }
+                    arg = savedNext;
+                }
+
+                result = s->dataType;
                 break;
             }
 
             // ── IF / ELSE ─────────────────────────────────
             case NODE_IF: {
                 DataType condType = analyzeNode(current->data.ifStmt.condition, table);
-                if (condType != TYPE_VOID && condType != TYPE_BOOL)
+                if (condType != TYPE_VOID && condType != TYPE_BOOL  && condType != TYPE_ERROR)
                     semanticError(current,
                         string("la condicion del 'if' debe ser de tipo 'bool', se encontro '") + typeName(condType) + "'");
                 pushScoope(table, (char*)"if");
@@ -377,7 +489,7 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
         case NODE_WHILE:
             case NODE_DO_WHILE: {
                 DataType condType = analyzeNode(current->data.whileStmt.condition, table);
-                if (condType != TYPE_VOID && condType != TYPE_BOOL)
+                if (condType != TYPE_VOID && condType != TYPE_BOOL  && condType != TYPE_ERROR)
                     semanticError(current,
                         string("la condicion del bucle debe ser de tipo 'bool', se encontro '") + typeName(condType) + "'");
                 pushScoope(table, (char*)"while");
@@ -391,7 +503,7 @@ DataType analyzeNode(ASTNode* node, SymbolTable* table) {
             pushScoope(table, (char*)"for");
             analyzeNode(current->data.forStmt.init, table);
                 DataType condType = analyzeNode(current->data.forStmt.condition, table);
-                if (condType != TYPE_VOID && condType != TYPE_BOOL)
+                if (condType != TYPE_VOID && condType != TYPE_BOOL  && condType != TYPE_ERROR)
                     semanticError(current,
                         string("la condicion del 'for' debe ser de tipo 'bool', se encontro '") + typeName(condType) + "'");
                 analyzeNode(current->data.forStmt.step, table);

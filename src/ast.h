@@ -32,6 +32,7 @@ typedef enum {
 // Tipos de datos variables (int, float, etc.)
 typedef enum {
     TYPE_VOID, 
+    TYPE_ERROR,
     TYPE_INT, 
     TYPE_REAL, 
     TYPE_BOOL, 
