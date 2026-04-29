@@ -1,0 +1,101 @@
+START
+ACTIVO = true
+begin_func SUMA
+t0 = X + Y
+return t0
+end_func SUMA
+begin_func RESTA
+t1 = X - Y
+return t1
+end_func RESTA
+begin_func MULTIPLICACION
+t2 = X * Y
+return t2
+end_func MULTIPLICACION
+begin_func DIVISION
+t3 = X / Y
+return t3
+end_func DIVISION
+begin_func MENU
+print "Seleccionar alguna de las opciones"
+print "1.-Suma"
+print "2.-Resta"
+print "3.-Multiplicacion"
+print "4.-Division"
+print "5.-Muerte termica del universo"
+read SELECT
+return SELECT
+end_func MENU
+begin_func PROGRAMA
+call t4, MENU
+SELECT = t4
+t5 = SELECT < 5
+t6 = SELECT > 0
+t7 = t5 && t6
+ifFalse t7 goto L0
+print "Ingrese valor 1:"
+read X
+print "Ingrese valor 2:"
+read Y
+t8 = SELECT == 1
+ifFalse t8 goto L3
+t9 = "La suma de " + X
+t10 = t9 + " y "
+t11 = t10 + Y
+t12 = t11 + " es "
+param X
+param Y
+call t13, SUMA
+t14 = t12 + t13
+print t14
+goto L2
+L3:
+t15 = SELECT == 2
+ifFalse t15 goto L4
+t16 = "La resta de " + X
+t17 = t16 + " y "
+t18 = t17 + Y
+t19 = t18 + " es "
+param X
+param Y
+call t20, RESTA
+t21 = t19 + t20
+print t21
+goto L2
+L4:
+t22 = SELECT == 3
+ifFalse t22 goto L5
+t23 = "La multiplicacion de " + X
+t24 = t23 + " y "
+t25 = t24 + Y
+t26 = t25 + " es "
+param X
+param Y
+call t27, MULTIPLICACION
+t28 = t26 + t27
+print t28
+goto L2
+L5:
+t29 = SELECT == 4
+ifFalse t29 goto L6
+t30 = "La division de " + X
+t31 = t30 + " y "
+t32 = t31 + Y
+t33 = t32 + " es "
+param X
+param Y
+call t34, DIVISION
+t35 = t33 + t34
+print t35
+goto L2
+L6:
+L2:
+goto L1
+L0:
+ACTIVO = false
+L1:
+end_func PROGRAMA
+L7:
+call t36, PROGRAMA
+if ACTIVO goto L7
+END

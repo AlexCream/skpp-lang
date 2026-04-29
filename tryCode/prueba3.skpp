@@ -1,5 +1,4 @@
 //SkibidiCalculadora de solo 2 valores :c 
-
 var int X[5];
 var bool BOOLEANO;
 var int ENTERO;

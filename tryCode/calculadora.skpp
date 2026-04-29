@@ -1,0 +1,62 @@
+var bool ACTIVO = true;
+
+func real SUMA(real X, real Y){
+    return X + Y;
+}
+
+func real RESTA(real X, real Y){
+    return X - Y;
+}
+
+func real MULTIPLICACION(real X, real Y){
+    return X * Y;
+}
+
+func real DIVISION(real X, real Y){
+    return X / Y;
+}
+
+func int MENU(){
+    var int SELECT;
+    print("Seleccionar alguna de las opciones");
+    print("1.-Suma");
+    print("2.-Resta");
+    print("3.-Multiplicacion");
+    print("4.-Division");
+    print("5.-Muerte termica del universo");
+    scan(SELECT);
+    return SELECT;
+}
+
+func PROGRAMA(){
+    var int SELECT = MENU();
+    if(SELECT < 5 && SELECT > 0){
+        var real X;
+        var real Y;
+        print("Ingrese valor 1:");
+        scan(X);
+        print("Ingrese valor 2:");
+        scan(Y);
+
+        switch(SELECT){
+            case 1:
+                print("La suma de "+X+" y "+Y+" es "+SUMA(X,Y));
+                break
+            case 2:
+                print("La resta de "+X+" y "+Y+" es "+RESTA(X,Y));
+                break
+            case 3:
+                print("La multiplicacion de "+X+" y "+Y+" es "+MULTIPLICACION(X,Y));
+                break
+            case 4:
+                print("La division de "+X+" y "+Y+" es "+DIVISION(X,Y));
+                break
+        }
+    }else{
+        ACTIVO = false;
+    }
+}
+
+do{
+   PROGRAMA();
+}while(ACTIVO);

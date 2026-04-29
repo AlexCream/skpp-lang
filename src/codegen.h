@@ -90,6 +90,7 @@ private:
     void genBlock(ASTNode* node);
     void genIOOut(ASTNode* node);
     void genIOIn(ASTNode* node);
+    void genArrayDecl(ASTNode* node);
     std::string opToString(int op);
 };
 

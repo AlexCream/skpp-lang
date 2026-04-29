@@ -1,0 +1,10 @@
+var int SIZE = 20;
+var int NUMERO[SIZE] = {1,2,3,4,5};
+NUMERO[0] = 1;
+NUMERO[1] = 2;
+NUMERO[2] = 3;
+NUMERO[3] = 4;
+NUMERO[4] = 5;
+NUMERO[SIZE] = 10;
+
+NUMERO[4] = NUMERO[0] + NUMERO[1] + NUMERO[2] + NUMERO[3]; 

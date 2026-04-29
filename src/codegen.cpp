@@ -3,6 +3,7 @@
 #include <iostream>
 #include <fstream>
 #include <stdexcept>
+#include <filesystem>
 
 CodeGenerator::CodeGenerator() : tempCount(0), labelCount(0) {}
 
@@ -19,11 +20,13 @@ void CodeGenerator::emit(Instruction instr) {
 }
 
 void CodeGenerator::printCode(std::string titulo) const {
-    std::string nombrearchivo = titulo + std::string(".skptac");
+    std::filesystem::create_directories("intermedio");
+    std::string nombrearchivo = std::string("intermedio/") + titulo + std::string(".skptac");
     std::ofstream archivo(nombrearchivo);
 
     // 2. Escribir contenido
     if (archivo.is_open()) {
+        archivo << "START" << std::endl;
         std::cout << "Generando el archivo de codigo intermedio exitosamente." << std::endl;
         for (const auto& instruction : code) {
             switch (instruction.type) {
@@ -95,6 +98,7 @@ void CodeGenerator::printCode(std::string titulo) const {
                     throw std::runtime_error("Unknown instruction type");
             }
         }
+        archivo << "END" << std::endl;
     archivo.close();
     } else {
         std::cout << "Error al abrir el archivo." << std::endl;
@@ -164,8 +168,7 @@ void CodeGenerator::genStmt(ASTNode* node) {
             // Expresión sin efecto, no genera TAC
             break;
         case NODE_ARRAY_DECL:
-            // Igual que VAR_DECL, no genera TAC directo
-            genVarDecl(node);
+            genArrayDecl(node);
             break;
         case NODE_UNARY_OP:
             // Expresión unaria usada como sentencia (ej: --TIME;)
@@ -191,9 +194,10 @@ void CodeGenerator::generate(ASTNode* node) {
 }
 
 void CodeGenerator::genVarDecl(ASTNode* node) {
-    // Las declaraciones de variables no generan código TAC directo,
-    // pero podríamos reservar espacio o hacer algo si queremos.
-    // Por ahora, no hacemos nada aquí.
+    if (node->data.varDecl.assignment != nullptr) {
+        std::string val = genExpr(node->data.varDecl.assignment);
+        emit(Instruction(INSTRUCTION_ASSIGN, node->data.varDecl.name, val));
+    }
 }
 
 void CodeGenerator::genAssign(ASTNode* node) {
@@ -272,6 +276,26 @@ void CodeGenerator::genIf(ASTNode* node) {
     // Etiqueta fin
     emit(Instruction(INSTRUCTION_LABEL, labelEnd));
 }
+
+
+void CodeGenerator::genArrayDecl(ASTNode* node) {
+    // Sin init → nada que emitir (solo es una reserva de nombre)
+    if (node->data.arrayDecl.init == nullptr) return;
+
+    // Con init → emitir ARRAY_STORE para cada elemento
+    std::string arrName = node->data.arrayDecl.name;
+    ASTNode* initVal = node->data.arrayDecl.init;
+    int index = 0;
+
+    while (initVal != nullptr) {
+        std::string val = genExpr(initVal);
+        std::string idx = std::to_string(index);
+        emit(Instruction(INSTRUCTION_ARRAY_STORE, val, arrName, idx));
+        index++;
+        initVal = initVal->next;
+    }
+}
+
 
 // ─── WHILE ────────────────────────────────────────────────────────────────────
 // Patron:

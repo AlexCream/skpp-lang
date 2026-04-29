@@ -1,0 +1,11 @@
+var real PERU;
+var real CERRU;
+
+scan(PERU);
+CERRU = PERU * 200;
+
+if(CERRU > 400){
+    print("El numero que ingresaste es mayor a 2");
+}else{
+    print("El numero que ingresaste es menor o igual a 2");
+}
