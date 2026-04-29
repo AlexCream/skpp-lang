@@ -7,17 +7,17 @@ var real REAL;
 var char CHAR;
 var string HILO;
 
-print(BOOLEANO);
-print(ENTERO);
-print(REAL);
-print(CHAR);
-print(HILO);
-
 scan(BOOLEANO);
 scan(ENTERO);
 scan(REAL);
 scan(CHAR);
 scan(HILO);
+
+print(BOOLEANO);
+print(ENTERO);
+print(REAL);
+print(CHAR);
+print(HILO);
 
 var real COMPLEJA;
 COMPLEJA = 1-23+ENTERO*3*1-1+34-11+434/REAL-1;
@@ -108,19 +108,4 @@ switch(X){
     case 2:
         print("adiosmundo");
         break
-}
-
-var int X2[3] = {1,2,3};
-
-for(var int I = 5, I < 10, HILO++){
-    print(X[I]);
-}
-
-
-func string HOLA(){
-    return "Hola";
-}
-
-func int SUMA(int X){
-   return SUMA(SUMA(1));
 }

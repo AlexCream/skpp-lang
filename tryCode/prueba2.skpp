@@ -7,15 +7,15 @@ func MENU(){
     print("3.-Multiplicacion");
     print("4.-Division");
     print("5.-Muerte termica del universo");
-    scan SELECT;
+    scan(SELECT);
  
-        if(SELECT = 1){
+        if(SELECT == 1){
             var int X;
             print("valor 1:");
             scan X;
             var int Y;    
             print("valor 2:");
-            scan Y;
+            scan(Y);
             var int Z = X + Y;
             print(Z);
 

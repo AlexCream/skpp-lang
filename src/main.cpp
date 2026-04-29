@@ -1,7 +1,9 @@
 #include <iostream>
 #include <cstdio>
-#include "ast.h" // Necesario para ver ASTNode y printAST
+#include "ast.h"
 #include "semantic.h"
+#include "codegen.h"
+
 extern int error_count;  // definida en parser.y
 
 using namespace std;
@@ -35,9 +37,19 @@ int main(int argc, char* argv[]) {
         popScoope(&table);
     }
 
-    if (error_count == 0) {   
+    if (error_count == 0) {
         cout << ">> Análisis Exitoso. Mostrando AST:" << endl;
         printAST(rootNode, 0);
+
+        cout << "\n>> Generando Código Intermedio:" << endl;
+        CodeGenerator cg;
+        cg.generate(rootNode);
+        std::string inputPath = argv[1];
+        size_t lastSlash = inputPath.find_last_of("/\\");
+        std::string filename = (lastSlash == std::string::npos) ? inputPath : inputPath.substr(lastSlash + 1);
+        size_t lastDot = filename.find_last_of('.');
+        std::string baseName = (lastDot == std::string::npos) ? filename : filename.substr(0, lastDot);
+        cg.printCode(baseName + "_TAC");
     } else {
         cerr << ">> Análisis completado con " << error_count << " error(es)." << endl;
     }
