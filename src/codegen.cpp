@@ -44,7 +44,7 @@ void CodeGenerator::printCode(std::string titulo) const {
                     break;
                 case INSTRUCTION_LABEL:
                     //L0:               ← TAC_LABEL
-                    archivo << instruction.result << ":" << std::endl;
+                    archivo << std::endl << instruction.result << ":" << std::endl;
                     break;
                 case INSTRUCTION_GOTO:
                     //goto L1           ← TAC_GOTO
@@ -60,7 +60,7 @@ void CodeGenerator::printCode(std::string titulo) const {
                     break;
                 case INSTRUCTION_FUNC_BEGIN:
                     //begin_func f      ← TAC_FUNC_BEGIN
-                    archivo << "begin_func " << instruction.result << std::endl;
+                    archivo << std::endl << "begin_func " << instruction.result << std::endl;
                     break;
                 case INSTRUCTION_FUNC_END:
                     //end_func f        ← TAC_FUNC_END
@@ -92,7 +92,7 @@ void CodeGenerator::printCode(std::string titulo) const {
                     break;
                 case INSTRUCTION_READ:
                     //read x            ← TAC_READ
-                    archivo << "read " << instruction.result << std::endl;
+                    archivo << "scan " << instruction.result << std::endl;
                     break;
                 default:
                     throw std::runtime_error("Unknown instruction type");
@@ -270,7 +270,12 @@ void CodeGenerator::genIf(ASTNode* node) {
 
     // Cuerpo del else (puede ser NULL, otro IF, o una lista)
     if (node->data.ifStmt.elseBranch != nullptr) {
-        genStmt(node->data.ifStmt.elseBranch);
+        //genStmt(node->data.ifStmt.elseBranch);
+        ASTNode* current = node->data.ifStmt.elseBranch;
+        while (current != nullptr) {
+            genStmt(current);
+            current = current->next;
+        }   
     }
 
     // Etiqueta fin

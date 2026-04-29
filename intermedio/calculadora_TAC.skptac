@@ -1,21 +1,26 @@
 START
 ACTIVO = true
+
 begin_func SUMA
 t0 = X + Y
 return t0
 end_func SUMA
+
 begin_func RESTA
 t1 = X - Y
 return t1
 end_func RESTA
+
 begin_func MULTIPLICACION
 t2 = X * Y
 return t2
 end_func MULTIPLICACION
+
 begin_func DIVISION
 t3 = X / Y
 return t3
 end_func DIVISION
+
 begin_func MENU
 print "Seleccionar alguna de las opciones"
 print "1.-Suma"
@@ -23,9 +28,10 @@ print "2.-Resta"
 print "3.-Multiplicacion"
 print "4.-Division"
 print "5.-Muerte termica del universo"
-read SELECT
+scan SELECT
 return SELECT
 end_func MENU
+
 begin_func PROGRAMA
 call t4, MENU
 SELECT = t4
@@ -34,9 +40,9 @@ t6 = SELECT > 0
 t7 = t5 && t6
 ifFalse t7 goto L0
 print "Ingrese valor 1:"
-read X
+scan X
 print "Ingrese valor 2:"
-read Y
+scan Y
 t8 = SELECT == 1
 ifFalse t8 goto L3
 t9 = "La suma de " + X
@@ -49,6 +55,7 @@ call t13, SUMA
 t14 = t12 + t13
 print t14
 goto L2
+
 L3:
 t15 = SELECT == 2
 ifFalse t15 goto L4
@@ -62,6 +69,7 @@ call t20, RESTA
 t21 = t19 + t20
 print t21
 goto L2
+
 L4:
 t22 = SELECT == 3
 ifFalse t22 goto L5
@@ -75,6 +83,7 @@ call t27, MULTIPLICACION
 t28 = t26 + t27
 print t28
 goto L2
+
 L5:
 t29 = SELECT == 4
 ifFalse t29 goto L6
@@ -88,14 +97,113 @@ call t34, DIVISION
 t35 = t33 + t34
 print t35
 goto L2
+
 L6:
+
 L2:
 goto L1
+
 L0:
+REAL = 22.123000
+ENTERO = 22
+t36 = 1 - 23
+t37 = ENTERO * 3
+t38 = t37 * 1
+t39 = t36 + t38
+t40 = t39 - 1
+t41 = t40 + 34
+t42 = t41 - 11
+t43 = 434 / REAL
+t44 = t42 + t43
+t45 = t44 - 1
+COMPLEJA = t45
+t46 = "Valor" + ENTERO
+print t46
 ACTIVO = false
+
 L1:
 end_func PROGRAMA
+
 L7:
-call t36, PROGRAMA
+call t47, PROGRAMA
+REAL = 22.123000
+ENTERO = 22
+t48 = 1 - 23
+t49 = ENTERO * 3
+t50 = t49 * 1
+t51 = t48 + t50
+t52 = t51 - 1
+t53 = t52 + 34
+t54 = t53 - 11
+t55 = 434 / REAL
+t56 = t54 + t55
+t57 = t56 - 1
+COMPLEJA = t57
+t58 = "Valor" + ENTERO
+print t58
 if ACTIVO goto L7
+
+L8:
+ifFalse ACTIVO goto L9
+call t59, PROGRAMA
+REAL = 22.123000
+ENTERO = 22
+t60 = 1 - 23
+t61 = ENTERO * 3
+t62 = t61 * 1
+t63 = t60 + t62
+t64 = t63 - 1
+t65 = t64 + 34
+t66 = t65 - 11
+t67 = 434 / REAL
+t68 = t66 + t67
+t69 = t68 - 1
+COMPLEJA = t69
+t70 = "Valor" + COMPLEJA
+print t70
+goto L8
+
+L9:
+print "Adios"
+X = 0
+
+L10:
+t71 = X < 10
+ifFalse t71 goto L11
+REAL = 22.123000
+ENTERO = 22
+t72 = 1 - 23
+t73 = ENTERO * 3
+t74 = t73 * 1
+t75 = t72 + t74
+t76 = t75 - 1
+t77 = t76 + 34
+t78 = t77 - 11
+t79 = 434 / REAL
+t80 = t78 + t79
+t81 = t80 - 1
+COMPLEJA = t81
+t82 = "Valor" + COMPLEJA
+print t82
+print "papus"
+t83 = ++ X
+goto L10
+
+L11:
+REAL = 22.123000
+ENTERO = 22
+t84 = 1 - 23
+t85 = ENTERO * 3
+t86 = t85 * 1
+t87 = t84 + t86
+t88 = t87 - 1
+t89 = t88 + 34
+t90 = t89 - 11
+t91 = 434 / REAL
+t92 = t90 + t91
+t93 = t92 - 1
+COMPLEJA = t93
+t94 = "Valor" + COMPLEJA
+print t94
+print "papus"
 END

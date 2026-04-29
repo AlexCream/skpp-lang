@@ -53,10 +53,41 @@ func PROGRAMA(){
                 break
         }
     }else{
+        var real REAL = 22.123;
+        var int ENTERO = 22;
+        var real COMPLEJA = 1-23+ENTERO*3*1-1+34-11+434/REAL-1;
+        print("Valor"+ENTERO);
         ACTIVO = false;
     }
 }
 
 do{
-   PROGRAMA();
+    PROGRAMA();
+    var real REAL = 22.123;
+    var int ENTERO = 22;
+    var real COMPLEJA = 1-23+ENTERO*3*1-1+34-11+434/REAL-1;
+    print("Valor"+ENTERO); 
 }while(ACTIVO);
+
+while(ACTIVO){
+    PROGRAMA();
+    var real REAL = 22.123;
+    var int ENTERO = 22;
+    var real COMPLEJA = 1-23+ENTERO*3*1-1+34-11+434/REAL-1;
+    print("Valor"+COMPLEJA); 
+}
+
+print("Adios");
+for(var int X=0,X<10,X++){
+    var real REAL = 22.123;
+    var int ENTERO = 22;
+    var real COMPLEJA = 1-23+ENTERO*3*1-1+34-11+434/REAL-1;
+    print("Valor"+COMPLEJA);    
+    print("papus");
+}
+
+var real REAL = 22.123;
+var int ENTERO = 22;
+var real COMPLEJA = 1-23+ENTERO*3*1-1+34-11+434/REAL-1;
+print("Valor"+COMPLEJA);    
+print("papus");
