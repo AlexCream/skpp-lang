@@ -186,10 +186,11 @@ COMPLEJA = t81
 t82 = "Valor" + COMPLEJA
 print t82
 print "papus"
-t83 = ++ X
-goto L10
+X = 0
 
-L11:
+L12:
+t83 = X < 10
+ifFalse t83 goto L13
 REAL = 22.123000
 ENTERO = 22
 t84 = 1 - 23
@@ -205,5 +206,29 @@ t93 = t92 - 1
 COMPLEJA = t93
 t94 = "Valor" + COMPLEJA
 print t94
+print "papus"
+t95 = ++ X
+goto L12
+
+L13:
+t96 = ++ X
+goto L10
+
+L11:
+REAL = 22.123000
+ENTERO = 22
+t97 = 1 - 23
+t98 = ENTERO * 3
+t99 = t98 * 1
+t100 = t97 + t99
+t101 = t100 - 1
+t102 = t101 + 34
+t103 = t102 - 11
+t104 = 434 / REAL
+t105 = t103 + t104
+t106 = t105 - 1
+COMPLEJA = t106
+t107 = "Valor" + COMPLEJA
+print t107
 print "papus"
 END
