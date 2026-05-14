@@ -2130,7 +2130,7 @@ yyreduce:
   case 29: /* forStruct: TOKEN_REC_FOR TOKEN_PAREN_OPEN declaration_variable TOKEN_COMMA booleano TOKEN_COMMA asignacion TOKEN_PAREN_CLOSE bloque  */
 #line 275 "originFiles/parser.y"
                                                                                                                               {
-        (yyval.nodo) = createForNode((yyvsp[-6].nodo), (yyvsp[-4].nodo), (yyvsp[-2].nodo), (yyvsp[-2].nodo));
+        (yyval.nodo) = createForNode((yyvsp[-6].nodo), (yyvsp[-4].nodo), (yyvsp[-2].nodo), (yyvsp[0].nodo));
    }
 #line 2136 "src/parser.tab.c"
     break;
