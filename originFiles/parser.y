@@ -273,7 +273,7 @@ forStruct:
         $$ = createForNode($3, $5, $7, $9);
    }
    | TOKEN_REC_FOR TOKEN_PAREN_OPEN declaration_variable TOKEN_COMMA booleano TOKEN_COMMA asignacion TOKEN_PAREN_CLOSE bloque {
-        $$ = createForNode($3, $5, $7, $7);
+        $$ = createForNode($3, $5, $7, $9);
    }
    | TOKEN_REC_FOR TOKEN_PAREN_OPEN asignacion TOKEN_COMMA booleano TOKEN_COMMA incremento TOKEN_PAREN_CLOSE bloque {
         $$ = createForNode($3, $5, $7, $9);
