@@ -1,7 +1,0 @@
-var int ARREGLO[3];
-
-func int SUMA(int A, int B, int C){
-    return 5;
-}
-var int A = 1;
-SUMA(ARREGLO[0],ARREGLO[A],ARREGLO[2]);

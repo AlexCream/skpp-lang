@@ -21,214 +21,438 @@ t3 = X / Y
 return t3
 end_func DIVISION
 
+begin_func RAIZ
+t4 = X / 2.000000
+GUESS = t4
+NEWGUESS = 0.000000
+DIFF = 1.000000
+
+L0:
+t5 = DIFF > 0.000001
+ifFalse t5 goto L1
+t6 = X / GUESS
+t7 = GUESS + t6
+t8 = t7 / 2.000000
+NEWGUESS = t8
+t9 = NEWGUESS - GUESS
+DIFF = t9
+t10 = DIFF < 0.000000
+ifFalse t10 goto L2
+t11 = - DIFF
+DIFF = t11
+goto L3
+
+L2:
+
+L3:
+GUESS = NEWGUESS
+goto L0
+
+L1:
+return GUESS
+end_func RAIZ
+
+begin_func LN
+t12 = X - 1.000000
+t13 = X + 1.000000
+t14 = t12 / t13
+U = t14
+t15 = U * U
+U2 = t15
+TERM = U
+SUMA = U
+DIVISOR = 1.000000
+
+L4:
+t16 = DIVISOR < 59.000000
+ifFalse t16 goto L5
+t17 = DIVISOR + 2.000000
+DIVISOR = t17
+t18 = TERM * U2
+TERM = t18
+t19 = TERM / DIVISOR
+t20 = SUMA + t19
+SUMA = t20
+goto L4
+
+L5:
+t21 = SUMA * 2.000000
+return t21
+end_func LN
+
+begin_func EXPONENCIAL
+SUMA = 1.000000
+TERM = 1.000000
+K = 1
+
+L6:
+t22 = K <= 20
+ifFalse t22 goto L7
+t23 = K + 1
+K = t23
+t24 = K + 1
+K = t24
+goto L6
+
+L7:
+return SUMA
+end_func EXPONENCIAL
+
+begin_func POTENCIA
+param BASE
+call t25, LN
+t26 = EXP * t25
+param t26
+call t27, EXPONENCIAL
+return t27
+end_func POTENCIA
+
+begin_func SENO
+TERM = X
+SUMA = X
+t28 = X * X
+X2 = t28
+K = 2
+
+L8:
+t29 = K <= 40
+ifFalse t29 goto L9
+t30 = K + 2
+K = t30
+t31 = K + 2
+K = t31
+goto L8
+
+L9:
+return SUMA
+end_func SENO
+
+begin_func COSENO
+TERM = 1.000000
+SUMA = 1.000000
+t32 = X * X
+X2 = t32
+K = 1
+
+L10:
+t33 = K <= 39
+ifFalse t33 goto L11
+t34 = K + 2
+K = t34
+t35 = K + 2
+K = t35
+goto L10
+
+L11:
+return SUMA
+end_func COSENO
+
+begin_func TANGENTE
+param X
+call t36, SENO
+param X
+call t37, COSENO
+t38 = t36 / t37
+return t38
+end_func TANGENTE
+
+begin_func SECANTE
+param X
+call t39, COSENO
+t40 = 1.000000 / t39
+return t40
+end_func SECANTE
+
+begin_func COSECANTE
+param X
+call t41, SENO
+t42 = 1.000000 / t41
+return t42
+end_func COSECANTE
+
+begin_func COTANGENTE
+param X
+call t43, COSENO
+param X
+call t44, SENO
+t45 = t43 / t44
+return t45
+end_func COTANGENTE
+
 begin_func MENU
 print "Seleccionar alguna de las opciones"
-print "1.-Suma"
-print "2.-Resta"
-print "3.-Multiplicacion"
-print "4.-Division"
-print "5.-Muerte termica del universo"
+print "1.-Calculadora basica"
+print "2.-Calculadora trigonometrica"
+print "3.-Salir"
 scan SELECT
 return SELECT
 end_func MENU
 
+begin_func MENU_CALCULADORA_BASICA
+print "1.-Suma"
+print "2.-Resta"
+print "3.-Multiplicacion"
+print "4.-Division"
+print "5.-Raiz"
+print "6.-Potencia"
+print "7.-Exponencial"
+print "8.-Logaritmo natural"
+scan SELECT
+return SELECT
+end_func MENU_CALCULADORA_BASICA
+
+begin_func MENU_CALCULADORA_TRIGONOMETRICA
+print "1.-Seno"
+print "2.-Coseno"
+print "3.-Tangente"
+print "4.-Secante"
+print "5.-Cosecante"
+print "6.-Cotangente"
+scan SELECT
+return SELECT
+end_func MENU_CALCULADORA_TRIGONOMETRICA
+
 begin_func PROGRAMA
-call t4, MENU
-SELECT = t4
-t5 = SELECT < 5
-t6 = SELECT > 0
-t7 = t5 && t6
-ifFalse t7 goto L0
+call t46, MENU
+SELECT = t46
+t47 = SELECT == 3
+ifFalse t47 goto L12
+ACTIVO = false
+goto L13
+
+L12:
+
+L13:
+t48 = SELECT == 1
+ifFalse t48 goto L14
+call t49, MENU_CALCULADORA_BASICA
+OP = t49
+t50 = OP == 1
+t51 = OP == 2
+t52 = OP == 3
+t53 = OP == 4
+t54 = OP == 6
+t55 = t53 || t54
+t56 = t52 || t55
+t57 = t51 || t56
+t58 = t50 || t57
+ifFalse t58 goto L16
 print "Ingrese valor 1:"
 scan X
 print "Ingrese valor 2:"
 scan Y
-t8 = SELECT == 1
-ifFalse t8 goto L3
-t9 = "La suma de " + X
-t10 = t9 + " y "
-t11 = t10 + Y
-t12 = t11 + " es "
+t59 = OP == 1
+ifFalse t59 goto L19
+t60 = "La suma de " + X
+t61 = t60 + " y "
+t62 = t61 + Y
+t63 = t62 + " es "
 param X
 param Y
-call t13, SUMA
-t14 = t12 + t13
-print t14
-goto L2
+call t64, SUMA
+t65 = t63 + t64
+print t65
+goto L18
 
-L3:
-t15 = SELECT == 2
-ifFalse t15 goto L4
-t16 = "La resta de " + X
-t17 = t16 + " y "
-t18 = t17 + Y
-t19 = t18 + " es "
+L19:
+t66 = OP == 2
+ifFalse t66 goto L20
+t67 = "La resta de " + X
+t68 = t67 + " y "
+t69 = t68 + Y
+t70 = t69 + " es "
 param X
 param Y
-call t20, RESTA
-t21 = t19 + t20
-print t21
-goto L2
+call t71, RESTA
+t72 = t70 + t71
+print t72
+goto L18
 
-L4:
-t22 = SELECT == 3
-ifFalse t22 goto L5
-t23 = "La multiplicacion de " + X
-t24 = t23 + " y "
-t25 = t24 + Y
-t26 = t25 + " es "
+L20:
+t73 = OP == 3
+ifFalse t73 goto L21
+t74 = "La multiplicacion de " + X
+t75 = t74 + " y "
+t76 = t75 + Y
+t77 = t76 + " es "
 param X
 param Y
-call t27, MULTIPLICACION
-t28 = t26 + t27
-print t28
-goto L2
+call t78, MULTIPLICACION
+t79 = t77 + t78
+print t79
+goto L18
 
-L5:
-t29 = SELECT == 4
-ifFalse t29 goto L6
-t30 = "La division de " + X
-t31 = t30 + " y "
-t32 = t31 + Y
-t33 = t32 + " es "
+L21:
+t80 = OP == 4
+ifFalse t80 goto L22
+t81 = "La division de " + X
+t82 = t81 + " y "
+t83 = t82 + Y
+t84 = t83 + " es "
 param X
 param Y
-call t34, DIVISION
-t35 = t33 + t34
-print t35
-goto L2
+call t85, DIVISION
+t86 = t84 + t85
+print t86
+goto L18
 
-L6:
+L22:
+t87 = OP == 6
+ifFalse t87 goto L23
+t88 = "La potencia de " + X
+t89 = t88 + "^"
+t90 = t89 + Y
+t91 = t90 + " es "
+param X
+param Y
+call t92, POTENCIA
+t93 = t91 + t92
+print t93
+goto L18
 
-L2:
-goto L1
+L23:
 
-L0:
-REAL = 22.123000
-ENTERO = 22
-t36 = 1 - 23
-t37 = ENTERO * 3
-t38 = t37 * 1
-t39 = t36 + t38
-t40 = t39 - 1
-t41 = t40 + 34
-t42 = t41 - 11
-t43 = 434 / REAL
-t44 = t42 + t43
-t45 = t44 - 1
-COMPLEJA = t45
-t46 = "Valor" + ENTERO
-print t46
-ACTIVO = false
+L18:
+goto L17
 
-L1:
+L16:
+
+L17:
+t94 = OP == 5
+t95 = OP == 7
+t96 = OP == 8
+t97 = t95 || t96
+t98 = t94 || t97
+ifFalse t98 goto L24
+print "Ingrese el valor:"
+scan X
+t99 = OP == 5
+ifFalse t99 goto L27
+t100 = "La raiz cuadrada de " + X
+t101 = t100 + " es "
+param X
+call t102, RAIZ
+t103 = t101 + t102
+print t103
+goto L26
+
+L27:
+t104 = OP == 7
+ifFalse t104 goto L28
+t105 = "e^" + X
+t106 = t105 + " = "
+param X
+call t107, EXPONENCIAL
+t108 = t106 + t107
+print t108
+goto L26
+
+L28:
+t109 = OP == 8
+ifFalse t109 goto L29
+t110 = "ln(" + X
+t111 = t110 + ") = "
+param X
+call t112, LN
+t113 = t111 + t112
+print t113
+goto L26
+
+L29:
+
+L26:
+goto L25
+
+L24:
+
+L25:
+goto L15
+
+L14:
+
+L15:
+t114 = SELECT == 2
+ifFalse t114 goto L30
+call t115, MENU_CALCULADORA_TRIGONOMETRICA
+OP = t115
+print "Ingrese el valor en radianes:"
+scan X
+t116 = OP == 1
+ifFalse t116 goto L33
+t117 = "sen(" + X
+t118 = t117 + ") = "
+param X
+call t119, SENO
+t120 = t118 + t119
+print t120
+goto L32
+
+L33:
+t121 = OP == 2
+ifFalse t121 goto L34
+t122 = "cos(" + X
+t123 = t122 + ") = "
+param X
+call t124, COSENO
+t125 = t123 + t124
+print t125
+goto L32
+
+L34:
+t126 = OP == 3
+ifFalse t126 goto L35
+t127 = "tan(" + X
+t128 = t127 + ") = "
+param X
+call t129, TANGENTE
+t130 = t128 + t129
+print t130
+goto L32
+
+L35:
+t131 = OP == 4
+ifFalse t131 goto L36
+t132 = "sec(" + X
+t133 = t132 + ") = "
+param X
+call t134, SECANTE
+t135 = t133 + t134
+print t135
+goto L32
+
+L36:
+t136 = OP == 5
+ifFalse t136 goto L37
+t137 = "csc(" + X
+t138 = t137 + ") = "
+param X
+call t139, COSECANTE
+t140 = t138 + t139
+print t140
+goto L32
+
+L37:
+t141 = OP == 6
+ifFalse t141 goto L38
+t142 = "cot(" + X
+t143 = t142 + ") = "
+param X
+call t144, COTANGENTE
+t145 = t143 + t144
+print t145
+goto L32
+
+L38:
+
+L32:
+goto L31
+
+L30:
+
+L31:
 end_func PROGRAMA
 
-L7:
-call t47, PROGRAMA
-REAL = 22.123000
-ENTERO = 22
-t48 = 1 - 23
-t49 = ENTERO * 3
-t50 = t49 * 1
-t51 = t48 + t50
-t52 = t51 - 1
-t53 = t52 + 34
-t54 = t53 - 11
-t55 = 434 / REAL
-t56 = t54 + t55
-t57 = t56 - 1
-COMPLEJA = t57
-t58 = "Valor" + ENTERO
-print t58
-if ACTIVO goto L7
-
-L8:
-ifFalse ACTIVO goto L9
-call t59, PROGRAMA
-REAL = 22.123000
-ENTERO = 22
-t60 = 1 - 23
-t61 = ENTERO * 3
-t62 = t61 * 1
-t63 = t60 + t62
-t64 = t63 - 1
-t65 = t64 + 34
-t66 = t65 - 11
-t67 = 434 / REAL
-t68 = t66 + t67
-t69 = t68 - 1
-COMPLEJA = t69
-t70 = "Valor" + COMPLEJA
-print t70
-goto L8
-
-L9:
-print "Adios"
-X = 0
-
-L10:
-t71 = X < 10
-ifFalse t71 goto L11
-REAL = 22.123000
-ENTERO = 22
-t72 = 1 - 23
-t73 = ENTERO * 3
-t74 = t73 * 1
-t75 = t72 + t74
-t76 = t75 - 1
-t77 = t76 + 34
-t78 = t77 - 11
-t79 = 434 / REAL
-t80 = t78 + t79
-t81 = t80 - 1
-COMPLEJA = t81
-t82 = "Valor" + COMPLEJA
-print t82
-print "papus"
-X = 0
-
-L12:
-t83 = X < 10
-ifFalse t83 goto L13
-REAL = 22.123000
-ENTERO = 22
-t84 = 1 - 23
-t85 = ENTERO * 3
-t86 = t85 * 1
-t87 = t84 + t86
-t88 = t87 - 1
-t89 = t88 + 34
-t90 = t89 - 11
-t91 = 434 / REAL
-t92 = t90 + t91
-t93 = t92 - 1
-COMPLEJA = t93
-t94 = "Valor" + COMPLEJA
-print t94
-print "papus"
-t95 = ++ X
-goto L12
-
-L13:
-t96 = ++ X
-goto L10
-
-L11:
-REAL = 22.123000
-ENTERO = 22
-t97 = 1 - 23
-t98 = ENTERO * 3
-t99 = t98 * 1
-t100 = t97 + t99
-t101 = t100 - 1
-t102 = t101 + 34
-t103 = t102 - 11
-t104 = 434 / REAL
-t105 = t103 + t104
-t106 = t105 - 1
-COMPLEJA = t106
-t107 = "Valor" + COMPLEJA
-print t107
-print "papus"
+L39:
+call t146, PROGRAMA
+if ACTIVO goto L39
 END

@@ -40,7 +40,7 @@ apt-get update
 
 apt-get install -y g++-mingw-w64-x86-64
 
-x86_64-w64-mingw32-g++ -std=c++17 src/main.cpp src/ast.cpp src/lex.yy.cpp src/parser.tab.c -o build/windows_compilador-0-1-4.exe -static
+x86_64-w64-mingw32-g++ -std=c++17 src/ast.cpp src/codegen.cpp src/helpers.cpp src/lex.yy.cpp src/main.cpp src/parser.tab.c src/semantic.cpp -o build/windows_compilador-0-4-6.exe -static
 
 - EJECUCION EN WINDOWS
-.\build\windows_compilador-0-1-4.exe .\tryCode\prueba3.skpp
+.\build\windows_compilador-0-4-6.exe .\tryCode\calculadora.skpp
