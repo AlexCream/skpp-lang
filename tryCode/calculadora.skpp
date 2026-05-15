@@ -1,0 +1,223 @@
+var bool ACTIVO = true;
+
+func real SUMA(real X, real Y){
+    return X + Y;
+}
+
+func real RESTA(real X, real Y){
+    return X - Y;
+}
+
+func real MULTIPLICACION(real X, real Y){
+    return X * Y;
+}
+
+func real DIVISION(real X, real Y){
+    return X / Y;
+}
+
+func real RAIZ(real X){
+    var real GUESS = X / 2.0;
+    var real NEWGUESS = 0.0;
+    var real DIFF = 1.0;
+    while(DIFF > 0.000001){
+        NEWGUESS = (GUESS + X / GUESS) / 2.0;
+        DIFF = NEWGUESS - GUESS;
+        if(DIFF < 0.0){
+            DIFF = -DIFF;
+        }
+        GUESS = NEWGUESS;
+    }
+    return GUESS;
+}
+
+func real LN(real X){
+    var real U = (X - 1.0) / (X + 1.0);
+    var real U2 = U * U;
+    var real TERM = U;
+    var real SUMA = U;
+    var real DIVISOR = 1.0;
+    while(DIVISOR < 59.0){
+        DIVISOR = DIVISOR + 2.0;
+        TERM = TERM * U2;
+        SUMA = SUMA + TERM / DIVISOR;
+    }
+    return SUMA * 2.0;
+}
+
+func real EXPONENCIAL(real X){
+    var real SUMA = 1.0;
+    var real TERM = 1.0;
+    for(var int K = 1, K <= 20, K = K + 1){
+        TERM = TERM * X;
+        TERM = TERM / K;
+        SUMA = SUMA + TERM;
+    }
+    return SUMA;
+}
+
+func real POTENCIA(real BASE, real EXP){
+    return EXPONENCIAL(EXP * LN(BASE));
+}
+
+func real SENO(real X){
+    var real TERM = X;
+    var real SUMA = X;
+    var real X2 = X * X;
+    for(var int K = 2, K <= 40, K = K + 2){
+        TERM = -TERM * X2;
+        TERM = TERM / (K * (K + 1));
+        SUMA = SUMA + TERM;
+    }
+    return SUMA;
+}
+
+func real COSENO(real X){
+    var real TERM = 1.0;
+    var real SUMA = 1.0;
+    var real X2 = X * X;
+    for(var int K = 1, K <= 39, K = K + 2){
+        TERM = -TERM * X2;
+        TERM = TERM / (K * (K + 1));
+        SUMA = SUMA + TERM;
+    }
+    return SUMA;
+}
+
+func real TANGENTE(real X){
+    return SENO(X) / COSENO(X);
+}
+
+func real SECANTE(real X){
+    return 1.0 / COSENO(X);
+}
+
+func real COSECANTE(real X){
+    return 1.0 / SENO(X);
+}
+
+func real COTANGENTE(real X){
+    return COSENO(X) / SENO(X);
+}
+
+func int MENU(){
+    var int SELECT;
+    print("Seleccionar alguna de las opciones");
+    print("1.-Calculadora basica");
+    print("2.-Calculadora trigonometrica");
+    print("3.-Salir");
+    scan(SELECT);
+    return SELECT;
+}
+
+func int MENU_CALCULADORA_BASICA(){
+    var int SELECT;
+    print("1.-Suma");
+    print("2.-Resta");
+    print("3.-Multiplicacion");
+    print("4.-Division");
+    print("5.-Raiz");
+    print("6.-Potencia");
+    print("7.-Exponencial");
+    print("8.-Logaritmo natural");
+    scan(SELECT);
+    return SELECT;
+}
+
+func int MENU_CALCULADORA_TRIGONOMETRICA(){
+    var int SELECT;
+    print("1.-Seno");
+    print("2.-Coseno");
+    print("3.-Tangente");
+    print("4.-Secante");
+    print("5.-Cosecante");
+    print("6.-Cotangente");
+    scan(SELECT);
+    return SELECT;
+}
+
+func PROGRAMA(){
+    var int SELECT = MENU();
+
+    if(SELECT == 3){
+        ACTIVO = false;
+    }
+
+    if(SELECT == 1){
+        var int OP = MENU_CALCULADORA_BASICA();
+
+        if(OP == 1 || OP == 2 || OP == 3 || OP == 4 || OP == 6){
+            var real X;
+            var real Y;
+            print("Ingrese valor 1:");
+            scan(X);
+            print("Ingrese valor 2:");
+            scan(Y);
+            switch(OP){
+                case 1:
+                    print("La suma de "+X+" y "+Y+" es "+SUMA(X,Y));
+                    break
+                case 2:
+                    print("La resta de "+X+" y "+Y+" es "+RESTA(X,Y));
+                    break
+                case 3:
+                    print("La multiplicacion de "+X+" y "+Y+" es "+MULTIPLICACION(X,Y));
+                    break
+                case 4:
+                    print("La division de "+X+" y "+Y+" es "+DIVISION(X,Y));
+                    break
+                case 6:
+                    print("La potencia de "+X+"^"+Y+" es "+POTENCIA(X,Y));
+                    break
+            }
+        }
+
+        if(OP == 5 || OP == 7 || OP == 8){
+            var real X;
+            print("Ingrese el valor:");
+            scan(X);
+            switch(OP){
+                case 5:
+                    print("La raiz cuadrada de "+X+" es "+RAIZ(X));
+                    break
+                case 7:
+                    print("e^"+X+" = "+EXPONENCIAL(X));
+                    break
+                case 8:
+                    print("ln("+X+") = "+LN(X));
+                    break
+            }
+        }
+    }
+
+    if(SELECT == 2){
+        var int OP = MENU_CALCULADORA_TRIGONOMETRICA();
+        var real X;
+        print("Ingrese el valor en radianes:");
+        scan(X);
+        switch(OP){
+            case 1:
+                print("sen("+X+") = "+SENO(X));
+                break
+            case 2:
+                print("cos("+X+") = "+COSENO(X));
+                break
+            case 3:
+                print("tan("+X+") = "+TANGENTE(X));
+                break
+            case 4:
+                print("sec("+X+") = "+SECANTE(X));
+                break
+            case 5:
+                print("csc("+X+") = "+COSECANTE(X));
+                break
+            case 6:
+                print("cot("+X+") = "+COTANGENTE(X));
+                break
+        }
+    }
+}
+
+do{
+    PROGRAMA();
+}while(ACTIVO);
