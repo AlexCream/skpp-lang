@@ -196,8 +196,7 @@ return SELECT
 end_func MENU_CALCULADORA_TRIGONOMETRICA
 
 begin_func PROGRAMA
-call t58, MENU
-SELECT = t58
+call SELECT, MENU
 t59 = SELECT == 3
 ifFalse t59 goto L13
 ACTIVO = false
