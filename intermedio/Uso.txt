@@ -1,0 +1,5 @@
+El emulador de ensamblador que elegimos es MARS un emulador para el lenguaje de programación MIPS el cual a su vez es una representación de bajo nivel de la arquitectura RISC, para poder ejecutar el programa debe abrir primero el emulador "Mars4_5.jar" y luego dentro de este abrir el archivo asm.
+
+Una vez abierto lo ensambla y ya puede ejecutarlo, le permite editar una barra de movimiento para reducir la velocidad de las operaciones que ejecuta el procesador y asi verlo detenidamente.
+
+Ademas nos tomamos la libertad de también comentar dentro del archivo el código intermedio para que se haga la comparación entre el código intermedio y el código asm.
