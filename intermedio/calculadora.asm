@@ -385,7 +385,7 @@ FUNCTION_SENO:
     l.s $f1, f_SENO_param_X
     l.s $f2, f_SENO_param_X
     mul.s $f0, $f1, $f2
-    s.s $f1, f_SENO_var_X2
+    s.s $f0, f_SENO_var_X2
 # K = 2
     lw $t1, f_SENO_const_1
     sw $t1, f_SENO_var_K
@@ -397,9 +397,9 @@ FUNCTION_SENO:
     lw $t2, f_SENO_const_2
     bge $t1, $t2, L9
 # t32 = - TERM
-    lw $t1, f_SENO_var_K
-    neg $t2, $t1
-    sw $t2, t32
+    l.s $f1, f_SENO_var_TERM
+    neg.s $f2, $f1
+    s.s $f2, t32
 # TERM = t32 * X2
     l.s $f1, t32
     l.s $f2, f_SENO_var_X2
@@ -418,22 +418,22 @@ FUNCTION_SENO:
 # TERM = TERM / t35
     l.s $f1, f_SENO_var_TERM
     lw $t2, t35
-    mtc1 $t1, $f2
+    mtc1 $t2, $f2
     cvt.s.w $f2, $f2
-    mul.s $f0, $f1, $f2
+    div.s $f0, $f1, $f2
     s.s $f0, f_SENO_var_TERM
 # SUMA = SUMA + TERM
     l.s $f1, f_SENO_var_SUMA
     l.s $f2, f_SENO_var_TERM
     add.s $f0, $f1, $f2
-    s.s $f2, f_SENO_var_SUMA
+    s.s $f0, f_SENO_var_SUMA
 # K = K + 2
     lw $t1, f_SENO_var_K
     lw $t2, f_SENO_const_4
     add $t0, $t1, $t2
     sw $t0, f_SENO_var_K
 # goto L8
-    j L8:
+    j L8
 # L9:
     L9:
 # return SUMA
@@ -444,24 +444,68 @@ jr  $ra
 # begin_func COSENO
 FUNCTION_COSENO:
 # TERM = 1.000000
+    l.s $f1, f_COSENO_const_1
+    s.s $f1, f_COSENO_var_TERM
 # SUMA = 1.000000 
+    l.s $f1, f_COSENO_const_2
+    s.s $f1, f_COSENO_var_SUMA
 # X2 = X * X
+    l.s $f1, f_COSENO_param_X
+    l.s $f2, f_COSENO_param_X
+    mul.s $f0, $f1, $f2
+    s.s $f0, f_COSENO_var_X2
 # K = 1
-
+    lw $t1, f_COSENO_const_3
+    sw $t1, f_COSENO_var_K
 # L10:
+    L10:
 # t40 = K <= 39
 # ifFalse t40 goto L11
+    lw $t1, f_COSENO_var_K
+    lw $t2, f_COSENO_const_4
+    bgt $t1, $t2, L11
 # t41 = - TERM
+    l.s $f1, f_COSENO_var_TERM
+    neg.s $f2, $f1
+    s.s $f2, t41
 # TERM = t41 * X2
+    l.s $f1, t41
+    l.s $f2, f_COSENO_var_X2
+    mul.s $f0, $f1, $f2
+    s.s $f0, f_COSENO_var_TERM
 # t43 = K + 1
+    lw $t1, f_COSENO_var_K
+    lw $t2, f_COSENO_const_5
+    add $t0, $t1, $t2
+    sw $t0, t43
 # t44 = K * t43
+    lw $t1, f_COSENO_var_K
+    lw $t2, t43
+    mul $t0, $t1, $t2
+    sw $t0, t44
 # TERM = TERM / t44
+    l.s $f1, f_COSENO_var_TERM
+    lw $t1, t44
+    mtc1 $t1, $f2
+    cvt.s.w $f2, $f2
+    div.s $f0, $f1, $f2
+    s.s $f0, f_COSENO_var_TERM
 # SUMA = SUMA + TERM
+    l.s $f1, f_COSENO_var_SUMA
+    l.s $f2, f_COSENO_var_TERM
+    add.s $f0, $f1, $f2
+    s.s $f0, f_COSENO_var_SUMA
 # K = K + 2
+    lw $t1, f_COSENO_var_K
+    lw $t2, f_COSENO_const_6
+    add $t0, $t1, $t2
+    sw $t0, f_COSENO_var_K
 # goto L10
-
+    j L10
 # L11:
+    L11:
 # return SUMA
+    l.s $f0, f_COSENO_var_SUMA
 # end_func COSENO
 jr  $ra
 
@@ -483,7 +527,7 @@ FUNCTION_TANGENTE:
     s.s $f0, t49
 # return t48 / t49
     l.s $f1, t48
-    l.s $f1, t49
+    l.s $f2, t49
     div.s $f0, $f1, $f2
 # end_func TANGENTE
     lw $ra, 0($sp)
@@ -665,17 +709,59 @@ FUNCTION_MENU_CALCULADORA_BASICA:
 # end_func MENU_CALCULADORA_BASICA
 jr  $ra
 
-
 # begin_func MENU_CALCULADORA_TRIGONOMETRICA
 FUNCTION_MENU_CALCULADORA_TRIGONOMETRICA:
 # print "1.-Seno"
+    li  $v0, 4
+    la  $a0, f_MENU_CALCULADORA_TRIGONOMETRICA_const_1
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # print "2.-Coseno"
+    li  $v0, 4
+    la  $a0, f_MENU_CALCULADORA_TRIGONOMETRICA_const_2
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # print "3.-Tangente"
+    li  $v0, 4
+    la  $a0, f_MENU_CALCULADORA_TRIGONOMETRICA_const_3
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # print "4.-Secante"
+    li  $v0, 4
+    la  $a0, f_MENU_CALCULADORA_TRIGONOMETRICA_const_4
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # print "5.-Cosecante"
+    li  $v0, 4
+    la  $a0, f_MENU_CALCULADORA_TRIGONOMETRICA_const_5
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # print "6.-Cotangente"
+    li  $v0, 4
+    la  $a0, f_MENU_CALCULADORA_TRIGONOMETRICA_const_6
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # scan SELECT
+    li  $v0, 5
+    syscall
+    sw  $v0, f_MENU_CALCULADORA_TRIGONOMETRICA_var_SELECT
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # return SELECT
+    lw  $v0, f_MENU_CALCULADORA_TRIGONOMETRICA_var_SELECT
 # end_func MENU_CALCULADORA_TRIGONOMETRICA
 jr $ra
 
@@ -899,7 +985,7 @@ FUNCTION_PROGRAMA:
     L21:
 # t92 = OP == 4
     lw $t1, f_PROGRAMA_var_OP
-    lw $t2, f_PROGRAMA_const_18
+    lw $t2, f_PROGRAMA_const_22
 # ifFalse t92 goto L22
     bne $t1, $t2 L22
 # t93 = "La division de " + X
@@ -1034,6 +1120,7 @@ FUNCTION_PROGRAMA:
 # t126 = SELECT == 2
 # ifFalse t126 goto L31
 # call t127, MENU_CALCULADORA_TRIGONOMETRICA
+    jal FUNCTION_MENU_CALCULADORA_TRIGONOMETRICA
 # OP = t127
 # print "Ingrese el valor en radianes:"
 # scan X
