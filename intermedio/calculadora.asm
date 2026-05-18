@@ -112,6 +112,76 @@
     f_PROGRAMA_var_SELECT: .word 0
     TEST_1:  .float 2.0
     TEST_2:   .float 5.0
+    # VARIABLES Y CONSTANTES PARA SENO
+    f_SENO_param_X: .float 0.0
+    f_SENO_var_TERM: .float 0.0
+    f_SENO_var_SUMA: .float 0.0
+    f_SENO_var_X2: .float 0.0
+    f_SENO_var_K: .word 0
+    f_SENO_const_1: .word 2
+    f_SENO_const_2: .word 40
+    f_SENO_const_3: .word 1
+    f_SENO_const_4: .word 2
+    t32: .float 0.0
+    t34: .word 0
+    t35: .word 0
+    # VARIABLES Y CONSTANTES PARA COSENO
+    f_COSENO_param_X: .float 0.0
+    f_COSENO_var_TERM: .float 0.0
+    f_COSENO_var_SUMA: .float 0.0
+    f_COSENO_var_X2: .float 0.0
+    f_COSENO_var_K: .word 0
+    f_COSENO_const_1: .float 1.0
+    f_COSENO_const_2: .float 1.0
+    f_COSENO_const_3: .word 1
+    f_COSENO_const_4: .word 39
+    f_COSENO_const_5: .word 1
+    f_COSENO_const_6: .word 2
+    t41: .float 0.0
+    t43: .word 0
+    t44: .word 0
+    # VARIABLES Y CONSTANTES PARA TANGENTE
+    f_TANGENTE_param_X: .float 0.0
+    t48: .float 0.0
+    t49: .float 0.0
+    # VARIABLES Y CONSTANTES PARA SECANTE
+    f_SECANTE_param_X: .float 0.0
+    f_SECANTE_const_1: .float 1.0
+    t51: .float 0.0
+    # VARIABLES Y CONSTANTES PARA COSECANTE
+    f_COSECANTE_param_X: .float 0.0
+    f_COSECANTE_const_1: .float 1.0
+    t53: .float 0.0
+    # VARIABLES Y CONSTANTES PARA COTANGENTE
+    f_COTANGENTE_param_X: .float 0.0
+    t55: .float 0.0
+    t56: .float 0.0
+    # VARIABLES Y CONSTANTES PARA MENU_CALCULADORA_TRIGONOMETRICA
+    f_MENU_CALCULADORA_TRIGONOMETRICA_const_1: .asciiz "1.-Seno"
+    f_MENU_CALCULADORA_TRIGONOMETRICA_const_2: .asciiz "2.-Coseno"
+    f_MENU_CALCULADORA_TRIGONOMETRICA_const_3: .asciiz "3.-Tangente"
+    f_MENU_CALCULADORA_TRIGONOMETRICA_const_4: .asciiz "4.-Secante"
+    f_MENU_CALCULADORA_TRIGONOMETRICA_const_5: .asciiz "5.-Cosecante"
+    f_MENU_CALCULADORA_TRIGONOMETRICA_const_6: .asciiz "6.-Cotangente"
+    f_MENU_CALCULADORA_TRIGONOMETRICA_var_SELECT: .word 0
+    # CONSTANTES ADICIONALES PARA PROGRAMA
+    f_PROGRAMA_const_30: .word 5
+    f_PROGRAMA_const_31: .asciiz "Ingrese el valor:"
+    f_PROGRAMA_const_32: .asciiz "La raiz cuadrada de "
+    f_PROGRAMA_const_33: .asciiz " es "
+    f_PROGRAMA_const_34: .word 7
+    f_PROGRAMA_const_35: .asciiz "e^"
+    f_PROGRAMA_const_36: .asciiz " = "
+    f_PROGRAMA_const_37: .word 8
+    f_PROGRAMA_const_38: .asciiz "ln("
+    f_PROGRAMA_const_39: .asciiz ") = "
+    f_PROGRAMA_const_40: .asciiz "Ingrese el valor en radianes:"
+    f_PROGRAMA_const_41: .asciiz "sen("
+    f_PROGRAMA_const_42: .asciiz "cos("
+    f_PROGRAMA_const_43: .asciiz "tan("
+    f_PROGRAMA_const_44: .asciiz "sec("
+    f_PROGRAMA_const_45: .asciiz "csc("
+    f_PROGRAMA_const_46: .asciiz "cot("
 .text
 .globl main
 
@@ -1078,118 +1148,341 @@ FUNCTION_PROGRAMA:
 # t106 = OP == 5
 # t107 = OP == 7
 # t108 = OP == 8
-# t109 = t107 || t108
-# t110 = t106 || t109
+# t110 = t106 || t107 || t108
 # ifFalse t110 goto L15
+    lw $t1, f_PROGRAMA_var_OP
+    lw $t2, f_PROGRAMA_const_30
+    beq $t1, $t2, L17_INPUT
+    lw $t2, f_PROGRAMA_const_34
+    beq $t1, $t2, L17_INPUT
+    lw $t2, f_PROGRAMA_const_37
+    beq $t1, $t2, L17_INPUT
+    j L15
+    L17_INPUT:
 # print "Ingrese el valor:"
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_31
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # scan X
+    li  $v0, 6
+    syscall
+    s.s  $f0, f_PROGRAMA_var_X
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # t111 = OP == 5
 # ifFalse t111 goto L27
-# t112 = "La raiz cuadrada de " + X
-# t113 = t112 + " es "
+    lw $t1, f_PROGRAMA_var_OP
+    lw $t2, f_PROGRAMA_const_30
+    bne $t1, $t2, L27
+# t112 = "La raiz cuadrada de " + X + " es "
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_32
+    syscall
+    li $v0, 2
+    l.s $f0, f_PROGRAMA_var_X
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_33
+    syscall
 # param X
+    l.s $f1, f_PROGRAMA_var_X
+    s.s $f1, f_RAIZ_param_X
 # call t114, RAIZ
-# t115 = t113 + t114
-# print t115
+    jal FUNCTION_RAIZ
+# print t114
+    li $v0, 2
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # goto L15
-
+    j L15
 # L27:
+    L27:
 # t116 = OP == 7
 # ifFalse t116 goto L28
-# t117 = "e^" + X
-# t118 = t117 + " = "
+    lw $t1, f_PROGRAMA_var_OP
+    lw $t2, f_PROGRAMA_const_34
+    bne $t1, $t2, L28
+# t117 = "e^" + X + " = "
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_35
+    syscall
+    li $v0, 2
+    l.s $f0, f_PROGRAMA_var_X
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_36
+    syscall
 # param X
+    l.s $f1, f_PROGRAMA_var_X
+    s.s $f1, f_EXPONENCIAL_param_X
 # call t119, EXPONENCIAL
-# t120 = t118 + t119
-# print t120
+    jal FUNCTION_EXPONENCIAL
+# print t119
+    li $v0, 2
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # goto L15
-
+    j L15
 # L28:
+    L28:
 # t121 = OP == 8
 # ifFalse t121 goto L15
-# t122 = "ln(" + X
-# t123 = t122 + ") = "
+    lw $t1, f_PROGRAMA_var_OP
+    lw $t2, f_PROGRAMA_const_37
+    bne $t1, $t2, L15
+# t122 = "ln(" + X + ") = "
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_38
+    syscall
+    li $v0, 2
+    l.s $f0, f_PROGRAMA_var_X
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_39
+    syscall
 # param X
+    l.s $f1, f_PROGRAMA_var_X
+    s.s $f1, f_LN_param_X
 # call t124, LN
-# t125 = t123 + t124
-# print t125
+    jal FUNCTION_LN
+# print t124
+    li $v0, 2
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # goto L15
-
+    j L15
 # L15:
    L15:
 # t126 = SELECT == 2
 # ifFalse t126 goto L31
-# call t127, MENU_CALCULADORA_TRIGONOMETRICA
+    lw $t1, f_PROGRAMA_var_SELECT
+    lw $t2, f_PROGRAMA_const_4
+    bne $t1, $t2, L31
+# call OP, MENU_CALCULADORA_TRIGONOMETRICA
     jal FUNCTION_MENU_CALCULADORA_TRIGONOMETRICA
-# OP = t127
+    sw $v0, f_PROGRAMA_var_OP
 # print "Ingrese el valor en radianes:"
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_40
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # scan X
+    li  $v0, 6
+    syscall
+    s.s  $f0, f_PROGRAMA_var_X
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # t128 = OP == 1
 # ifFalse t128 goto L33
-# t129 = "sen(" + X
-# t130 = t129 + ") = "
+    lw $t1, f_PROGRAMA_var_OP
+    lw $t2, f_PROGRAMA_const_3
+    bne $t1, $t2, L33
+# t129 = "sen(" + X + ") = "
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_41
+    syscall
+    li $v0, 2
+    l.s $f0, f_PROGRAMA_var_X
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_39
+    syscall
 # param X
+    l.s $f1, f_PROGRAMA_var_X
+    s.s $f1, f_SENO_param_X
 # call t131, SENO
-# t132 = t130 + t131
-# print t132
+    jal FUNCTION_SENO
+# print t131
+    li $v0, 2
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # goto L31
-
+    j L31
 # L33:
+    L33:
 # t133 = OP == 2
 # ifFalse t133 goto L34
-# t134 = "cos(" + X
-# t135 = t134 + ") = "
+    lw $t1, f_PROGRAMA_var_OP
+    lw $t2, f_PROGRAMA_const_4
+    bne $t1, $t2, L34
+# t134 = "cos(" + X + ") = "
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_42
+    syscall
+    li $v0, 2
+    l.s $f0, f_PROGRAMA_var_X
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_39
+    syscall
 # param X
+    l.s $f1, f_PROGRAMA_var_X
+    s.s $f1, f_COSENO_param_X
 # call t136, COSENO
-# t137 = t135 + t136
-# print t137
+    jal FUNCTION_COSENO
+# print t136
+    li $v0, 2
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # goto L31
-
+    j L31
 # L34:
+    L34:
 # t138 = OP == 3
 # ifFalse t138 goto L35
-# t139 = "tan(" + X
-# t140 = t139 + ") = "
+    lw $t1, f_PROGRAMA_var_OP
+    lw $t2, f_PROGRAMA_const_5
+    bne $t1, $t2, L35
+# t139 = "tan(" + X + ") = "
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_43
+    syscall
+    li $v0, 2
+    l.s $f0, f_PROGRAMA_var_X
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_39
+    syscall
 # param X
+    l.s $f1, f_PROGRAMA_var_X
+    s.s $f1, f_TANGENTE_param_X
 # call t141, TANGENTE
-# t142 = t140 + t141
-# print t142
+    jal FUNCTION_TANGENTE
+# print t141
+    li $v0, 2
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # goto L31
-
+    j L31
 # L35:
+    L35:
 # t143 = OP == 4
 # ifFalse t143 goto L36
-# t144 = "sec(" + X
-# t145 = t144 + ") = "
+    lw $t1, f_PROGRAMA_var_OP
+    lw $t2, f_PROGRAMA_const_6
+    bne $t1, $t2, L36
+# t144 = "sec(" + X + ") = "
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_44
+    syscall
+    li $v0, 2
+    l.s $f0, f_PROGRAMA_var_X
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_39
+    syscall
 # param X
+    l.s $f1, f_PROGRAMA_var_X
+    s.s $f1, f_SECANTE_param_X
 # call t146, SECANTE
-# t147 = t145 + t146
-# print t147
+    jal FUNCTION_SECANTE
+# print t146
+    li $v0, 2
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # goto L31
-
+    j L31
 # L36:
+    L36:
 # t148 = OP == 5
 # ifFalse t148 goto L37
-# t149 = "csc(" + X
-# t150 = t149 + ") = "
+    lw $t1, f_PROGRAMA_var_OP
+    lw $t2, f_PROGRAMA_const_30
+    bne $t1, $t2, L37
+# t149 = "csc(" + X + ") = "
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_45
+    syscall
+    li $v0, 2
+    l.s $f0, f_PROGRAMA_var_X
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_39
+    syscall
 # param X
+    l.s $f1, f_PROGRAMA_var_X
+    s.s $f1, f_COSECANTE_param_X
 # call t151, COSECANTE
-# t152 = t150 + t151
-# print t152
+    jal FUNCTION_COSECANTE
+# print t151
+    li $v0, 2
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # goto L31
-
+    j L31
 # L37:
+    L37:
 # t153 = OP == 6
 # ifFalse t153 goto L31
-# t154 = "cot(" + X
-# t155 = t154 + ") = "
+    lw $t1, f_PROGRAMA_var_OP
+    lw $t2, f_PROGRAMA_const_7
+    bne $t1, $t2, L31
+# t154 = "cot(" + X + ") = "
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_46
+    syscall
+    li $v0, 2
+    l.s $f0, f_PROGRAMA_var_X
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 4
+    la  $a0, f_PROGRAMA_const_39
+    syscall
 # param X
+    l.s $f1, f_PROGRAMA_var_X
+    s.s $f1, f_COTANGENTE_param_X
 # call t156, COTANGENTE
-# t157 = t155 + t156
-# print t157
+    jal FUNCTION_COTANGENTE
+# print t156
+    li $v0, 2
+    mov.s $f12, $f0
+    syscall
+    li  $v0, 11
+    li  $a0, 10
+    syscall
 # goto L31
-
+    j L31
 # L31:
+    L31:
 # end_func PROGRAMA
     lw $ra, 0($sp)
     addi $sp, $sp, 4
