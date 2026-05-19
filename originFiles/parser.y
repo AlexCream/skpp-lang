@@ -31,6 +31,9 @@ extern ASTNode* createVarDeclNode(DataType type, char* name, ASTNode* init);
 extern ASTNode* createReturnNode(ASTNode* expr);
 extern ASTNode* createReadNode(char* varName);
 extern ASTNode* createWriteNode(ASTNode* expr);
+extern ASTNode* createPrintlnNode(ASTNode* expr);
+extern ASTNode* createExitNode();
+extern ASTNode* createMainNode(ASTNode* body);
 extern ASTNode* createIfNode(ASTNode* cond, ASTNode* thenB, ASTNode* elseB);
 extern ASTNode* createWhileNode(ASTNode* cond, ASTNode* body);
 extern ASTNode* createDoWhileNode(ASTNode* cond, ASTNode* body);
@@ -57,7 +60,7 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 }
 
 /* TOKENS SIN VALOR */
-%token TOKEN_IO_OUT TOKEN_IO_IN
+%token TOKEN_IO_OUT TOKEN_IO_OUT_JMPLN TOKEN_IO_IN TOKEN_EXIT TOKEN_MAIN
 %token TOKEN_BREAK
 %token TOKEN_END TOKEN_START
 %token TOKEN_COMMA TOKEN_DOT
@@ -128,6 +131,7 @@ extern void addSibling(ASTNode* node, ASTNode* sibling);
 %type <nodo> whileStruct doWhileStruct
 %type <nodo> retorno
 %type <nodo> array_init array_init_list
+%type <nodo> main_block
 
 %define parse.error verbose
 %%
@@ -160,6 +164,19 @@ estructura:
     | lista_instrucciones {
         $$ = $1;
         //cout << "Lista de instrucciones" << endl;
+    }
+    | main_block {
+        $$ = $1;
+        //cout << "Bloque main" << endl;
+    }
+;
+
+main_block:
+    TOKEN_MAIN bloque {
+        $$ = createMainNode($2);
+    }
+    | TOKEN_MAIN simple_key {
+        $$ = createMainNode(NULL);
     }
 ;
 
@@ -228,6 +245,9 @@ instruccion:
     | estructurasControl {
         $$ = $1;
         //cout << "Estructura de control" << endl;
+    }
+    | TOKEN_EXIT TOKEN_END {
+        $$ = createExitNode();
     }
     | error TOKEN_END {
         /* Se recupera consumiendo hasta el siguiente ';' */
@@ -448,6 +468,9 @@ systemIn:
 systemOut:
     TOKEN_IO_OUT TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE {
         $$ = createWriteNode($3);
+    }
+    | TOKEN_IO_OUT_JMPLN TOKEN_PAREN_OPEN expresion TOKEN_PAREN_CLOSE {
+        $$ = createPrintlnNode($3);
     }
 ;
 

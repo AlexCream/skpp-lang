@@ -1,0 +1,527 @@
+START
+ACTIVO = true
+
+program_begin
+
+L39:
+call t158, PROGRAMA
+if ACTIVO goto L39
+program_end
+
+begin_func SUMA
+declare f_SUMA_param_X : real
+declare f_SUMA_param_Y : real
+t0 = f_SUMA_param_X + f_SUMA_param_Y
+return t0
+end_func SUMA
+
+begin_func RESTA
+declare f_RESTA_param_X : real
+declare f_RESTA_param_Y : real
+t1 = f_RESTA_param_X - f_RESTA_param_Y
+return t1
+end_func RESTA
+
+begin_func MULTIPLICACION
+declare f_MULTIPLICACION_param_X : real
+declare f_MULTIPLICACION_param_Y : real
+t2 = f_MULTIPLICACION_param_X * f_MULTIPLICACION_param_Y
+return t2
+end_func MULTIPLICACION
+
+begin_func DIVISION
+declare f_DIVISION_param_X : real
+declare f_DIVISION_param_Y : real
+t3 = f_DIVISION_param_X / f_DIVISION_param_Y
+return t3
+end_func DIVISION
+
+begin_func RAIZ
+declare f_RAIZ_param_X : real
+declare f_RAIZ_loc_0_0_var_GUESS : real
+t4 = f_RAIZ_param_X / 2.000000
+f_RAIZ_loc_0_0_var_GUESS = t4
+declare f_RAIZ_loc_0_0_var_NEWGUESS : real
+f_RAIZ_loc_0_0_var_NEWGUESS = 0.000000
+declare f_RAIZ_loc_0_0_var_DIFF : real
+f_RAIZ_loc_0_0_var_DIFF = 1.000000
+
+L0:
+t5 = f_RAIZ_loc_0_0_var_DIFF > 0.000001
+ifFalse t5 goto L1
+t6 = f_RAIZ_param_X / f_RAIZ_loc_0_0_var_GUESS
+t7 = f_RAIZ_loc_0_0_var_GUESS + t6
+t8 = t7 / 2.000000
+f_RAIZ_loc_0_0_var_NEWGUESS = t8
+t9 = f_RAIZ_loc_0_0_var_NEWGUESS - f_RAIZ_loc_0_0_var_GUESS
+f_RAIZ_loc_0_0_var_DIFF = t9
+t10 = f_RAIZ_loc_0_0_var_DIFF < 0.000000
+ifFalse t10 goto L2
+t11 = - f_RAIZ_loc_0_0_var_DIFF
+f_RAIZ_loc_0_0_var_DIFF = t11
+goto L3
+
+L2:
+
+L3:
+f_RAIZ_loc_0_0_var_GUESS = f_RAIZ_loc_0_0_var_NEWGUESS
+goto L0
+
+L1:
+return f_RAIZ_loc_0_0_var_GUESS
+end_func RAIZ
+
+begin_func LN
+declare f_LN_param_X : real
+declare f_LN_loc_0_0_var_U : real
+t12 = f_LN_param_X - 1.000000
+t13 = f_LN_param_X + 1.000000
+t14 = t12 / t13
+f_LN_loc_0_0_var_U = t14
+declare f_LN_loc_0_0_var_U2 : real
+t15 = f_LN_loc_0_0_var_U * f_LN_loc_0_0_var_U
+f_LN_loc_0_0_var_U2 = t15
+declare f_LN_loc_0_0_var_TERM : real
+f_LN_loc_0_0_var_TERM = f_LN_loc_0_0_var_U
+declare f_LN_loc_0_0_var_SUMA : real
+f_LN_loc_0_0_var_SUMA = f_LN_loc_0_0_var_U
+declare f_LN_loc_0_0_var_DIVISOR : real
+f_LN_loc_0_0_var_DIVISOR = 1.000000
+
+L4:
+t16 = f_LN_loc_0_0_var_DIVISOR < 59.000000
+ifFalse t16 goto L5
+t17 = f_LN_loc_0_0_var_DIVISOR + 2.000000
+f_LN_loc_0_0_var_DIVISOR = t17
+t18 = f_LN_loc_0_0_var_TERM * f_LN_loc_0_0_var_U2
+f_LN_loc_0_0_var_TERM = t18
+t19 = f_LN_loc_0_0_var_TERM / f_LN_loc_0_0_var_DIVISOR
+t20 = f_LN_loc_0_0_var_SUMA + t19
+f_LN_loc_0_0_var_SUMA = t20
+goto L4
+
+L5:
+t21 = f_LN_loc_0_0_var_SUMA * 2.000000
+return t21
+end_func LN
+
+begin_func EXPONENCIAL
+declare f_EXPONENCIAL_param_X : real
+declare f_EXPONENCIAL_loc_0_0_var_SUMA : real
+f_EXPONENCIAL_loc_0_0_var_SUMA = 1.000000
+declare f_EXPONENCIAL_loc_0_0_var_TERM : real
+f_EXPONENCIAL_loc_0_0_var_TERM = 1.000000
+declare f_EXPONENCIAL_for_1_1_var_K : int
+f_EXPONENCIAL_for_1_1_var_K = 1
+
+L6:
+t22 = f_EXPONENCIAL_for_1_1_var_K <= 20
+ifFalse t22 goto L7
+t23 = f_EXPONENCIAL_loc_0_0_var_TERM * f_EXPONENCIAL_param_X
+f_EXPONENCIAL_loc_0_0_var_TERM = t23
+t24 = f_EXPONENCIAL_loc_0_0_var_TERM / f_EXPONENCIAL_for_1_1_var_K
+f_EXPONENCIAL_loc_0_0_var_TERM = t24
+t25 = f_EXPONENCIAL_loc_0_0_var_SUMA + f_EXPONENCIAL_loc_0_0_var_TERM
+f_EXPONENCIAL_loc_0_0_var_SUMA = t25
+t26 = f_EXPONENCIAL_for_1_1_var_K + 1
+f_EXPONENCIAL_for_1_1_var_K = t26
+goto L6
+
+L7:
+return f_EXPONENCIAL_loc_0_0_var_SUMA
+end_func EXPONENCIAL
+
+begin_func POTENCIA
+declare f_POTENCIA_param_BASE : real
+declare f_POTENCIA_param_EXP : real
+param f_POTENCIA_param_BASE
+call t27, LN
+t28 = f_POTENCIA_param_EXP * t27
+param t28
+call t29, EXPONENCIAL
+return t29
+end_func POTENCIA
+
+begin_func SENO
+declare f_SENO_param_X : real
+declare f_SENO_loc_0_0_var_TERM : real
+f_SENO_loc_0_0_var_TERM = f_SENO_param_X
+declare f_SENO_loc_0_0_var_SUMA : real
+f_SENO_loc_0_0_var_SUMA = f_SENO_param_X
+declare f_SENO_loc_0_0_var_X2 : real
+t30 = f_SENO_param_X * f_SENO_param_X
+f_SENO_loc_0_0_var_X2 = t30
+declare f_SENO_for_1_1_var_K : int
+f_SENO_for_1_1_var_K = 2
+
+L8:
+t31 = f_SENO_for_1_1_var_K <= 40
+ifFalse t31 goto L9
+t32 = - f_SENO_loc_0_0_var_TERM
+t33 = t32 * f_SENO_loc_0_0_var_X2
+f_SENO_loc_0_0_var_TERM = t33
+t34 = f_SENO_for_1_1_var_K + 1
+t35 = f_SENO_for_1_1_var_K * t34
+t36 = f_SENO_loc_0_0_var_TERM / t35
+f_SENO_loc_0_0_var_TERM = t36
+t37 = f_SENO_loc_0_0_var_SUMA + f_SENO_loc_0_0_var_TERM
+f_SENO_loc_0_0_var_SUMA = t37
+t38 = f_SENO_for_1_1_var_K + 2
+f_SENO_for_1_1_var_K = t38
+goto L8
+
+L9:
+return f_SENO_loc_0_0_var_SUMA
+end_func SENO
+
+begin_func COSENO
+declare f_COSENO_param_X : real
+declare f_COSENO_loc_0_0_var_TERM : real
+f_COSENO_loc_0_0_var_TERM = 1.000000
+declare f_COSENO_loc_0_0_var_SUMA : real
+f_COSENO_loc_0_0_var_SUMA = 1.000000
+declare f_COSENO_loc_0_0_var_X2 : real
+t39 = f_COSENO_param_X * f_COSENO_param_X
+f_COSENO_loc_0_0_var_X2 = t39
+declare f_COSENO_for_1_1_var_K : int
+f_COSENO_for_1_1_var_K = 1
+
+L10:
+t40 = f_COSENO_for_1_1_var_K <= 39
+ifFalse t40 goto L11
+t41 = - f_COSENO_loc_0_0_var_TERM
+t42 = t41 * f_COSENO_loc_0_0_var_X2
+f_COSENO_loc_0_0_var_TERM = t42
+t43 = f_COSENO_for_1_1_var_K + 1
+t44 = f_COSENO_for_1_1_var_K * t43
+t45 = f_COSENO_loc_0_0_var_TERM / t44
+f_COSENO_loc_0_0_var_TERM = t45
+t46 = f_COSENO_loc_0_0_var_SUMA + f_COSENO_loc_0_0_var_TERM
+f_COSENO_loc_0_0_var_SUMA = t46
+t47 = f_COSENO_for_1_1_var_K + 2
+f_COSENO_for_1_1_var_K = t47
+goto L10
+
+L11:
+return f_COSENO_loc_0_0_var_SUMA
+end_func COSENO
+
+begin_func TANGENTE
+declare f_TANGENTE_param_X : real
+param f_TANGENTE_param_X
+call t48, SENO
+param f_TANGENTE_param_X
+call t49, COSENO
+t50 = t48 / t49
+return t50
+end_func TANGENTE
+
+begin_func SECANTE
+declare f_SECANTE_param_X : real
+param f_SECANTE_param_X
+call t51, COSENO
+t52 = 1.000000 / t51
+return t52
+end_func SECANTE
+
+begin_func COSECANTE
+declare f_COSECANTE_param_X : real
+param f_COSECANTE_param_X
+call t53, SENO
+t54 = 1.000000 / t53
+return t54
+end_func COSECANTE
+
+begin_func COTANGENTE
+declare f_COTANGENTE_param_X : real
+param f_COTANGENTE_param_X
+call t55, COSENO
+param f_COTANGENTE_param_X
+call t56, SENO
+t57 = t55 / t56
+return t57
+end_func COTANGENTE
+
+begin_func MENU
+declare f_MENU_loc_0_0_var_SELECT : int
+print "Seleccionar alguna de las opciones"
+print "1.-Calculadora basica"
+print "2.-Calculadora trigonometrica"
+print "3.-Salir"
+scan f_MENU_loc_0_0_var_SELECT
+return f_MENU_loc_0_0_var_SELECT
+end_func MENU
+
+begin_func MENU_CALCULADORA_BASICA
+declare f_MENU_CALCULADORA_BASICA_loc_0_0_var_SELECT : int
+print "1.-Suma"
+print "2.-Resta"
+print "3.-Multiplicacion"
+print "4.-Division"
+print "5.-Raiz"
+print "6.-Potencia"
+print "7.-Exponencial"
+print "8.-Logaritmo natural"
+scan f_MENU_CALCULADORA_BASICA_loc_0_0_var_SELECT
+return f_MENU_CALCULADORA_BASICA_loc_0_0_var_SELECT
+end_func MENU_CALCULADORA_BASICA
+
+begin_func MENU_CALCULADORA_TRIGONOMETRICA
+declare f_MENU_CALCULADORA_TRIGONOMETRICA_loc_0_0_var_SELECT : int
+print "1.-Seno"
+print "2.-Coseno"
+print "3.-Tangente"
+print "4.-Secante"
+print "5.-Cosecante"
+print "6.-Cotangente"
+scan f_MENU_CALCULADORA_TRIGONOMETRICA_loc_0_0_var_SELECT
+return f_MENU_CALCULADORA_TRIGONOMETRICA_loc_0_0_var_SELECT
+end_func MENU_CALCULADORA_TRIGONOMETRICA
+
+begin_func PROGRAMA
+declare f_PROGRAMA_loc_0_0_var_SELECT : int
+call t58, MENU
+f_PROGRAMA_loc_0_0_var_SELECT = t58
+t59 = f_PROGRAMA_loc_0_0_var_SELECT == 3
+ifFalse t59 goto L12
+ACTIVO = false
+goto L13
+
+L12:
+
+L13:
+t60 = f_PROGRAMA_loc_0_0_var_SELECT == 1
+ifFalse t60 goto L14
+declare f_PROGRAMA_if_2_1_var_OP : int
+call t61, MENU_CALCULADORA_BASICA
+f_PROGRAMA_if_2_1_var_OP = t61
+t62 = f_PROGRAMA_if_2_1_var_OP == 1
+t63 = f_PROGRAMA_if_2_1_var_OP == 2
+t64 = f_PROGRAMA_if_2_1_var_OP == 3
+t65 = f_PROGRAMA_if_2_1_var_OP == 4
+t66 = f_PROGRAMA_if_2_1_var_OP == 6
+t67 = t65 || t66
+t68 = t64 || t67
+t69 = t63 || t68
+t70 = t62 || t69
+ifFalse t70 goto L16
+declare f_PROGRAMA_if_3_2_var_X : real
+declare f_PROGRAMA_if_3_2_var_Y : real
+print "Ingrese valor 1:"
+scan f_PROGRAMA_if_3_2_var_X
+print "Ingrese valor 2:"
+scan f_PROGRAMA_if_3_2_var_Y
+t71 = f_PROGRAMA_if_2_1_var_OP == 1
+ifFalse t71 goto L19
+t72 = "La suma de " + f_PROGRAMA_if_3_2_var_X
+t73 = t72 + " y "
+t74 = t73 + f_PROGRAMA_if_3_2_var_Y
+t75 = t74 + " es "
+param f_PROGRAMA_if_3_2_var_X
+param f_PROGRAMA_if_3_2_var_Y
+call t76, SUMA
+t77 = t75 + t76
+print t77
+goto L18
+
+L19:
+t78 = f_PROGRAMA_if_2_1_var_OP == 2
+ifFalse t78 goto L20
+t79 = "La resta de " + f_PROGRAMA_if_3_2_var_X
+t80 = t79 + " y "
+t81 = t80 + f_PROGRAMA_if_3_2_var_Y
+t82 = t81 + " es "
+param f_PROGRAMA_if_3_2_var_X
+param f_PROGRAMA_if_3_2_var_Y
+call t83, RESTA
+t84 = t82 + t83
+print t84
+goto L18
+
+L20:
+t85 = f_PROGRAMA_if_2_1_var_OP == 3
+ifFalse t85 goto L21
+t86 = "La multiplicacion de " + f_PROGRAMA_if_3_2_var_X
+t87 = t86 + " y "
+t88 = t87 + f_PROGRAMA_if_3_2_var_Y
+t89 = t88 + " es "
+param f_PROGRAMA_if_3_2_var_X
+param f_PROGRAMA_if_3_2_var_Y
+call t90, MULTIPLICACION
+t91 = t89 + t90
+print t91
+goto L18
+
+L21:
+t92 = f_PROGRAMA_if_2_1_var_OP == 4
+ifFalse t92 goto L22
+t93 = "La division de " + f_PROGRAMA_if_3_2_var_X
+t94 = t93 + " y "
+t95 = t94 + f_PROGRAMA_if_3_2_var_Y
+t96 = t95 + " es "
+param f_PROGRAMA_if_3_2_var_X
+param f_PROGRAMA_if_3_2_var_Y
+call t97, DIVISION
+t98 = t96 + t97
+print t98
+goto L18
+
+L22:
+t99 = f_PROGRAMA_if_2_1_var_OP == 6
+ifFalse t99 goto L23
+t100 = "La potencia de " + f_PROGRAMA_if_3_2_var_X
+t101 = t100 + "^"
+t102 = t101 + f_PROGRAMA_if_3_2_var_Y
+t103 = t102 + " es "
+param f_PROGRAMA_if_3_2_var_X
+param f_PROGRAMA_if_3_2_var_Y
+call t104, POTENCIA
+t105 = t103 + t104
+print t105
+goto L18
+
+L23:
+
+L18:
+goto L17
+
+L16:
+
+L17:
+t106 = f_PROGRAMA_if_2_1_var_OP == 5
+t107 = f_PROGRAMA_if_2_1_var_OP == 7
+t108 = f_PROGRAMA_if_2_1_var_OP == 8
+t109 = t107 || t108
+t110 = t106 || t109
+ifFalse t110 goto L24
+declare f_PROGRAMA_if_9_2_var_X : real
+print "Ingrese el valor:"
+scan f_PROGRAMA_if_9_2_var_X
+t111 = f_PROGRAMA_if_2_1_var_OP == 5
+ifFalse t111 goto L27
+t112 = "La raiz cuadrada de " + f_PROGRAMA_if_9_2_var_X
+t113 = t112 + " es "
+param f_PROGRAMA_if_9_2_var_X
+call t114, RAIZ
+t115 = t113 + t114
+print t115
+goto L26
+
+L27:
+t116 = f_PROGRAMA_if_2_1_var_OP == 7
+ifFalse t116 goto L28
+t117 = "e^" + f_PROGRAMA_if_9_2_var_X
+t118 = t117 + " = "
+param f_PROGRAMA_if_9_2_var_X
+call t119, EXPONENCIAL
+t120 = t118 + t119
+print t120
+goto L26
+
+L28:
+t121 = f_PROGRAMA_if_2_1_var_OP == 8
+ifFalse t121 goto L29
+t122 = "ln(" + f_PROGRAMA_if_9_2_var_X
+t123 = t122 + ") = "
+param f_PROGRAMA_if_9_2_var_X
+call t124, LN
+t125 = t123 + t124
+print t125
+goto L26
+
+L29:
+
+L26:
+goto L25
+
+L24:
+
+L25:
+goto L15
+
+L14:
+
+L15:
+t126 = f_PROGRAMA_loc_0_0_var_SELECT == 2
+ifFalse t126 goto L30
+declare f_PROGRAMA_if_13_1_var_OP : int
+call t127, MENU_CALCULADORA_TRIGONOMETRICA
+f_PROGRAMA_if_13_1_var_OP = t127
+declare f_PROGRAMA_if_13_1_var_X : real
+print "Ingrese el valor en radianes:"
+scan f_PROGRAMA_if_13_1_var_X
+t128 = f_PROGRAMA_if_13_1_var_OP == 1
+ifFalse t128 goto L33
+t129 = "sen(" + f_PROGRAMA_if_13_1_var_X
+t130 = t129 + ") = "
+param f_PROGRAMA_if_13_1_var_X
+call t131, SENO
+t132 = t130 + t131
+print t132
+goto L32
+
+L33:
+t133 = f_PROGRAMA_if_13_1_var_OP == 2
+ifFalse t133 goto L34
+t134 = "cos(" + f_PROGRAMA_if_13_1_var_X
+t135 = t134 + ") = "
+param f_PROGRAMA_if_13_1_var_X
+call t136, COSENO
+t137 = t135 + t136
+print t137
+goto L32
+
+L34:
+t138 = f_PROGRAMA_if_13_1_var_OP == 3
+ifFalse t138 goto L35
+t139 = "tan(" + f_PROGRAMA_if_13_1_var_X
+t140 = t139 + ") = "
+param f_PROGRAMA_if_13_1_var_X
+call t141, TANGENTE
+t142 = t140 + t141
+print t142
+goto L32
+
+L35:
+t143 = f_PROGRAMA_if_13_1_var_OP == 4
+ifFalse t143 goto L36
+t144 = "sec(" + f_PROGRAMA_if_13_1_var_X
+t145 = t144 + ") = "
+param f_PROGRAMA_if_13_1_var_X
+call t146, SECANTE
+t147 = t145 + t146
+print t147
+goto L32
+
+L36:
+t148 = f_PROGRAMA_if_13_1_var_OP == 5
+ifFalse t148 goto L37
+t149 = "csc(" + f_PROGRAMA_if_13_1_var_X
+t150 = t149 + ") = "
+param f_PROGRAMA_if_13_1_var_X
+call t151, COSECANTE
+t152 = t150 + t151
+print t152
+goto L32
+
+L37:
+t153 = f_PROGRAMA_if_13_1_var_OP == 6
+ifFalse t153 goto L38
+t154 = "cot(" + f_PROGRAMA_if_13_1_var_X
+t155 = t154 + ") = "
+param f_PROGRAMA_if_13_1_var_X
+call t156, COTANGENTE
+t157 = t155 + t156
+print t157
+goto L32
+
+L38:
+
+L32:
+goto L31
+
+L30:
+
+L31:
+end_func PROGRAMA
+END

@@ -15,7 +15,7 @@ typedef enum {
 
     // Sentencias Simples
     NODE_VAR_DECL, NODE_ASSIGN, NODE_RETURN, NODE_BREAK,
-    NODE_IO_OUT, NODE_IO_IN,
+    NODE_IO_OUT, NODE_IO_OUT_NL, NODE_IO_IN, NODE_EXIT,
 
     // Estructuras de Control
     NODE_IF, NODE_WHILE, NODE_DO_WHILE, NODE_FOR,
@@ -26,7 +26,7 @@ typedef enum {
     NODE_ARRAY_DECL, NODE_ARRAY_ACCESS, NODE_ARRAY_ASSIGN,
 
     // Estructuras Globales
-    NODE_FUNC_DECL, NODE_STRUCT_DECL, NODE_PROGRAM
+    NODE_FUNC_DECL, NODE_STRUCT_DECL, NODE_PROGRAM, NODE_MAIN
 } NodeType;
 
 // Tipos de datos variables (int, float, etc.)
@@ -159,6 +159,9 @@ ASTNode* createVarDeclNode(DataType type, char* name, ASTNode* init);
 ASTNode* createReturnNode(ASTNode* expr);
 ASTNode* createReadNode(char* varName);
 ASTNode* createWriteNode(ASTNode* expr);
+ASTNode* createPrintlnNode(ASTNode* expr);
+ASTNode* createExitNode();
+ASTNode* createMainNode(ASTNode* body);
 ASTNode* createNode(NodeType type);
 
 // Control de Flujo

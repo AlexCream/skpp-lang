@@ -55,60 +55,63 @@ extern int yydebug;
     YYerror = 256,                 /* error  */
     YYUNDEF = 257,                 /* "invalid token"  */
     TOKEN_IO_OUT = 258,            /* TOKEN_IO_OUT  */
-    TOKEN_IO_IN = 259,             /* TOKEN_IO_IN  */
-    TOKEN_BREAK = 260,             /* TOKEN_BREAK  */
-    TOKEN_END = 261,               /* TOKEN_END  */
-    TOKEN_START = 262,             /* TOKEN_START  */
-    TOKEN_COMMA = 263,             /* TOKEN_COMMA  */
-    TOKEN_DOT = 264,               /* TOKEN_DOT  */
-    TOKEN_VAR = 265,               /* TOKEN_VAR  */
-    TOKEN_TYPE_BOOL = 266,         /* TOKEN_TYPE_BOOL  */
-    TOKEN_TYPE_INT = 267,          /* TOKEN_TYPE_INT  */
-    TOKEN_TYPE_REAL = 268,         /* TOKEN_TYPE_REAL  */
-    TOKEN_TYPE_CHAR = 269,         /* TOKEN_TYPE_CHAR  */
-    TOKEN_TYPE_STRING = 270,       /* TOKEN_TYPE_STRING  */
-    TOKEN_FUNC = 271,              /* TOKEN_FUNC  */
-    TOKEN_FUNC_VOID = 272,         /* TOKEN_FUNC_VOID  */
-    TOKEN_FUNC_RETURN = 273,       /* TOKEN_FUNC_RETURN  */
-    TOKEN_CMP_IF = 274,            /* TOKEN_CMP_IF  */
-    TOKEN_CMP_ELSE = 275,          /* TOKEN_CMP_ELSE  */
-    TOKEN_CMP_SWITCH = 276,        /* TOKEN_CMP_SWITCH  */
-    TOKEN_CMP_CASE = 277,          /* TOKEN_CMP_CASE  */
-    TOKEN_CMP_DEFAULT = 278,       /* TOKEN_CMP_DEFAULT  */
-    TOKEN_REC_WHILE = 279,         /* TOKEN_REC_WHILE  */
-    TOKEN_REC_FOR = 280,           /* TOKEN_REC_FOR  */
-    TOKEN_REC_DO = 281,            /* TOKEN_REC_DO  */
-    TOKEN_OP_TIMES = 282,          /* TOKEN_OP_TIMES  */
-    TOKEN_OP_DIVIDE = 283,         /* TOKEN_OP_DIVIDE  */
-    TOKEN_OP_RESIDUO = 284,        /* TOKEN_OP_RESIDUO  */
-    TOKEN_OP_PLUS = 285,           /* TOKEN_OP_PLUS  */
-    TOKEN_OP_MINUS = 286,          /* TOKEN_OP_MINUS  */
-    TOKEN_OP_INCREMENT = 287,      /* TOKEN_OP_INCREMENT  */
-    TOKEN_OP_DECREMENT = 288,      /* TOKEN_OP_DECREMENT  */
-    TOKEN_OP_AND = 289,            /* TOKEN_OP_AND  */
-    TOKEN_OP_OR = 290,             /* TOKEN_OP_OR  */
-    TOKEN_OP_NOT = 291,            /* TOKEN_OP_NOT  */
-    TOKEN_OP_NOT_EQUALS = 292,     /* TOKEN_OP_NOT_EQUALS  */
-    TOKEN_OP_EQUALS = 293,         /* TOKEN_OP_EQUALS  */
-    TOKEN_OP_GREATER_EQUALS = 294, /* TOKEN_OP_GREATER_EQUALS  */
-    TOKEN_OP_LESS_EQUALS = 295,    /* TOKEN_OP_LESS_EQUALS  */
-    TOKEN_OP_LESS = 296,           /* TOKEN_OP_LESS  */
-    TOKEN_OP_GREATER = 297,        /* TOKEN_OP_GREATER  */
-    TOKEN_ID = 298,                /* TOKEN_ID  */
-    TOKEN_OP_ASIGN = 299,          /* TOKEN_OP_ASIGN  */
-    TOKEN_TRUE = 300,              /* TOKEN_TRUE  */
-    TOKEN_FALSE = 301,             /* TOKEN_FALSE  */
-    TOKEN_REAL = 302,              /* TOKEN_REAL  */
-    TOKEN_INT = 303,               /* TOKEN_INT  */
-    TOKEN_STRING = 304,            /* TOKEN_STRING  */
-    TOKEN_CHAR = 305,              /* TOKEN_CHAR  */
-    TOKEN_CORCH_OPEN = 306,        /* TOKEN_CORCH_OPEN  */
-    TOKEN_CORCH_CLOSE = 307,       /* TOKEN_CORCH_CLOSE  */
-    TOKEN_PAREN_OPEN = 308,        /* TOKEN_PAREN_OPEN  */
-    TOKEN_PAREN_CLOSE = 309,       /* TOKEN_PAREN_CLOSE  */
-    TOKEN_LLAVE_OPEN = 310,        /* TOKEN_LLAVE_OPEN  */
-    TOKEN_LLAVE_CLOSE = 311,       /* TOKEN_LLAVE_CLOSE  */
-    UMINUS = 312                   /* UMINUS  */
+    TOKEN_IO_OUT_JMPLN = 259,      /* TOKEN_IO_OUT_JMPLN  */
+    TOKEN_IO_IN = 260,             /* TOKEN_IO_IN  */
+    TOKEN_EXIT = 261,              /* TOKEN_EXIT  */
+    TOKEN_MAIN = 262,              /* TOKEN_MAIN  */
+    TOKEN_BREAK = 263,             /* TOKEN_BREAK  */
+    TOKEN_END = 264,               /* TOKEN_END  */
+    TOKEN_START = 265,             /* TOKEN_START  */
+    TOKEN_COMMA = 266,             /* TOKEN_COMMA  */
+    TOKEN_DOT = 267,               /* TOKEN_DOT  */
+    TOKEN_VAR = 268,               /* TOKEN_VAR  */
+    TOKEN_TYPE_BOOL = 269,         /* TOKEN_TYPE_BOOL  */
+    TOKEN_TYPE_INT = 270,          /* TOKEN_TYPE_INT  */
+    TOKEN_TYPE_REAL = 271,         /* TOKEN_TYPE_REAL  */
+    TOKEN_TYPE_CHAR = 272,         /* TOKEN_TYPE_CHAR  */
+    TOKEN_TYPE_STRING = 273,       /* TOKEN_TYPE_STRING  */
+    TOKEN_FUNC = 274,              /* TOKEN_FUNC  */
+    TOKEN_FUNC_VOID = 275,         /* TOKEN_FUNC_VOID  */
+    TOKEN_FUNC_RETURN = 276,       /* TOKEN_FUNC_RETURN  */
+    TOKEN_CMP_IF = 277,            /* TOKEN_CMP_IF  */
+    TOKEN_CMP_ELSE = 278,          /* TOKEN_CMP_ELSE  */
+    TOKEN_CMP_SWITCH = 279,        /* TOKEN_CMP_SWITCH  */
+    TOKEN_CMP_CASE = 280,          /* TOKEN_CMP_CASE  */
+    TOKEN_CMP_DEFAULT = 281,       /* TOKEN_CMP_DEFAULT  */
+    TOKEN_REC_WHILE = 282,         /* TOKEN_REC_WHILE  */
+    TOKEN_REC_FOR = 283,           /* TOKEN_REC_FOR  */
+    TOKEN_REC_DO = 284,            /* TOKEN_REC_DO  */
+    TOKEN_OP_TIMES = 285,          /* TOKEN_OP_TIMES  */
+    TOKEN_OP_DIVIDE = 286,         /* TOKEN_OP_DIVIDE  */
+    TOKEN_OP_RESIDUO = 287,        /* TOKEN_OP_RESIDUO  */
+    TOKEN_OP_PLUS = 288,           /* TOKEN_OP_PLUS  */
+    TOKEN_OP_MINUS = 289,          /* TOKEN_OP_MINUS  */
+    TOKEN_OP_INCREMENT = 290,      /* TOKEN_OP_INCREMENT  */
+    TOKEN_OP_DECREMENT = 291,      /* TOKEN_OP_DECREMENT  */
+    TOKEN_OP_AND = 292,            /* TOKEN_OP_AND  */
+    TOKEN_OP_OR = 293,             /* TOKEN_OP_OR  */
+    TOKEN_OP_NOT = 294,            /* TOKEN_OP_NOT  */
+    TOKEN_OP_NOT_EQUALS = 295,     /* TOKEN_OP_NOT_EQUALS  */
+    TOKEN_OP_EQUALS = 296,         /* TOKEN_OP_EQUALS  */
+    TOKEN_OP_GREATER_EQUALS = 297, /* TOKEN_OP_GREATER_EQUALS  */
+    TOKEN_OP_LESS_EQUALS = 298,    /* TOKEN_OP_LESS_EQUALS  */
+    TOKEN_OP_LESS = 299,           /* TOKEN_OP_LESS  */
+    TOKEN_OP_GREATER = 300,        /* TOKEN_OP_GREATER  */
+    TOKEN_ID = 301,                /* TOKEN_ID  */
+    TOKEN_OP_ASIGN = 302,          /* TOKEN_OP_ASIGN  */
+    TOKEN_TRUE = 303,              /* TOKEN_TRUE  */
+    TOKEN_FALSE = 304,             /* TOKEN_FALSE  */
+    TOKEN_REAL = 305,              /* TOKEN_REAL  */
+    TOKEN_INT = 306,               /* TOKEN_INT  */
+    TOKEN_STRING = 307,            /* TOKEN_STRING  */
+    TOKEN_CHAR = 308,              /* TOKEN_CHAR  */
+    TOKEN_CORCH_OPEN = 309,        /* TOKEN_CORCH_OPEN  */
+    TOKEN_CORCH_CLOSE = 310,       /* TOKEN_CORCH_CLOSE  */
+    TOKEN_PAREN_OPEN = 311,        /* TOKEN_PAREN_OPEN  */
+    TOKEN_PAREN_CLOSE = 312,       /* TOKEN_PAREN_CLOSE  */
+    TOKEN_LLAVE_OPEN = 313,        /* TOKEN_LLAVE_OPEN  */
+    TOKEN_LLAVE_CLOSE = 314,       /* TOKEN_LLAVE_CLOSE  */
+    UMINUS = 315                   /* UMINUS  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -117,7 +120,7 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 49 "originFiles/parser.y"
+#line 52 "originFiles/parser.y"
 
     int valor_entero;
     bool valor_booleano;
@@ -127,7 +130,7 @@ union YYSTYPE
     struct ASTNode *nodo;        // ← AGREGADO
     DataType tipo_dato;          // ← AGREGADO
 
-#line 131 "src/parser.tab.h"
+#line 134 "src/parser.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

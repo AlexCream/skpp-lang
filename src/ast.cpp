@@ -107,6 +107,22 @@ ASTNode* createWriteNode(ASTNode* expr) {
     return node;
 }
 
+ASTNode* createPrintlnNode(ASTNode* expr) {
+    ASTNode* node = createNode(NODE_IO_OUT_NL);
+    node->data.unaryOp.operand = expr;
+    return node;
+}
+
+ASTNode* createExitNode() {
+    return createNode(NODE_EXIT);
+}
+
+ASTNode* createMainNode(ASTNode* body) {
+    ASTNode* node = createNode(NODE_MAIN);
+    node->data.unaryOp.operand = body;
+    return node;
+}
+
 
 // --- CONTROL DE FLUJO ---
 
@@ -433,7 +449,27 @@ void printAST(ASTNode* node, int level) {
                 printIndent(level); printf("  Expression:\n");
                 printAST(current->data.unaryOp.operand, level + 2);
                 break;
-                
+
+            case NODE_IO_OUT_NL:
+                printf("- PRINTLN\n");
+                printIndent(level); printf("  Expression:\n");
+                printAST(current->data.unaryOp.operand, level + 2);
+                break;
+
+            case NODE_EXIT:
+                printf("- EXIT\n");
+                break;
+
+            case NODE_MAIN:
+                printf("- MAIN\n");
+                printIndent(level); printf("  Body:\n");
+                if (current->data.unaryOp.operand) {
+                    printAST(current->data.unaryOp.operand, level + 2);
+                } else {
+                    printIndent(level + 2); printf("(empty)\n");
+                }
+                break;
+
             case NODE_IO_IN:
                 printf("- READ: %s\n", current->data.stringValue);
                 break;

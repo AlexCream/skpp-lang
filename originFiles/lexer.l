@@ -18,9 +18,24 @@
     return TOKEN_IO_IN;
 }
 
+"println" {
+    column_number += yyleng;
+    return TOKEN_IO_OUT_JMPLN;
+}
+
 "print" {
     column_number += yyleng;
     return TOKEN_IO_OUT;
+}
+
+"exit" {
+    column_number += yyleng;
+    return TOKEN_EXIT;
+}
+
+"main" {
+    column_number += yyleng;
+    return TOKEN_MAIN;
 }
 
 "break" {

@@ -355,8 +355,8 @@ static void yynoreturn yy_fatal_error ( const char* msg  );
 	(yy_hold_char) = *yy_cp; \
 	*yy_cp = '\0'; \
 	(yy_c_buf_p) = yy_cp;
-#define YY_NUM_RULES 60
-#define YY_END_OF_BUFFER 61
+#define YY_NUM_RULES 63
+#define YY_END_OF_BUFFER 64
 /* This struct is not used in this scanner,
    but its presence is necessary. */
 struct yy_trans_info
@@ -364,23 +364,24 @@ struct yy_trans_info
 	flex_int32_t yy_verify;
 	flex_int32_t yy_nxt;
 	};
-static const flex_int16_t yy_accept[140] =
+static const flex_int16_t yy_accept[149] =
     {   0,
-        0,    0,   61,   59,   56,   57,   47,   59,   44,   59,
-       59,   48,   49,   42,   40,    7,   41,    8,   43,   28,
-        6,    5,   45,   37,   46,    4,   50,   51,   58,   58,
-       58,   58,   58,   58,   58,   58,   58,   58,   58,   58,
-       58,   52,   59,   53,   56,   32,    0,   30,    0,   35,
-        0,    0,   38,   39,    0,   54,    0,   28,   33,   31,
-       34,    4,   58,   58,   58,   58,   58,   58,   24,   58,
-       58,   58,   58,   17,   58,   58,   58,   58,   58,   58,
-       58,   58,   58,   36,   29,    0,    0,   54,   27,   58,
-       58,   58,   58,   58,   58,   58,   23,   58,   11,   58,
+        0,    0,   64,   62,   59,   60,   50,   62,   47,   62,
+       62,   51,   52,   45,   43,   10,   44,   11,   46,   31,
+        9,    8,   48,   40,   49,    7,   53,   54,   61,   61,
+       61,   61,   61,   61,   61,   61,   61,   61,   61,   61,
+       61,   61,   55,   62,   56,   59,   35,    0,   33,    0,
+       38,    0,    0,   41,   42,    0,   57,    0,   31,   36,
+       34,   37,    7,   61,   61,   61,   61,   61,   61,   27,
+       61,   61,   61,   61,   61,   20,   61,   61,   61,   61,
+       61,   61,   61,   61,   61,   61,   39,   32,    0,    0,
+       57,   30,   61,   61,   61,   61,   61,   61,   61,   61,
 
-       58,   58,   58,   58,   58,   58,    9,   58,   55,   10,
-       58,   20,   13,   58,   18,   58,   15,   58,   12,   58,
-        1,   58,   58,   25,   58,    3,   58,   26,    2,   58,
-       58,   58,   22,   58,   16,   14,   19,   21,    0
+       26,   61,   14,   61,   61,   61,   61,   61,   61,   61,
+       61,   12,   61,   58,   13,   61,   23,   16,   61,   21,
+        4,   61,   18,    5,   61,   15,   61,    1,   61,   61,
+       28,   61,    6,   61,   29,    3,   61,   61,   61,   25,
+       61,   61,   19,   17,   22,   24,    2,    0
     } ;
 
 static const YY_CHAR yy_ec[256] =
@@ -396,9 +397,9 @@ static const YY_CHAR yy_ec[256] =
        23,   23,   23,   23,   23,   23,   23,   23,   23,   23,
        24,   25,   26,    1,   23,    1,   27,   28,   29,   30,
 
-       31,   32,   33,   34,   35,   36,   37,   38,   36,   39,
-       40,   41,   36,   42,   43,   44,   45,   46,   47,   36,
-       36,   36,   48,   49,   50,    1,    1,    1,    1,    1,
+       31,   32,   33,   34,   35,   36,   37,   38,   39,   40,
+       41,   42,   36,   43,   44,   45,   46,   47,   48,   49,
+       36,   36,   50,   51,   52,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
@@ -415,109 +416,114 @@ static const YY_CHAR yy_ec[256] =
         1,    1,    1,    1,    1
     } ;
 
-static const YY_CHAR yy_meta[51] =
+static const YY_CHAR yy_meta[53] =
     {   0,
         1,    1,    2,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    3,    1,    1,    1,
         1,    1,    3,    1,    1,    1,    3,    3,    3,    3,
         3,    3,    3,    3,    3,    3,    3,    3,    3,    3,
-        3,    3,    3,    3,    3,    3,    3,    1,    1,    1
+        3,    3,    3,    3,    3,    3,    3,    3,    3,    1,
+        1,    1
     } ;
 
-static const flex_int16_t yy_base[145] =
+static const flex_int16_t yy_base[154] =
     {   0,
-        0,    0,  161,  162,  158,  162,  138,   46,  162,  151,
-      132,  162,  162,  162,  144,  162,  141,  162,   41,   38,
-      162,  162,  133,  132,  131,   37,  162,  162,    0,   16,
-       32,   30,  113,   35,   33,  108,  118,   34,  106,  120,
-      112,  162,   96,  162,  142,  162,   59,  162,    0,  162,
-      135,    0,  162,  162,  131,    0,  124,   52,  162,  162,
-      162,   51,    0,  100,  108,   95,  110,  104,    0,   92,
-       96,   91,   93,    0,   87,   95,   46,  102,   86,   92,
-       81,   83,   89,  162,  162,  112,   66,    0,  105,   83,
-       93,   88,   76,   90,   85,   72,    0,   85,    0,   74,
+        0,    0,  171,  172,  168,  172,  148,   48,  172,  161,
+      142,  172,  172,  172,  154,  172,  151,  172,   43,   40,
+      172,  172,  143,  142,  141,   39,  172,  172,    0,   17,
+       34,   33,   27,   36,   35,  134,  117,  128,   40,  115,
+      130,  122,  172,  104,  172,  152,  172,   61,  172,    0,
+      172,  145,    0,  172,  172,  141,    0,  134,   55,  172,
+      172,  172,   61,    0,  109,  118,  104,  120,  114,    0,
+      101,  109,  105,   99,  101,    0,   95,  104,  103,   44,
+      110,   93,  100,   88,   90,   97,  172,  172,  120,   76,
+        0,  113,   91,  101,   96,   83,   98,   93,   78,   78,
 
-       74,   66,   71,   74,   64,   76,    0,   68,  162,    0,
-       68,    0,    0,   59,    0,   72,    0,   57,    0,   53,
-        0,   53,   60,    0,   57,    0,   49,    0,    0,   47,
-       52,   49,    0,   35,    0,    0,    0,    0,  162,   90,
-       93,   73,   96,   99
+        0,   92,    0,   80,   79,   80,   71,   76,   80,   69,
+       82,    0,   74,  172,    0,   74,    0,    0,   64,    0,
+        0,   78,    0,    0,   63,    0,   64,    0,   66,   76,
+        0,   72,    0,   59,    0,   56,   51,   57,   49,    0,
+       36,   40,    0,    0,    0,    0,    0,  172,   92,   95,
+       76,   98,  101
     } ;
 
-static const flex_int16_t yy_def[145] =
+static const flex_int16_t yy_def[154] =
     {   0,
-      139,    1,  139,  139,  139,  139,  139,  140,  139,  139,
-      141,  139,  139,  139,  139,  139,  139,  139,  139,  139,
-      139,  139,  139,  139,  139,  142,  139,  139,  142,  142,
-      142,  142,  142,  142,  142,  142,  142,  142,  142,  142,
-      142,  139,  139,  139,  139,  139,  140,  139,  140,  139,
-      139,  141,  139,  139,  143,  144,  139,  139,  139,  139,
-      139,  142,  142,  142,  142,  142,  142,  142,  142,  142,
-      142,  142,  142,  142,  142,  142,  142,  142,  142,  142,
-      142,  142,  142,  139,  139,  143,  143,  144,  139,  142,
-      142,  142,  142,  142,  142,  142,  142,  142,  142,  142,
+      148,    1,  148,  148,  148,  148,  148,  149,  148,  148,
+      150,  148,  148,  148,  148,  148,  148,  148,  148,  148,
+      148,  148,  148,  148,  148,  151,  148,  148,  151,  151,
+      151,  151,  151,  151,  151,  151,  151,  151,  151,  151,
+      151,  151,  148,  148,  148,  148,  148,  149,  148,  149,
+      148,  148,  150,  148,  148,  152,  153,  148,  148,  148,
+      148,  148,  151,  151,  151,  151,  151,  151,  151,  151,
+      151,  151,  151,  151,  151,  151,  151,  151,  151,  151,
+      151,  151,  151,  151,  151,  151,  148,  148,  152,  152,
+      153,  148,  151,  151,  151,  151,  151,  151,  151,  151,
 
-      142,  142,  142,  142,  142,  142,  142,  142,  139,  142,
-      142,  142,  142,  142,  142,  142,  142,  142,  142,  142,
-      142,  142,  142,  142,  142,  142,  142,  142,  142,  142,
-      142,  142,  142,  142,  142,  142,  142,  142,    0,  139,
-      139,  139,  139,  139
+      151,  151,  151,  151,  151,  151,  151,  151,  151,  151,
+      151,  151,  151,  148,  151,  151,  151,  151,  151,  151,
+      151,  151,  151,  151,  151,  151,  151,  151,  151,  151,
+      151,  151,  151,  151,  151,  151,  151,  151,  151,  151,
+      151,  151,  151,  151,  151,  151,  151,    0,  148,  148,
+      148,  148,  148
     } ;
 
-static const flex_int16_t yy_nxt[213] =
+static const flex_int16_t yy_nxt[225] =
     {   0,
         4,    5,    6,    7,    8,    9,   10,   11,   12,   13,
        14,   15,   16,   17,   18,   19,   20,   21,   22,   23,
        24,   25,   26,   27,    4,   28,   29,   30,   31,   32,
-       33,   34,   29,   29,   35,   29,   29,   29,   29,   29,
-       36,   37,   38,   39,   29,   40,   41,   42,   43,   44,
-       48,   55,   57,   62,   58,   64,   56,   65,   66,   62,
-       68,   71,   78,   48,   74,   67,   57,   62,   58,   69,
-       49,   75,  101,   62,   72,   63,   87,   79,  138,   73,
-       80,  109,  137,   49,  136,  135,  134,  133,  132,  102,
-       47,  131,   47,   51,  130,   51,   86,   86,   86,   88,
+       33,   34,   29,   29,   35,   29,   29,   29,   36,   29,
+       29,   37,   38,   39,   40,   29,   41,   42,   29,   43,
+       44,   45,   49,   56,   58,   63,   59,   65,   57,   66,
+       67,   63,   73,   69,   71,   49,   76,   68,   81,   58,
+      106,   59,   50,   70,   77,   72,   74,   63,   64,  147,
+      146,   75,  145,   63,   82,   50,   90,   83,  107,  144,
+      143,  114,   48,  142,   48,   52,  141,   52,   89,   89,
 
-      129,   88,  128,  127,  126,  125,  124,  123,  122,  121,
-      120,  119,  118,  117,  116,  115,  114,  113,  112,  111,
-      110,   89,   87,  108,  107,  106,  105,  104,  103,  100,
-       99,   98,   97,   96,   95,   94,   93,   92,   91,   90,
-       89,   87,   85,   45,   84,   83,   82,   81,   77,   76,
-       70,   61,   60,   59,   54,   53,   52,   50,   46,   45,
-      139,    3,  139,  139,  139,  139,  139,  139,  139,  139,
-      139,  139,  139,  139,  139,  139,  139,  139,  139,  139,
-      139,  139,  139,  139,  139,  139,  139,  139,  139,  139,
-      139,  139,  139,  139,  139,  139,  139,  139,  139,  139,
+       89,   91,  140,   91,  139,  138,  137,  136,  135,  134,
+      133,  132,  131,  130,  129,  128,  127,  126,  125,  124,
+      123,  122,  121,  120,  119,  118,  117,  116,  115,   92,
+       90,  113,  112,  111,  110,  109,  108,  105,  104,  103,
+      102,  101,  100,   99,   98,   97,   96,   95,   94,   93,
+       92,   90,   88,   46,   87,   86,   85,   84,   80,   79,
+       78,   62,   61,   60,   55,   54,   53,   51,   47,   46,
+      148,    3,  148,  148,  148,  148,  148,  148,  148,  148,
+      148,  148,  148,  148,  148,  148,  148,  148,  148,  148,
+      148,  148,  148,  148,  148,  148,  148,  148,  148,  148,
 
-      139,  139,  139,  139,  139,  139,  139,  139,  139,  139,
-      139,  139
+      148,  148,  148,  148,  148,  148,  148,  148,  148,  148,
+      148,  148,  148,  148,  148,  148,  148,  148,  148,  148,
+      148,  148,  148,  148
     } ;
 
-static const flex_int16_t yy_chk[213] =
+static const flex_int16_t yy_chk[225] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
-        8,   19,   20,   26,   20,   30,   19,   30,   31,   26,
-       32,   34,   38,   47,   35,   31,   58,   62,   58,   32,
-        8,   35,   77,   62,   34,  142,   87,   38,  134,   34,
-       38,   87,  132,   47,  131,  130,  127,  125,  123,   77,
-      140,  122,  140,  141,  120,  141,  143,  143,  143,  144,
+        1,    1,    8,   19,   20,   26,   20,   30,   19,   30,
+       31,   26,   34,   32,   33,   48,   35,   31,   39,   59,
+       80,   59,    8,   32,   35,   33,   34,   63,  151,  142,
+      141,   34,  139,   63,   39,   48,   90,   39,   80,  138,
+      137,   90,  149,  136,  149,  150,  134,  150,  152,  152,
 
-      118,  144,  116,  114,  111,  108,  106,  105,  104,  103,
-      102,  101,  100,   98,   96,   95,   94,   93,   92,   91,
-       90,   89,   86,   83,   82,   81,   80,   79,   78,   76,
-       75,   73,   72,   71,   70,   68,   67,   66,   65,   64,
-       57,   55,   51,   45,   43,   41,   40,   39,   37,   36,
-       33,   25,   24,   23,   17,   15,   11,   10,    7,    5,
-        3,  139,  139,  139,  139,  139,  139,  139,  139,  139,
-      139,  139,  139,  139,  139,  139,  139,  139,  139,  139,
-      139,  139,  139,  139,  139,  139,  139,  139,  139,  139,
-      139,  139,  139,  139,  139,  139,  139,  139,  139,  139,
+      152,  153,  132,  153,  130,  129,  127,  125,  122,  119,
+      116,  113,  111,  110,  109,  108,  107,  106,  105,  104,
+      102,  100,   99,   98,   97,   96,   95,   94,   93,   92,
+       89,   86,   85,   84,   83,   82,   81,   79,   78,   77,
+       75,   74,   73,   72,   71,   69,   68,   67,   66,   65,
+       58,   56,   52,   46,   44,   42,   41,   40,   38,   37,
+       36,   25,   24,   23,   17,   15,   11,   10,    7,    5,
+        3,  148,  148,  148,  148,  148,  148,  148,  148,  148,
+      148,  148,  148,  148,  148,  148,  148,  148,  148,  148,
+      148,  148,  148,  148,  148,  148,  148,  148,  148,  148,
 
-      139,  139,  139,  139,  139,  139,  139,  139,  139,  139,
-      139,  139
+      148,  148,  148,  148,  148,  148,  148,  148,  148,  148,
+      148,  148,  148,  148,  148,  148,  148,  148,  148,  148,
+      148,  148,  148,  148
     } ;
 
 static yy_state_type yy_last_accepting_state;
@@ -547,8 +553,8 @@ char *yytext;
     using namespace std;
     int line_number = 1;
     int column_number = 1;
-#line 551 "src/lex.yy.cpp"
-#line 552 "src/lex.yy.cpp"
+#line 557 "src/lex.yy.cpp"
+#line 558 "src/lex.yy.cpp"
 
 #define INITIAL 0
 
@@ -767,7 +773,7 @@ YY_DECL
 	{
 #line 15 "originFiles/lexer.l"
 
-#line 771 "src/lex.yy.cpp"
+#line 777 "src/lex.yy.cpp"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -794,13 +800,13 @@ yy_match:
 			while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 				{
 				yy_current_state = (int) yy_def[yy_current_state];
-				if ( yy_current_state >= 140 )
+				if ( yy_current_state >= 149 )
 					yy_c = yy_meta[yy_c];
 				}
 			yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
 			++yy_cp;
 			}
-		while ( yy_base[yy_current_state] != 162 );
+		while ( yy_base[yy_current_state] != 172 );
 
 yy_find_action:
 		yy_act = yy_accept[yy_current_state];
@@ -837,7 +843,7 @@ YY_RULE_SETUP
 #line 21 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_IO_OUT;
+    return TOKEN_IO_OUT_JMPLN;
 }
 	YY_BREAK
 case 3:
@@ -845,7 +851,7 @@ YY_RULE_SETUP
 #line 26 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_BREAK;
+    return TOKEN_IO_OUT;
 }
 	YY_BREAK
 case 4:
@@ -853,32 +859,32 @@ YY_RULE_SETUP
 #line 31 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    yylval.valor_cadena = strdup(yytext);
-    return TOKEN_ID;
+    return TOKEN_EXIT;
 }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 37 "originFiles/lexer.l"
+#line 36 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_END;
+    return TOKEN_MAIN;
 }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 42 "originFiles/lexer.l"
+#line 41 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_START;
+    return TOKEN_BREAK;
 }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 47 "originFiles/lexer.l"
+#line 46 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_COMMA;
+    yylval.valor_cadena = strdup(yytext);
+    return TOKEN_ID;
 }
 	YY_BREAK
 case 8:
@@ -886,7 +892,7 @@ YY_RULE_SETUP
 #line 52 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_DOT;
+    return TOKEN_END;
 }
 	YY_BREAK
 case 9:
@@ -894,7 +900,7 @@ YY_RULE_SETUP
 #line 57 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_VAR;
+    return TOKEN_START;
 }
 	YY_BREAK
 case 10:
@@ -902,7 +908,7 @@ YY_RULE_SETUP
 #line 62 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_TYPE_BOOL;
+    return TOKEN_COMMA;
 }
 	YY_BREAK
 case 11:
@@ -910,7 +916,7 @@ YY_RULE_SETUP
 #line 67 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_TYPE_INT;
+    return TOKEN_DOT;
 }
 	YY_BREAK
 case 12:
@@ -918,7 +924,7 @@ YY_RULE_SETUP
 #line 72 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_TYPE_REAL;
+    return TOKEN_VAR;
 }
 	YY_BREAK
 case 13:
@@ -926,7 +932,7 @@ YY_RULE_SETUP
 #line 77 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_TYPE_CHAR;
+    return TOKEN_TYPE_BOOL;
 }
 	YY_BREAK
 case 14:
@@ -934,7 +940,7 @@ YY_RULE_SETUP
 #line 82 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_TYPE_STRING;
+    return TOKEN_TYPE_INT;
 }
 	YY_BREAK
 case 15:
@@ -942,7 +948,7 @@ YY_RULE_SETUP
 #line 87 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_FUNC;
+    return TOKEN_TYPE_REAL;
 }
 	YY_BREAK
 case 16:
@@ -950,7 +956,7 @@ YY_RULE_SETUP
 #line 92 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_FUNC_RETURN;
+    return TOKEN_TYPE_CHAR;
 }
 	YY_BREAK
 case 17:
@@ -958,7 +964,7 @@ YY_RULE_SETUP
 #line 97 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_CMP_IF;
+    return TOKEN_TYPE_STRING;
 }
 	YY_BREAK
 case 18:
@@ -966,7 +972,7 @@ YY_RULE_SETUP
 #line 102 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_CMP_ELSE;
+    return TOKEN_FUNC;
 }
 	YY_BREAK
 case 19:
@@ -974,7 +980,7 @@ YY_RULE_SETUP
 #line 107 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_CMP_SWITCH;
+    return TOKEN_FUNC_RETURN;
 }
 	YY_BREAK
 case 20:
@@ -982,7 +988,7 @@ YY_RULE_SETUP
 #line 112 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_CMP_CASE;
+    return TOKEN_CMP_IF;
 }
 	YY_BREAK
 case 21:
@@ -990,7 +996,7 @@ YY_RULE_SETUP
 #line 117 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_CMP_DEFAULT;
+    return TOKEN_CMP_ELSE;
 }
 	YY_BREAK
 case 22:
@@ -998,7 +1004,7 @@ YY_RULE_SETUP
 #line 122 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_REC_WHILE;
+    return TOKEN_CMP_SWITCH;
 }
 	YY_BREAK
 case 23:
@@ -1006,7 +1012,7 @@ YY_RULE_SETUP
 #line 127 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_REC_FOR;
+    return TOKEN_CMP_CASE;
 }
 	YY_BREAK
 case 24:
@@ -1014,7 +1020,7 @@ YY_RULE_SETUP
 #line 132 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_REC_DO;
+    return TOKEN_CMP_DEFAULT;
 }
 	YY_BREAK
 case 25:
@@ -1022,77 +1028,77 @@ YY_RULE_SETUP
 #line 137 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    yylval.valor_booleano = true;
-    return TOKEN_TRUE;
+    return TOKEN_REC_WHILE;
 }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 143 "originFiles/lexer.l"
+#line 142 "originFiles/lexer.l"
+{
+    column_number += yyleng;
+    return TOKEN_REC_FOR;
+}
+	YY_BREAK
+case 27:
+YY_RULE_SETUP
+#line 147 "originFiles/lexer.l"
+{
+    column_number += yyleng;
+    return TOKEN_REC_DO;
+}
+	YY_BREAK
+case 28:
+YY_RULE_SETUP
+#line 152 "originFiles/lexer.l"
+{
+    column_number += yyleng;
+    yylval.valor_booleano = true;
+    return TOKEN_TRUE;
+}
+	YY_BREAK
+case 29:
+YY_RULE_SETUP
+#line 158 "originFiles/lexer.l"
 {
     column_number += yyleng;
     yylval.valor_booleano = false;
     return TOKEN_FALSE;
 }
 	YY_BREAK
-case 27:
+case 30:
 YY_RULE_SETUP
-#line 149 "originFiles/lexer.l"
+#line 164 "originFiles/lexer.l"
 {
     column_number += yyleng;
     yylval.valor_real = atof(yytext);
     return TOKEN_REAL;
 }
 	YY_BREAK
-case 28:
+case 31:
 YY_RULE_SETUP
-#line 155 "originFiles/lexer.l"
+#line 170 "originFiles/lexer.l"
 {
     column_number += yyleng;
     yylval.valor_entero = atoi(yytext);
     return TOKEN_INT;
 }
 	YY_BREAK
-case 29:
+case 32:
 YY_RULE_SETUP
-#line 161 "originFiles/lexer.l"
+#line 176 "originFiles/lexer.l"
 {
     column_number += yyleng;
     yylval.valor_caracter = yytext[1];
     return TOKEN_CHAR;
 }
 	YY_BREAK
-case 30:
+case 33:
 YY_RULE_SETUP
-#line 167 "originFiles/lexer.l"
+#line 182 "originFiles/lexer.l"
 {
     column_number += yyleng;
     yylval.valor_cadena = strdup(yytext);
     return TOKEN_STRING;
-}
-	YY_BREAK
-case 31:
-YY_RULE_SETUP
-#line 173 "originFiles/lexer.l"
-{
-    column_number += yyleng;
-    return TOKEN_OP_EQUALS;
-}
-	YY_BREAK
-case 32:
-YY_RULE_SETUP
-#line 178 "originFiles/lexer.l"
-{
-    column_number += yyleng;
-    return TOKEN_OP_NOT_EQUALS;
-}
-	YY_BREAK
-case 33:
-YY_RULE_SETUP
-#line 183 "originFiles/lexer.l"
-{
-    column_number += yyleng;
-    return TOKEN_OP_LESS_EQUALS;
 }
 	YY_BREAK
 case 34:
@@ -1100,7 +1106,7 @@ YY_RULE_SETUP
 #line 188 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_GREATER_EQUALS;
+    return TOKEN_OP_EQUALS;
 }
 	YY_BREAK
 case 35:
@@ -1108,7 +1114,7 @@ YY_RULE_SETUP
 #line 193 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_AND;
+    return TOKEN_OP_NOT_EQUALS;
 }
 	YY_BREAK
 case 36:
@@ -1116,7 +1122,7 @@ YY_RULE_SETUP
 #line 198 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_OR;
+    return TOKEN_OP_LESS_EQUALS;
 }
 	YY_BREAK
 case 37:
@@ -1124,7 +1130,7 @@ YY_RULE_SETUP
 #line 203 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_ASIGN;
+    return TOKEN_OP_GREATER_EQUALS;
 }
 	YY_BREAK
 case 38:
@@ -1132,7 +1138,7 @@ YY_RULE_SETUP
 #line 208 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_INCREMENT;
+    return TOKEN_OP_AND;
 }
 	YY_BREAK
 case 39:
@@ -1140,7 +1146,7 @@ YY_RULE_SETUP
 #line 213 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_DECREMENT;
+    return TOKEN_OP_OR;
 }
 	YY_BREAK
 case 40:
@@ -1148,7 +1154,7 @@ YY_RULE_SETUP
 #line 218 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_PLUS;
+    return TOKEN_OP_ASIGN;
 }
 	YY_BREAK
 case 41:
@@ -1156,7 +1162,7 @@ YY_RULE_SETUP
 #line 223 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_MINUS;
+    return TOKEN_OP_INCREMENT;
 }
 	YY_BREAK
 case 42:
@@ -1164,7 +1170,7 @@ YY_RULE_SETUP
 #line 228 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_TIMES;
+    return TOKEN_OP_DECREMENT;
 }
 	YY_BREAK
 case 43:
@@ -1172,7 +1178,7 @@ YY_RULE_SETUP
 #line 233 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_DIVIDE;
+    return TOKEN_OP_PLUS;
 }
 	YY_BREAK
 case 44:
@@ -1180,7 +1186,7 @@ YY_RULE_SETUP
 #line 238 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_RESIDUO;
+    return TOKEN_OP_MINUS;
 }
 	YY_BREAK
 case 45:
@@ -1188,7 +1194,7 @@ YY_RULE_SETUP
 #line 243 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_LESS;
+    return TOKEN_OP_TIMES;
 }
 	YY_BREAK
 case 46:
@@ -1196,7 +1202,7 @@ YY_RULE_SETUP
 #line 248 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_GREATER;
+    return TOKEN_OP_DIVIDE;
 }
 	YY_BREAK
 case 47:
@@ -1204,7 +1210,7 @@ YY_RULE_SETUP
 #line 253 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_OP_NOT;
+    return TOKEN_OP_RESIDUO;
 }
 	YY_BREAK
 case 48:
@@ -1212,7 +1218,7 @@ YY_RULE_SETUP
 #line 258 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_PAREN_OPEN;
+    return TOKEN_OP_LESS;
 }
 	YY_BREAK
 case 49:
@@ -1220,7 +1226,7 @@ YY_RULE_SETUP
 #line 263 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_PAREN_CLOSE;
+    return TOKEN_OP_GREATER;
 }
 	YY_BREAK
 case 50:
@@ -1228,7 +1234,7 @@ YY_RULE_SETUP
 #line 268 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_CORCH_OPEN;
+    return TOKEN_OP_NOT;
 }
 	YY_BREAK
 case 51:
@@ -1236,7 +1242,7 @@ YY_RULE_SETUP
 #line 273 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_CORCH_CLOSE;
+    return TOKEN_PAREN_OPEN;
 }
 	YY_BREAK
 case 52:
@@ -1244,7 +1250,7 @@ YY_RULE_SETUP
 #line 278 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_LLAVE_OPEN;
+    return TOKEN_PAREN_CLOSE;
 }
 	YY_BREAK
 case 53:
@@ -1252,7 +1258,7 @@ YY_RULE_SETUP
 #line 283 "originFiles/lexer.l"
 {
     column_number += yyleng;
-    return TOKEN_LLAVE_CLOSE;
+    return TOKEN_CORCH_OPEN;
 }
 	YY_BREAK
 case 54:
@@ -1260,12 +1266,36 @@ YY_RULE_SETUP
 #line 288 "originFiles/lexer.l"
 {
     column_number += yyleng;
+    return TOKEN_CORCH_CLOSE;
 }
 	YY_BREAK
 case 55:
-/* rule 55 can match eol */
 YY_RULE_SETUP
-#line 292 "originFiles/lexer.l"
+#line 293 "originFiles/lexer.l"
+{
+    column_number += yyleng;
+    return TOKEN_LLAVE_OPEN;
+}
+	YY_BREAK
+case 56:
+YY_RULE_SETUP
+#line 298 "originFiles/lexer.l"
+{
+    column_number += yyleng;
+    return TOKEN_LLAVE_CLOSE;
+}
+	YY_BREAK
+case 57:
+YY_RULE_SETUP
+#line 303 "originFiles/lexer.l"
+{
+    column_number += yyleng;
+}
+	YY_BREAK
+case 58:
+/* rule 58 can match eol */
+YY_RULE_SETUP
+#line 307 "originFiles/lexer.l"
 {
     int len = yyleng;
     for (int i = 0; i < len; ++i) {
@@ -1278,20 +1308,20 @@ YY_RULE_SETUP
     }
 }
 	YY_BREAK
-case 56:
+case 59:
 YY_RULE_SETUP
-#line 304 "originFiles/lexer.l"
+#line 319 "originFiles/lexer.l"
 { column_number += yyleng; }
 	YY_BREAK
-case 57:
-/* rule 57 can match eol */
+case 60:
+/* rule 60 can match eol */
 YY_RULE_SETUP
-#line 306 "originFiles/lexer.l"
+#line 321 "originFiles/lexer.l"
 { line_number++; column_number = 1; }
 	YY_BREAK
-case 58:
+case 61:
 YY_RULE_SETUP
-#line 308 "originFiles/lexer.l"
+#line 323 "originFiles/lexer.l"
 {
     cerr << "Error linea " << line_number 
         << ", columna " << column_number 
@@ -1300,9 +1330,9 @@ YY_RULE_SETUP
     error_count++;
 }
 	YY_BREAK
-case 59:
+case 62:
 YY_RULE_SETUP
-#line 316 "originFiles/lexer.l"
+#line 331 "originFiles/lexer.l"
 {
     cerr << "Error lexico en linea" << line_number 
         << ", columna " << column_number 
@@ -1310,12 +1340,12 @@ YY_RULE_SETUP
     error_count++;
 }
 	YY_BREAK
-case 60:
+case 63:
 YY_RULE_SETUP
-#line 323 "originFiles/lexer.l"
+#line 338 "originFiles/lexer.l"
 ECHO;
 	YY_BREAK
-#line 1319 "src/lex.yy.cpp"
+#line 1349 "src/lex.yy.cpp"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1612,7 +1642,7 @@ static int yy_get_next_buffer (void)
 		while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 			{
 			yy_current_state = (int) yy_def[yy_current_state];
-			if ( yy_current_state >= 140 )
+			if ( yy_current_state >= 149 )
 				yy_c = yy_meta[yy_c];
 			}
 		yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
@@ -1640,11 +1670,11 @@ static int yy_get_next_buffer (void)
 	while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 		{
 		yy_current_state = (int) yy_def[yy_current_state];
-		if ( yy_current_state >= 140 )
+		if ( yy_current_state >= 149 )
 			yy_c = yy_meta[yy_c];
 		}
 	yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
-	yy_is_jam = (yy_current_state == 139);
+	yy_is_jam = (yy_current_state == 148);
 
 		return yy_is_jam ? 0 : yy_current_state;
 }
@@ -2320,6 +2350,6 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 323 "originFiles/lexer.l"
+#line 338 "originFiles/lexer.l"
 
 
