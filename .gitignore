@@ -1,2 +1,6 @@
+build/
+*.exe
+*.o
 lex.yy.cpp
-/build/
+ide/build/
+*.pro.user*

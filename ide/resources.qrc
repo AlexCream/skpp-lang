@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/Imagenes">
+        <file>Imagenes/SplashScreenV2.png</file>
+    </qresource>
+</RCC>
