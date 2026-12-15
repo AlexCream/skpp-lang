@@ -3,16 +3,16 @@
 docker build -t cpp-compilador .
 
 - CREAR EL CONTENEDOR
-docker create -it --name contenedor-skibidistudio -v ${PWD}:/app cpp-compilador
+docker create -it --name skpp-dev -v ${PWD}:/app cpp-compilador
 
 - INICIAR EL CONTENEDOR
-docker start -i contenedor-skibidistudio
+docker start -i skpp-dev
 
 - APAGAR EL CONTENEDOR
-docker stop contenedor-skibidistudio
+docker stop skpp-dev
 
 - ELIMINAR EL CONTENEDOR
-docker rm contenedor-skibidistudio
+docker rm skpp-dev
 
 - ELIMINAR LA IMAGEN DEL CONTENEDOR
 docker rmi cpp-compilador
