@@ -686,7 +686,7 @@ do_action:	/* This label is used only to access EOF actions. */
 case 1:
 YY_RULE_SETUP
 #line 28 "lexer.l"
-{current_analizador->tablaTokens.push_back({"skibidi", "https://www.youtube.com/watch?v=tzD9OxAHtzU&list=PLMbdQkJ_UPvtVssWTSn5KA62KauOVhzml", lineaActual});}
+{current_analizador->tablaTokens.push_back({"id", yytext, lineaActual});}
 	YY_BREAK
 case 2:
 YY_RULE_SETUP

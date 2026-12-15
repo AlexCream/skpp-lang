@@ -16,7 +16,6 @@ REAL     [0-9]+\.[0-9]+
 NUMBER   [0-9]+
 END ";"
 ID  [a-zA-Z_][a-zA-Z0-9_]*
-SKIBIDI [Ss][Kk][Ii][Bb][Ii][Dd][Ii]
 KEYWORD (if|else|while|do|for|switch|case|default|break)
 ESTADOPROTECCION (public|private|protected)
 ESTRUCTURAS (class|struct)
@@ -24,8 +23,6 @@ TIPOSDEDATOS (int|float|double|char|string)
 FUNCTION (funk|return|void)
 
 %%
-
-{SKIBIDI}   {current_analizador->tablaTokens.push_back({"skibidi", "https://www.youtube.com/watch?v=tzD9OxAHtzU&list=PLMbdQkJ_UPvtVssWTSn5KA62KauOVhzml", lineaActual});}
 
 {KEYWORD}  { current_analizador->tablaTokens.push_back({"keyword", yytext, lineaActual});}
 
